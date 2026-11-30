@@ -80,7 +80,7 @@ Note : avant v1.0, ce même EPUB a été publié pendant le marathon sous des no
 
 ## sources/Astartes of the Bear School - section 3 - corrigé COMPLET.epub (EPUB section 3 réparé, import appli)
 
-**Version actuelle : v1.30** (29/11/2026, 631141 octets, md5 0d3e1333e713e90696282d5091044063, blob 51ad326efc9056e163ec08d92278960aed3a9efe, commit 4d5221edf9838475acb18637e2d32249a2db2250.))
+**Version actuelle : v1.31** (30/11/2026, 631131 octets, md5 5364af677d955f07ed436d5699170721, blob 7efbf7e8a89bc0f99d478448516c8b67157428f1, commit 424da16eb78367b47abdefd8f04b17f736ebdd83.)
 
 | Version | Date | Taille | md5 | Changement |
 | --- | --- | --- | --- | --- |
@@ -117,6 +117,7 @@ Note : avant v1.0, ce même EPUB a été publié pendant le marathon sous des no
 
 | v1.29 | 30/11/2026 | 630644 o | d4bed38f4917d757360c960e4743a6ba | CORRECTIF DÉFINITIF v1.27 ET v1.28 (captures IMG_9497/IMG_9498 : l'appli a fait de CHAQUE FICHIER du spine une section, « Chapter (unit_51.xhtml) », 51 entrées qui écrasent l'organisation ; comparaison avec l'export natif de l'appli lot-original.appli.epub et l'EPUB 40K aimé de Julien) : MODÈLE DÉCODÉ DE L'APPLI = 1 entrée de bibliothèque par FICHIER du spine ; parts d'une section = les <h1> du fichier (sinon découpage en blocs de 8192 octets) ; l'export natif de l'appli utilise blocs <h1> + chapitres <h2> ; STRUCTURE v1.29 = retour au fichier UNIQUE de la section (comme v1.25/v1.26) avec les 51 en-têtes d'unités convertis en <h1> « Unité N (Chapitres X à Y) » (51 parts) et les 200 « Chapitre N » en <h2> ; titre de section l1 conservé en tête ; résultat attendu : UNE entrée « 3 - Section 3 (202 - 402) : ... » avec 51 parts = les 51 unités ; contenu de lecture IDENTIQUE à v1.26 octet/octet (paragraphes tous égaux, prouvé par assert), corpus INTACT (md5 2a171de0) ; ne changent que les balises d'en-têtes et dcterms:modified |## sources/Astartes of the Bear School - section 4 - corrigé COMPLET.epub (EPUB section 4 réparé, import appli)
 | v1.30 | 29/11/2026 | 631141 o | 0d3e1333e713e90696282d5091044063 | FINITION S3 (feu vert Julien : fais tout ce qu'il reste) : build complet depuis le corpus audité (md5 85906ff9). Intègre : re-crochetisation canon 【】/「】, repairs de la relecture d'immersion, sweeps du jour (8 potions + 46 regroupement loc + 20 graine génétique) et finition 98 fixs (20 cadratins en virgules + 2 parenthèses, onomatopées TING/Boum-Crac/Ouaaaah, encens 34 minuscules, Ministère de l'Intérieur x39, standards des Sorceleurs). Scolopendres : garde 0 fix (Larousse n.f.). |
+| v1.31 | 30/11/2026 | 631131 o | 5364af677d955f07ed436d5699170721 | PHASE 18 (casse) : déesse minuscule 2 fixs (l.273, l.4016 ; règle Le Robert + OQLF, polythéisme) ; sorceleur minuscule 787 occ (choix Julien option a, usage officiel de la licence), 3 caps de position légitimes (l.4688, l.4707, l.5287) ; corpus md5 608fe252 |
 
 **Version actuelle : v2.7** (30/11/2026, 648551 octets, md5 54a9586663f048acfa8b4faec5159674, blob d242565cbe362d36e075dc25f244e6ebfab0b704, commit 9be2ad13d3bfb4883e15f1f82fe861d896e9561b.)
 
