@@ -6,7 +6,7 @@ Registre créé le 21/11/2026.
 
 ## csv-astartes-corrige.csv (glossaire Astartes 《熊學派的阿斯塔特》, import appli)
 
-**Version actuelle : v1.15** (26/11/2026, 740 059 octets, md5 5f70fdf91ab39439c3705b7e1410b643, 7027 entrées.)
+**Version actuelle : v1.16** (01/12/2026, 740 063 octets, md5 5d278b935088099b8b083b61643adfe8, 7027 entrées.)
 
 | Version | Date | Taille | md5 | Changement |
 | --- | --- | --- | --- | --- |
@@ -24,17 +24,19 @@ Registre créé le 21/11/2026.
 | v1.11 | 23/11/2026 | 739 892 o | 3362ae00862d79f4a8934b5d6e963f62 | Canon potions (décision de Shenn du 23/11, alignement sur l'EPUB v1.9) : 4 fiches réalignées : « Foudre, Foudre » → « Tonnerre, Tonnerre » ; « Tempête de neige, Tempête de neige » → « Blizzard, Blizzard » ; « élixir Tempête de neige » → « élixir Blizzard » ; tr de « Thunder and Snowstorm » → « Tonnerre et Blizzard ». Les fiches ZH-raw 雷霆/暴风雪 (météo possible en chinois) restent inchangées ; comptes inchangés : 7025 entrées |
 | v1.12 | 23/11/2026 | 740 112 o | 52099b93097ab9978bc494267ca3281a | Canon suite audit des termes entre crochets (décision de Shenn du 23/11) : 13 fiches réalignées (Philtre de Petri, Huile contre les vestiges, Décocté de Raffard le Blanc, Décoction de foglet, Vent du nord aux graphies 北风/北風, note du fragment 纯白) + 2 fiches créées (派翠的魔药 = Philtre de Petri base, 甜嘴 = Raff Tout-miel), 7027 entrées |
 | v1.13 | 23/11/2026 | 740 064 o | 493d998cbb5e2f23c4dadf73f44ef302 | Import appli réparé : la note enrichie de Diluc (v1.10) faisait 138 caractères, l'appli impose 100 max par note (erreur « Row 1830, column F » à l'import, rien n'était importé) ; note comprimée à 90 caractères, 7027 entrées inchangées ; scan complet du fichier : aucune autre note au-dessus de la limite |
-| v1.14 | 25/11/2026 | 740 119 o | 697cb51c7d4f678e4fccad2f30359582 |
-| v1.15 | 26/11/2026 | 740 059 o | 5f70fdf91ab39439c3705b7e1410b643 | Alignement canon avec la relecture finale de la section 3 (avant push de l'EPUB S3) : 18 fiches réalignées : tous les « Space Marine » → « Astartes » (12 fiches : 星際戰士, 星际战士, Space Marine, Space Marines, chirurgies et procédures d'apothicaire, Primaris simplifié et traditionnel) ; « Style sans cœur » → « Style Mushin » (无心流, 無心流·縮地) ; « apothicaire » → « Apothicaire » (藥劑師) ; « chapitre » → « Chapitre » (戰團, chapitre de Space Marine) ; « Secret : Éclair du Dragon » → « Art Secret · Éclair du Dragon » (秘传·龙闪) ; « année terrienne » → « année de Terra » (泰拉年) ; comptes inchangés : 7027 entrées | Renotes contextuelles après la question de Shenn sur les Profonds (lecture ZH 105 à 135) : fiche 深潜者 (Profonds) = clin d'œil aux Profonds de Lovecraft, ici vodyanoï corrompus au service de Dagon ; fiche 堕落半鱼人 (Vodyanoï Corrompus) : ce sont eux les Profonds, déchus de la Dame du Lac, et non un peuple au service d'un autre ; 7027 entrées inchangées |
+| v1.14 | 25/11/2026 | 740 119 o | 697cb51c7d4f678e4fccad2f30359582 | Renotes contextuelles après la question de Shenn sur les Profonds (lecture ZH 105 à 135) : fiche 深潜者 (Profonds) = clin d'œil aux Profonds de Lovecraft, ici vodyanoï corrompus au service de Dagon ; fiche 堕落半鱼人 (Vodyanoï Corrompus) : ce sont eux les Profonds, déchus de la Dame du Lac, et non un peuple au service d'un autre ; 7027 entrées inchangées |
+| v1.15 | 26/11/2026 | 740 059 o | 5f70fdf91ab39439c3705b7e1410b643 | Alignement canon avec la relecture finale de la section 3 (avant push de l'EPUB S3) : 18 fiches réalignées : tous les « Space Marine » → « Astartes » (12 fiches : 星際戰士, 星际战士, Space Marine, Space Marines, chirurgies et procédures d'apothicaire, Primaris simplifié et traditionnel) ; « Style sans cœur » → « Style Mushin » (无心流, 無心流·縮地) ; « apothicaire » → « Apothicaire » (藥劑師) ; « chapitre » → « Chapitre » (戰團, chapitre de Space Marine) ; « Secret : Éclair du Dragon » → « Art Secret · Éclair du Dragon » (秘传·龙闪) ; « année terrienne » → « année de Terra » (泰拉年) ; comptes inchangés : 7027 entrées |
+| v1.16 | 01/12/2026 | 740 063 o | 5d278b935088099b8b083b61643adfe8 | Import appli réparé : les 2 fiches Profonds renottées en v1.14 (深潜者, 堕落半鱼人) portaient une virgule non échappée dans la note (8 champs au lieu de 7, récidive de l'incident Felicia du 21/11) et cassaient tout import depuis la v1.14 ; les 2 notes remises en champ CSV unique (guillemets), texte inchangé ; 7027 entrées inchangées ; découverte de l'Archivium des Romans à l'étape A du marathon de relecture intégrale (directive Shenn du 01/12) |
 
 ## data-astartes-1.js (fiches miroir site Astartes 《熊學派的阿斯塔特》, blocs 0-10)
 
-**Version actuelle : v1.1** (26/11/2026, 394 870 octets, md5 ce45e4c361d1325dcd3a47c03749e7d1.)
+**Version actuelle : v1.2** (01/12/2026, 564091 octets, md5 bd9e212f800764e4eddeabd74313800a.)
 
 | Version | Date | Taille | md5 | Changement |
 | --- | --- | --- | --- | --- |
 | v1.0 | état servi jusqu'au 26/11 | 394 843 o | d336a011766e5b979c0b360d014fa6c0 | Fiches miroir des blocs 0-10 servant l'affichage du site |
 | v1.1 | 26/11/2026 | 394 870 o | ce45e4c361d1325dcd3a47c03749e7d1 | Alignement canon île sur le CSV v1.14 (ordre de Julien du 26/11) : tr de 黑燕鸥岛 et 黑燕鷗島 « Île de la Guifette noire » → « Île de la Sterne Noire » ; fiche « île de l'Hirondelle Noire » → tr « Île de la Sterne Noire » (forme fautive du traducteur, note alignée sur le CSV) |
+| v1.2 | 01/12/2026 | 564091 o | bd9e212f800764e4eddeabd74313800a | Fiche « CSV final » alignée sur le CSV v1.16 (l'alignement v1.15 du 26/11 n'avait pas été enregistré ici, dérive de 120 o constatée le 01/12 : taille et md5 de la fiche mises à jour, v1.15 -> v1.16) ; fichier reformaté en JSON multi-lignes pour permettre les livraisons futures (égalité profonde du contenu vérifiée par parse JSON, fiches inchangées) |
 
 ## csv-40k-corrige.csv (glossaire 《从战锤开启的超次元综漫》)
 

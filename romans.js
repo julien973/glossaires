@@ -59,7 +59,7 @@ const ROMANS = [
     format: "ns",
     accent: "#d97706",
     csv: "csv-astartes-corrige.csv",
-    csvVer: "v1.15",
+    csvVer: "v1.16",
     epubs: [
       { label: "la section 2 corrigée", ver: "v1.18",
         href: "sources/Astartes%20of%20the%20Bear%20Schoo%20section%202%20-%20corrige%20COMPLET.epub",
