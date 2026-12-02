@@ -6,7 +6,7 @@ Registre créé le 21/11/2026.
 
 ## csv-astartes-corrige.csv (glossaire Astartes 《熊學派的阿斯塔特》, import appli)
 
-**Version actuelle : v1.16** (01/12/2026, 740 063 octets, md5 5d278b935088099b8b083b61643adfe8, 7027 entrées.)
+**Version actuelle : v2.0** (02/12/2026, 739 961 octets, md5 92568624b45634ef3845fc9517e2ba09, 7010 entrées.)
 
 | Version | Date | Taille | md5 | Changement |
 | --- | --- | --- | --- | --- |
@@ -27,16 +27,18 @@ Registre créé le 21/11/2026.
 | v1.14 | 25/11/2026 | 740 119 o | 697cb51c7d4f678e4fccad2f30359582 | Renotes contextuelles après la question de Shenn sur les Profonds (lecture ZH 105 à 135) : fiche 深潜者 (Profonds) = clin d'œil aux Profonds de Lovecraft, ici vodyanoï corrompus au service de Dagon ; fiche 堕落半鱼人 (Vodyanoï Corrompus) : ce sont eux les Profonds, déchus de la Dame du Lac, et non un peuple au service d'un autre ; 7027 entrées inchangées |
 | v1.15 | 26/11/2026 | 740 059 o | 5f70fdf91ab39439c3705b7e1410b643 | Alignement canon avec la relecture finale de la section 3 (avant push de l'EPUB S3) : 18 fiches réalignées : tous les « Space Marine » → « Astartes » (12 fiches : 星際戰士, 星际战士, Space Marine, Space Marines, chirurgies et procédures d'apothicaire, Primaris simplifié et traditionnel) ; « Style sans cœur » → « Style Mushin » (无心流, 無心流·縮地) ; « apothicaire » → « Apothicaire » (藥劑師) ; « chapitre » → « Chapitre » (戰團, chapitre de Space Marine) ; « Secret : Éclair du Dragon » → « Art Secret · Éclair du Dragon » (秘传·龙闪) ; « année terrienne » → « année de Terra » (泰拉年) ; comptes inchangés : 7027 entrées |
 | v1.16 | 01/12/2026 | 740 063 o | 5d278b935088099b8b083b61643adfe8 | Import appli réparé : les 2 fiches Profonds renottées en v1.14 (深潜者, 堕落半鱼人) portaient une virgule non échappée dans la note (8 champs au lieu de 7, récidive de l'incident Felicia du 21/11) et cassaient tout import depuis la v1.14 ; les 2 notes remises en champ CSV unique (guillemets), texte inchangé ; 7027 entrées inchangées ; découverte de l'Archivium des Romans à l'étape A du marathon de relecture intégrale (directive Shenn du 01/12) |
+| v2.0 | 02/12/2026 | 739 961 o | 92568624b45634ef3845fc9517e2ba09 | Grande correction du marathon de relecture intégrale (feu vert de Shenn du 02/12) : 478 fiches modifiées (251 traductions harmonisées sur preuves du corpus, 183 notes, 50 genres dont Undecided pour les 3 obscurs, 56 catégories, 17 raws purgés des caractères interdits) et 17 fiches supprimées (auto-entrées et fragments recréables par l'appli) ; 7010 entrées |
 
 ## data-astartes-1.js (fiches miroir site Astartes 《熊學派的阿斯塔特》, blocs 0-10)
 
-**Version actuelle : v1.2** (01/12/2026, 564091 octets, md5 bd9e212f800764e4eddeabd74313800a.)
+**Version actuelle : v1.3** (02/12/2026, 564018 octets, md5 1ba8c68785022d9764bd1ff48cdb7d35.)
 
 | Version | Date | Taille | md5 | Changement |
 | --- | --- | --- | --- | --- |
 | v1.0 | état servi jusqu'au 26/11 | 394 843 o | d336a011766e5b979c0b360d014fa6c0 | Fiches miroir des blocs 0-10 servant l'affichage du site |
 | v1.1 | 26/11/2026 | 394 870 o | ce45e4c361d1325dcd3a47c03749e7d1 | Alignement canon île sur le CSV v1.14 (ordre de Julien du 26/11) : tr de 黑燕鸥岛 et 黑燕鷗島 « Île de la Guifette noire » → « Île de la Sterne Noire » ; fiche « île de l'Hirondelle Noire » → tr « Île de la Sterne Noire » (forme fautive du traducteur, note alignée sur le CSV) |
 | v1.2 | 01/12/2026 | 564091 o | bd9e212f800764e4eddeabd74313800a | Fiche « CSV final » alignée sur le CSV v1.16 (l'alignement v1.15 du 26/11 n'avait pas été enregistré ici, dérive de 120 o constatée le 01/12 : taille et md5 de la fiche mises à jour, v1.15 -> v1.16) ; fichier reformaté en JSON multi-lignes pour permettre les livraisons futures (égalité profonde du contenu vérifiée par parse JSON, fiches inchangées) |
+| v1.3 | 02/12/2026 | 564018 o | 1ba8c68785022d9764bd1ff48cdb7d35 | Fiche « CSV final » alignée sur le CSV v2.0 (v2.0, 739961 octets, md5 92568624, 7010 entrées, canon revu jusqu'au 02/12, historique v1.0 à v2.0) ; fiches miroir inchangées |
 
 ## csv-40k-corrige.csv (glossaire 《从战锤开启的超次元综漫》)
 
@@ -82,7 +84,7 @@ Note : avant v1.0, ce même EPUB a été publié pendant le marathon sous des no
 
 ## sources/Astartes of the Bear School - section 3 - corrigé COMPLET.epub (EPUB section 3 réparé, import appli)
 
-**Version actuelle : v1.32** (02/12/2026, 631135 octets, md5 202bcf4a0beb55b9448f7636a941a210, blob 212797ebcfa200f02638e776b33c4218ed6621de, commit 2b3a5d60af96bbcb1c3007aacf72779042d21703.)
+**Version actuelle : v1.31** (30/11/2026, 631131 octets, md5 5364af677d955f07ed436d5699170721, blob 7efbf7e8a89bc0f99d478448516c8b67157428f1, commit 424da16eb78367b47abdefd8f04b17f736ebdd83.)
 
 | Version | Date | Taille | md5 | Changement |
 | --- | --- | --- | --- | --- |
@@ -120,7 +122,6 @@ Note : avant v1.0, ce même EPUB a été publié pendant le marathon sous des no
 | v1.29 | 30/11/2026 | 630644 o | d4bed38f4917d757360c960e4743a6ba | CORRECTIF DÉFINITIF v1.27 ET v1.28 (captures IMG_9497/IMG_9498 : l'appli a fait de CHAQUE FICHIER du spine une section, « Chapter (unit_51.xhtml) », 51 entrées qui écrasent l'organisation ; comparaison avec l'export natif de l'appli lot-original.appli.epub et l'EPUB 40K aimé de Julien) : MODÈLE DÉCODÉ DE L'APPLI = 1 entrée de bibliothèque par FICHIER du spine ; parts d'une section = les <h1> du fichier (sinon découpage en blocs de 8192 octets) ; l'export natif de l'appli utilise blocs <h1> + chapitres <h2> ; STRUCTURE v1.29 = retour au fichier UNIQUE de la section (comme v1.25/v1.26) avec les 51 en-têtes d'unités convertis en <h1> « Unité N (Chapitres X à Y) » (51 parts) et les 200 « Chapitre N » en <h2> ; titre de section l1 conservé en tête ; résultat attendu : UNE entrée « 3 - Section 3 (202 - 402) : ... » avec 51 parts = les 51 unités ; contenu de lecture IDENTIQUE à v1.26 octet/octet (paragraphes tous égaux, prouvé par assert), corpus INTACT (md5 2a171de0) ; ne changent que les balises d'en-têtes et dcterms:modified |## sources/Astartes of the Bear School - section 4 - corrigé COMPLET.epub (EPUB section 4 réparé, import appli)
 | v1.30 | 29/11/2026 | 631141 o | 0d3e1333e713e90696282d5091044063 | FINITION S3 (feu vert Julien : fais tout ce qu'il reste) : build complet depuis le corpus audité (md5 85906ff9). Intègre : re-crochetisation canon 【】/「】, repairs de la relecture d'immersion, sweeps du jour (8 potions + 46 regroupement loc + 20 graine génétique) et finition 98 fixs (20 cadratins en virgules + 2 parenthèses, onomatopées TING/Boum-Crac/Ouaaaah, encens 34 minuscules, Ministère de l'Intérieur x39, standards des Sorceleurs). Scolopendres : garde 0 fix (Larousse n.f.). |
 | v1.31 | 30/11/2026 | 631131 o | 5364af677d955f07ed436d5699170721 | PHASE 18 (casse) : déesse minuscule 2 fixs (l.273, l.4016 ; règle Le Robert + OQLF, polythéisme) ; sorceleur minuscule 787 occ (choix Julien option a, usage officiel de la licence), 3 caps de position légitimes (l.4688, l.4707, l.5287) ; corpus md5 608fe252 |
-| v1.32 | 02/12/2026 | 631135 o | 202bcf4a0beb55b9448f7636a941a210 | FIX Charge de Tranchage ch215 (signalement de Julien, capture IMG_9547) : preuve ZH 【斬擊蓄力】 typé lenticulaires chez l'auteur (九層 = 9 couches) ; typage 「」 appliqué, convention techniques d'arme (étalons ch702 「Entaille chargée」, ch268 「Ichimonji」, ch619 「Torrent」) ; recensement complet : S3 2 occurrences (ch215 fixé, ch268 ZH non typé = garde pure), S4 0, S5 0 ; une seule ligne de contenu changée (L696), structure et corpus identiques par ailleurs ; corpus md5 1b902b54e2aa607de90724f7f22b6bc4 |
 
 **Version actuelle : v2.8** (30/11/2026, 648336 octets, md5 d966cc466ea978daa7a5ef995fdf5fd1, blob 162ca8cc674a3af52c0bbc9d66954a5cb918ea21, commit a5d1335a2c0a8c1ef289a522d71d406442f01dc5.)
 
