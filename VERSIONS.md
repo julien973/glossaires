@@ -149,11 +149,12 @@ Note : avant v1.0, ce même EPUB a été publié pendant le marathon sous des no
 
 ## sources/Astartes of the Bear School - section 5 - corrigé COMPLET.epub (EPUB section 5 réparé, import appli)
 
-**Version actuelle : v1.0** (03/12/2026, 655070 octets, md5 49988637d7d60edeb5dcffe623f40df7, blob 59d9f7701c6738b538b1d772adeac41a68296848, commit 2fd76dfad6f617faa28425a433df588c3007eb93.)
+**Version actuelle : v1.1** (03/12/2026, 655071 octets, md5 32cc2b035140a6c83398db1e251f898e, blob 340d1fa843342c0c7a3ea3b72a28cab639574990, commit d8e44b0dc9cc6af3af512d85eee9fa1736953bfa.)
 
 | Version | Date | Taille | md5 | Changement |
 | --- | --- | --- | --- | --- |
 | v1.0 | 03/12/2026 | 655 070 o | 49988637d7d60edeb5dcffe623f40df7 | PREMIÈRE MISE EN LIGNE de la section 5, construite par l'Atelier de la Compréhension (feu vert de Julien du 03/12) : 200 chapitres (chs auteur 602-801, affichage 605 à 808), 51 unités « Unité N (Chapitres A à B) », jonction S4 en ligne vérifiée (Volume 10, suite directe du « Chapitre 49 : Livraison »), 200 rappels verbatim (doubles si moins de 120 caractères : 119) + 200 labels « (Fin du chapitre) » (22 ajoutés) ; corpus bâti depuis fr-repare (md5 e4850931, 13 890 paras) APRÈS le cycle qualité complet : Phases 13-14 mode complet + immersion 50/50, 14.9 en 5 vagues (297 fixs : Val putride MASC, Brokilon, Boule de velours, crochets ZH typage miroir, casses Sorcier/Sorcière/Magicien, renommage canon 【Fléau des Comtes】 du titre 獵爵 décision de Julien, harmonisation étoiles MH 星級, dyad Lann↔Thaler, harmonisation canon 40K « Enfants de l'Empereur » ×19 conformément au lexique-40k verrouillé) et Phase 14.10 (7 fixs : 暴徒 = « brute » ×3 + titre ch698, 豆丁 = « petits », 4 apostrophes curly harmonisées) ; ZH uniforme 帝皇之子, zéro « Emperor's Children », zéro « Duc Chasseur », zéro CJK dans le corps, guillemets équilibrés 3905/3905, XML bien formé, mimetype STORED |
+| v1.1 | 03/12/2026 | 655 071 o | 32cc2b035140a6c83398db1e251f898e | PASSE TYPOLOGIE : 45 fixs (43 du 03/12 : 32 techniques vers crochets bas dont Sort d'accélération x13, Griffes féroces x4, Puissance Absolue x3, Miasme x2, Foudre d'Alzur x2, télépathie, Boucliers d'Alzur et de Margarita, poumons multiples, Combustion des Gemmes de wyverne ; + 11 titres vers crochets hauts prouvés ZH occurrence par occurrence : Fléau des Comtes, Corail, Démon aux cheveux d'argent, Quatorzième de la Colline x2, Cendres, Chasse Sauvage x5 ; + 2 Grande épée du Torrent ch754) ; chaîne corpus fr-repare 549b7332 ; jonction ch602 resynchronisée sur la fin réelle du S4 v2.10 en ligne ; rebuild complet build-s5-v11.py, structure v1.0 conservée (51 unités h1, 200 chapitres h2) |
 
 ## Autres EPUB fusionnés livrés
 
