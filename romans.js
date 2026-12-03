@@ -70,7 +70,7 @@ const ROMANS = [
       { label: "la section 4 corrigée", ver: "v2.11",
         href: "sources/Astartes%20of%20the%20Bear%20School%20-%20section%204%20-%20corrig%C3%A9%20COMPLET.epub",
         nom: "Astartes of the Bear School - section 4 - corrigé COMPLET.epub" },
-      { label: "la section 5 corrigée", ver: "v1.1",
+      { label: "la section 5 corrigée", ver: "v1.2",
         href: "sources/Astartes%20of%20the%20Bear%20School%20-%20section%205%20-%20corrig%C3%A9%20COMPLET.epub",
         nom: "Astartes of the Bear School - section 5 - corrigé COMPLET.epub" }
     ]
