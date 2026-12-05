@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-# ASCENSEUR BINAIRE, moteur de depot v3 (L Atelier de la Comprehension, 05/12/2026).
-# Appele par .github/workflows/ascenseur-binaire.yml. Garanties :
+# ASCENSEUR BINAIRE, moteur de depot v4 (L Atelier de la Comprehension, 05/12/2026).
+# Garanties :
+#  - identite git configuree AVANT tout travail (v4 : sans elle, le rapport d echec ne pouvait pas etre committe) ;
 #  - aucun commit si le md5 du binaire reassemble ne correspond pas a DEPOSE.json ;
 #  - aucune erreur si le manifeste a disparu (relance apres nettoyage = no-op) ;
 #  - le commit de nettoyage porte [skip ci] pour ne pas redeclencher le workflow ;
-#  - en cas d echec : un RAPPORT.txt est pousse dans le pipeline (pas de depot EPUB) ;
-#  - v3 : push en HEAD:main (checkout@v4 laisse un HEAD detache, git push seul echoue).
+#  - en cas d echec : RAPPORT.txt pousse dans le pipeline (best effort) + issue ouverte par le workflow.
+# v3 : push en HEAD:main (checkout@v4 laisse un HEAD detache, git push seul echoue).
 import json, base64, hashlib, os, subprocess, sys, traceback
 
 MANIFEST = 'sources/pipeline-b64/DEPOSE.json'
@@ -24,10 +25,13 @@ def rapport(txt):
         sh('git', 'add', '--', REPORT)
         sh('git', 'commit', '-m', 'ascenseur binaire : rapport (pas de depot, pipeline intact)')
         sh('git', 'push', 'origin', 'HEAD:main')
+        print('RAPPORT POUSSE : ' + REPORT)
     except Exception as e:
-        print('rapport non pousse :', e)
+        print('RAPPORT NON POUSSE : ' + str(e))
 
 try:
+    sh('git', 'config', 'user.name', 'atelier-ascenseur')
+    sh('git', 'config', 'user.email', 'actions@users.noreply.github.com')
     if not os.path.exists(MANIFEST):
         print('manifeste absent : rien a deposer, sortie propre')
         sys.exit(0)
@@ -49,8 +53,6 @@ try:
     with open(target, 'wb') as f:
         f.write(buf)
     print('binaire ecrit :', target)
-    sh('git', 'config', 'user.name', 'atelier-ascenseur')
-    sh('git', 'config', 'user.email', 'actions@users.noreply.github.com')
     sh('git', 'add', '--', target)
     sh('git', 'rm', '-r', '-q', '--ignore-unmatch', 'sources/pipeline-b64')
     msg = 'ascenseur binaire : depot EPUB (md5 %s) [skip ci]' % expected
