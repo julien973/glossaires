@@ -1,23 +1,28 @@
-name: ascenseur-binaire
-# ASCENSEUR BINAIRE v2 (L'Atelier de la Comprehension, 05/12/2026).
-# Pourquoi : le connecteur GitHub (seule voie de push depuis toute session, mobile comprise)
-# ne pousse que du TEXTE ; un EPUB est un fichier binaire (archive zip).
-# Comment : l Atelier pousse l EPUB en base 64 dans sources/pipeline-b64/
-# (parts part-000.b64 ... + manifeste DEPOSE.json). Ce workflow appelle le moteur
-# .github/scripts/lift.py qui assemble, VERIFIE LE MD5 CONTRE DEPOSE.json AVANT TOUT
-# COMMIT, depose le binaire a sa place finale, puis nettoie le pipeline.
-# Tout echec de md5 = aucun commit. v2 : moteur en fichier separe (le heredoc
-# indente de la v1 cassait la step, et GITHUB_ENV ne s applique pas a la step courante).
+name: ascenseur binaire
 on:
   push:
     branches: [main]
-    paths: ['sources/pipeline-b64/DEPOSE.json']
+    paths:
+      - 'sources/pipeline-b64/DEPOSE.json'
+      - '.github/workflows/ascenseur-binaire.yml'
+      - '.github/scripts/lift.py'
+      - '.github/scripts/rapport.py'
 permissions:
   contents: write
+  issues: write
 jobs:
   depose:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assembler, verifier md5, deposer
-        run: python3 .github/scripts/lift.py
+      - name: moteur
+        id: lift
+        run: |
+          set +e
+          mkdir -p sources/pipeline-b64
+          python3 .github/scripts/lift.py 2>&1 | tee sources/pipeline-b64/LOG.txt
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+      - name: diagnostic (issue si echec)
+        if: steps.lift.outputs.exit_code != '0'
+        run: python3 .github/scripts/rapport.py
