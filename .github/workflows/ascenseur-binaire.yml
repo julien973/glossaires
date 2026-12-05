@@ -26,3 +26,8 @@ jobs:
       - name: diagnostic (issue si echec)
         if: steps.lift.outputs.exit_code != '0'
         run: python3 .github/scripts/rapport.py
+      - name: verdict (le run doit etre rouge si le moteur echoue)
+        if: steps.lift.outputs.exit_code != '0'
+        run: |
+          echo "moteur en echec : voir sources/pipeline-b64/RAPPORT.txt et l issue ouverte"
+          exit 1
