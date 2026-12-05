@@ -1,11 +1,13 @@
 name: ascenseur-binaire
-# ASCENSEUR BINAIRE (L'Atelier de la Compréhension, 05/12/2026).
+# ASCENSEUR BINAIRE v2 (L'Atelier de la Comprehension, 05/12/2026).
 # Pourquoi : le connecteur GitHub (seule voie de push depuis toute session, mobile comprise)
 # ne pousse que du TEXTE ; un EPUB est un fichier binaire (archive zip).
-# Comment : l'Atelier pousse l'EPUB en base 64 dans sources/pipeline-b64/
-# (parts part-000.b64 ... + manifeste DEPOSE.json). Ce workflow s'assemble,
-# VÉRIFIE LE MD5 CONTRE DEPOSE.json AVANT TOUT COMMIT, dépose le binaire
-# à sa place finale, puis nettoie le pipeline. Tout échec de md5 = aucun commit.
+# Comment : l Atelier pousse l EPUB en base 64 dans sources/pipeline-b64/
+# (parts part-000.b64 ... + manifeste DEPOSE.json). Ce workflow appelle le moteur
+# .github/scripts/lift.py qui assemble, VERIFIE LE MD5 CONTRE DEPOSE.json AVANT TOUT
+# COMMIT, depose le binaire a sa place finale, puis nettoie le pipeline.
+# Tout echec de md5 = aucun commit. v2 : moteur en fichier separe (le heredoc
+# indente de la v1 cassait la step, et GITHUB_ENV ne s applique pas a la step courante).
 on:
   push:
     branches: [main]
@@ -18,31 +20,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Assembler, verifier md5, deposer
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json, base64, hashlib, os, sys
-          d = json.load(open('sources/pipeline-b64/DEPOSE.json'))
-          target, expected, n = d['target'], d['md5'], d['parts']
-          buf = b''
-          for i in range(n):
-              with open('sources/pipeline-b64/part-%03d.b64' % i, 'rb') as f:
-                  buf += base64.b64decode(f.read())
-          actual = hashlib.md5(buf).hexdigest()
-          if actual != expected:
-              print('MD5 DIFFERENT : %s != %s' % (actual, expected))
-              sys.exit(1)
-          os.makedirs(os.path.dirname(target), exist_ok=True)
-          with open(target, 'wb') as f:
-              f.write(buf)
-          with open(os.environ['GITHUB_ENV'], 'a') as f:
-              f.write('TARGET=%s\n' % target)
-              f.write('EXPECTED=%s\n' % expected)
-          print('md5 OK :', actual)
-          PY
-          git config user.name "atelier-ascenseur"
-          git config user.email "actions@users.noreply.github.com"
-          git add "$TARGET"
-          git rm -r -q sources/pipeline-b64
-          git commit -m "ascenseur binaire : depot EPUB (md5 $EXPECTED)"
-          git push
+        run: python3 .github/scripts/lift.py
