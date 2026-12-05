@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
-# ASCENSEUR BINAIRE, moteur de depot v4 (L Atelier de la Comprehension, 05/12/2026).
+# ASCENSEUR BINAIRE, moteur de depot v5 (L Atelier de la Comprehension, 05/12/2026).
 # Garanties :
-#  - identite git configuree AVANT tout travail (v4 : sans elle, le rapport d echec ne pouvait pas etre committe) ;
+#  - identite git configuree AVANT tout travail ;
 #  - aucun commit si le md5 du binaire reassemble ne correspond pas a DEPOSE.json ;
 #  - aucune erreur si le manifeste a disparu (relance apres nettoyage = no-op) ;
 #  - le commit de nettoyage porte [skip ci] pour ne pas redeclencher le workflow ;
-#  - en cas d echec : RAPPORT.txt pousse dans le pipeline (best effort) + issue ouverte par le workflow.
-# v3 : push en HEAD:main (checkout@v4 laisse un HEAD detache, git push seul echoue).
+#  - en cas d echec : RAPPORT.txt pousse dans le pipeline + issue par le workflow.
+# v5 : decodage du flux b64 COMPLET en une seule passe. Les parts de 106000 caracteres
+#      contiennent des sauts de ligne (wrapping 76 col.) : chaque part seule se termine
+#      au milieu d un quad base64 -> Incorrect padding. Le flux entier, lui, est valide.
+# v4 : identite git AVANT tout travail. v3 : push en HEAD:main (HEAD detache de checkout@v4).
 import json, base64, hashlib, os, subprocess, sys, traceback
 
 MANIFEST = 'sources/pipeline-b64/DEPOSE.json'
@@ -39,10 +42,12 @@ try:
         d = json.load(f)
     target, expected = d['target'], d['md5']
     n, size = int(d['parts']), int(d['size'])
-    buf = b''
+    raw = ''
     for i in range(n):
         with open('sources/pipeline-b64/part-%03d.b64' % i, 'rb') as f:
-            buf += base64.b64decode(f.read())
+            raw += f.read().decode('ascii', 'replace')
+    print('caracteres b64 lus (avec sauts de ligne) :', len(raw))
+    buf = base64.b64decode(''.join(raw.split()))
     actual = hashlib.md5(buf).hexdigest()
     print('attendu :', expected)
     print('obtenu  :', actual)
