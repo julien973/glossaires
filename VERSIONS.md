@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 35a0f68bc21a0a62e6f915ff88f3051126ed19c4)
 # VERSIONS des fichiers livrés
 
 Règle posée par Julien le 21/11/2026 : chaque fichier livré dans ce dépôt porte sa **propre version**, indépendante de la version du site (qui, elle, change à chaque page et ne compte pas ici). Sa toute première mise en ligne = **v1.0**. Chaque modification, correction ou mise à jour = **+0.1** (v1.1, v1.2, v1.3...). Une refonte structurelle du fichier = passage au majeur suivant (v2.0). Chaque futur push annonce la version du fichier dans son message de commit et met ce registre à jour dans la foulée. Ce registre est le journal des versions lui-même : il est daté, pas versionné.

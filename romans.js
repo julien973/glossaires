@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 77ca48b35505baa02e9f12a00f104aefa4fd6cc3)
 // ─────────────────────────────────────────────────────────────
 // Registre des romans du site « Glossaires ».
 // Un roman = une entrée ici + un fichier de données.
