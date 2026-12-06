@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 77ca48b35505baa02e9f12a00f104aefa4fd6cc3)
 // ─────────────────────────────────────────────────────────────
 // Registre des romans du site « Glossaires ».
 // Un roman = une entrée ici + un fichier de données.
@@ -64,7 +65,7 @@ const ROMANS = [
       { label: "la section 2 corrigée", ver: "v1.20",
         href: "sources/Astartes%20of%20the%20Bear%20Schoo%20section%202%20-%20corrige%20COMPLET.epub",
         nom: "Astartes of the Bear Schoo section 2 - corrige COMPLET.epub" },
-      { label: "la section 3 corrigée", ver: "v1.39",
+      { label: "la section 3 corrigée", ver: "v1.40",
         href: "sources/Astartes%20of%20the%20Bear%20School%20-%20section%203%20-%20corrig%C3%A9%20COMPLET.epub",
         nom: "Astartes of the Bear School - section 3 - corrigé COMPLET.epub" },
       { label: "la section 4 corrigée", ver: "v2.11",
