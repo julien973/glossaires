@@ -1,7 +1,0 @@
-Mod : CenteredExplorationCamera
-Date : 2026-12-11 18:30:41
-Code de sortie : 3
-Duree avant crash : 21 s
-Test numero : 15 sur 61
-UE4SS.log sauvegarde : True
-Dossier de crash copie : UECC-Windows-E050974C495D247D05242FBD9EBE5199_0000

@@ -1,7 +1,0 @@
-==== NOUVEAU TEST ====
-Mod : SET_FINAL
-Date : 2026-12-11 22:01:47
-Code de sortie : 3
-Duree avant crash : 18 s
-Signatures HashTables actives : OUI
-Dossier de crash copie : UECC-Windows-DB026C9B46E546606D2B24927C984C42_0000
