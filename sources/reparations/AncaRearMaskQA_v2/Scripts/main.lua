@@ -25,7 +25,7 @@ local function patch()
     emit(ok and result or ("Skipped: " .. tostring(result)))
 end
 -- Fix dispatch 2026-12-12 : hooks LoadMap retires (le declenchement du hook crashe le jeu sur ce build avant d'executer le callback Lua).
-RegisterHook("/Script/Engine.PlayerController:ClientRestart", function() ExecuteInGameThread(patch) end)
+RegisterHook("/Script/Engine.PlayerController:ClientRestart", function() patch() end)
 LoopAsync(10000, function() ExecuteInGameThread(patch) return false end)
 ExecuteInGameThread(patch)
 print("[AncaRearMaskQA] dispatch fix 2026-12-12 actif\n")
