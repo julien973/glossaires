@@ -1,0 +1,730 @@
+[2026-12-11 12:53:40.2429259] Console created
+[2026-12-11 12:53:40.2507484] UE4SS - v4.0.0 - Git SHA #30afe5ff
+[2026-12-11 12:53:40.2510768] Timezone: Europe/Paris
+[2026-12-11 12:53:40.2544707] UE4SS Build Configuration: Game__Shipping__Win64 (MSVC)
+[2026-12-11 12:53:40.2567828] Setting up mods...
+[2026-12-11 12:53:40.2569400] Loading mods from: D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss\Mods
+[2026-12-11 12:53:40.2608959] Starting mods (from mods.txt (D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
+[2026-12-11 12:53:40.2624298] Starting mods (from enabled.txt (D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss\Mods), no defined load order)...
+[2026-12-11 12:53:40.2626801] Mod '0_ModCore_UE4SSLuaEventBridge' has enabled.txt, starting mod.
+[2026-12-11 12:53:40.2640837] [UE4SSLuaEventBridge bootstrap] started implementation 1.4.0
+[2026-12-11 12:53:40.2642027] Mod '0_ModCore_UE4SSLuaFileBridge' has enabled.txt, starting mod.
+[2026-12-11 12:53:40.2662793] [UE4SSLuaFileBridge] game folder D:/Games/The Blood of Dawnwalker (2026)/The Blood of Dawnwalker, user folder C:/Users/Shenn/AppData/Local/Dawnwalker, mods folder D:/Games/The Blood of Dawnwalker (2026)/The Blood of Dawnwalker/Dawnwalker/Binaries/Win64/ue4ss/Mods
+[2026-12-11 12:53:40.2670094] [UE4SSLuaFileBridge bootstrap] started implementation 1.2.0
+[2026-12-11 12:53:40.2671171] Mod '0_ModCore_UE4SSLuaLogBridge' has enabled.txt, starting mod.
+[2026-12-11 12:53:40.2774241] [UE4SSLuaLogBridge bootstrap] started implementation 1.0.0
+[2026-12-11 12:53:40.2776723] Mod '0_ModCore_UE4SSLuaSoundBridge' has enabled.txt, starting mod.
+[2026-12-11 12:53:40.2790422] [UE4SSLuaSoundBridge bootstrap] started implementation 1.2.0
+[2026-12-11 12:53:40.2793794] No specific game configuration found, using default configuration file
+[2026-12-11 12:53:40.2795169] Config: D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss\UE4SS-settings.ini
+
+[2026-12-11 12:53:40.2795958] root directory: D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss
+[2026-12-11 12:53:40.2796635] working directory: D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss
+[2026-12-11 12:53:40.2797652] game executable directory: D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64
+[2026-12-11 12:53:40.2801768] game executable: D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\Dawnwalker.exe (180534064 bytes)
+
+
+[2026-12-11 12:53:40.2803633] mods directories: 
+[2026-12-11 12:53:40.2804805] [0] D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss\Mods
+[2026-12-11 12:53:40.2806129] 
+[2026-12-11 12:53:40.2807385] log directory: D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss
+[2026-12-11 12:53:40.2808590] object dumper directory: D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss
+
+
+[2026-12-11 12:53:40.2858036] PS Scan attempt 1 (Phase 2)
+[2026-12-11 12:53:40.2861105] [PS] Reading image
+[2026-12-11 12:53:40.2863682] [PS] Starting scan
+[2026-12-11 12:53:40.9368178] [PS] Scan finished in 650.3259ms
+[2026-12-11 12:53:40.9371068] [PS] Found BuildConfiguration: Shipping
+[2026-12-11 12:53:40.9377774] [PS] Found Stats: Off
+[2026-12-11 12:53:40.9382793] [PS] Found GUObjectArray: 0x7ff7575c0e40
+[2026-12-11 12:53:40.9384037] [PS] Found GMalloc: 0x7ff75762cca8
+[2026-12-11 12:53:40.9386708] [PS] Found FName::ToString: 0x7ff74e1f066c
+[2026-12-11 12:53:40.9388596] [PS] Found FName::FName(wchar_t*): 0x7ff74e2e6e58
+[2026-12-11 12:53:40.9391263] [PS] Found StaticConstructObject_Internal: 0x7ff74e292c04
+[2026-12-11 12:53:40.9392293] [PS] Failed to find FUObjectHashTables::Get(): FUObjectHashTablesGet: expected at least one value
+[2026-12-11 12:53:40.9394754] [PS] You can supply your own AOB in 'UE4SS_Signatures/GUObjectHashTables.lua'
+[2026-12-11 12:53:40.9396307] [PS] Found GNatives: 0x7ff75753bfd0
+[2026-12-11 12:53:40.9397720] [PS] Failed to find ConsoleManagerSingleton: ConsoleManagerSingleton: found >=4 unique values [7FF74E6F9E74, 7FF74F397AE8, 7FF751D9E9D0, 7FF752A750A4]
+[2026-12-11 12:53:40.9404141] [PS] You can supply your own AOB in 'UE4SS_Signatures/ConsoleManager.lua'
+[2026-12-11 12:53:40.9405467] [PS] Found GameEngineTick: 0x7ff74fa770b8
+[2026-12-11 12:53:40.9406780] PS scan successful
+[2026-12-11 12:53:40.9410327] Build configuration: shipping, detected
+[2026-12-11 12:53:40.9411636] Stats: off, detected
+[2026-12-11 12:53:40.9421369] Running second pass of Lua override scans
+[2026-12-11 12:53:40.9422864] Lua Scan attempt 1 (Phase 2)
+[2026-12-11 12:53:40.9425496] Phase 2: Verifying FName constructor...
+[2026-12-11 12:53:40.9432484] [UE4SS.FNameConstructor.FNameConstructorVerificationHook] Added posthook with Id '0X8000200000000001'!
+[2026-12-11 12:53:40.9434457] FName constructor verified at 0x00007FF74E2E6E58
+[2026-12-11 12:53:40.9435713] Using engine version: 5.5
+[2026-12-11 12:53:40.9437502] Waiting for object construction...
+[2026-12-11 12:53:43.6490877] Still waiting for object construction, 8099 objects constructed so far
+[2026-12-11 12:53:45.8483410] Still waiting for object construction, 8099 objects constructed so far
+[2026-12-11 12:53:47.6676916] Locating KismetStringLibrary...
+[2026-12-11 12:53:47.6684362] KismetStringLibrary located: 0x00007FF3E5A04A00 [n: 3EA82]
+[2026-12-11 12:53:47.6694621] Locating KismetStringLibrary:Conv_NameToString...
+[2026-12-11 12:53:47.8275909] KismetStringLibrary:Conv_NameToString located: 0x00007FF3E5FFCC50 [n: 3EB81]
+[2026-12-11 12:53:47.8281097] Locating KismetStringLibrary CDO...
+[2026-12-11 12:53:48.1836014] KismetStringLibrary CDO located: 0x00007FF3E62CA8A0 [n: 283A34]
+[2026-12-11 12:53:48.1843059] Already constructed: ["/Script/CoreUObject", "Class"]
+[2026-12-11 12:53:48.1876628] Already constructed: ["/Script/CoreUObject"]
+[2026-12-11 12:53:48.1889428] Already constructed: ["/Script/CoreUObject", "Struct"]
+[2026-12-11 12:53:48.1901201] Already constructed: ["/Script/Engine", "Pawn"]
+[2026-12-11 12:53:48.1910532] Already constructed: ["/Script/Engine", "Character"]
+[2026-12-11 12:53:48.1926668] Already constructed: ["/Script/Engine", "Actor"]
+[2026-12-11 12:53:48.1958777] Already constructed: ["/Script/Engine", "Default__DefaultPawn"]
+[2026-12-11 12:53:48.1991316] Already constructed: ["/Script/Engine", "Default__MaterialExpression"]
+[2026-12-11 12:53:48.2004252] Already constructed: ["/Script/Engine", "ActorComponent"]
+[2026-12-11 12:53:48.2026883] Already constructed: ["/Script/Engine", "MovementComponent"]
+[2026-12-11 12:53:48.2037626] Already constructed: ["/Script/Engine", "HUD"]
+[2026-12-11 12:53:48.2049425] Already constructed: ["/Script/Engine", "PlayerController"]
+[2026-12-11 12:53:48.2064423] Already constructed: ["/Script/Engine", "PlayerCameraManager"]
+[2026-12-11 12:53:48.2087566] Already constructed: ["/Script/CoreUObject", "Vector"]
+[2026-12-11 12:53:48.2145418] Already constructed: ["/Script/Engine", "HitResult"]
+[2026-12-11 12:53:48.2186129] Already constructed: ["/Script/CoreUObject", "OrientedBox"]
+[2026-12-11 12:53:48.2206449] Already constructed: ["/Script/CoreUObject", "EInterpCurveMode"]
+[2026-12-11 12:53:48.2249030] Already constructed: ["/Script/Engine", "ENetRole"]
+[2026-12-11 12:53:48.2267964] Already constructed: ["/Script/MovieScene", "MovieSceneEditorData"]
+[2026-12-11 12:53:48.2280942] Already constructed: ["/Script/UMG", "Widget"]
+[2026-12-11 12:53:48.2307734] Already constructed: ["/Script/UMG", "ComboBoxString"]
+[2026-12-11 12:53:48.2323246] Already constructed: ["/Script/CoreUObject", "Interface"]
+[2026-12-11 12:53:48.2334870] Object CDO: 0x00007FF3E5CD9F90 [n: 19DBDF]
+[2026-12-11 12:53:48.2515564] Struct CDO: 0x00007FF3E5CE2178 [n: 1AF3B6]
+[2026-12-11 12:53:48.2520277] Finding 'GameEngine'
+[2026-12-11 12:53:48.2583400] Could not find 'GameEngine', falling back to '/Script/Engine.Default__GameEngine'
+[2026-12-11 12:53:48.3153930] GameEngine CDO/Instance: 0x00007FF3E62C5BA0 [n: 28360A]
+[2026-12-11 12:53:48.3159370] Finding 'GameModeBase'
+[2026-12-11 12:53:48.3217078] Could not find 'GameModeBase', falling back to '/Script/Engine.Default__GameModeBase'
+[2026-12-11 12:53:48.3813799] GameMode CDO/Instance: 0x00007FF3E62C7B68 [n: 2837D4]
+[2026-12-11 12:53:48.4449451] Actor CDO: 0x00007FF3E62546B8 [n: 27DA1E]
+[2026-12-11 12:53:48.4454451] Finding 'GameViewportClient'
+[2026-12-11 12:53:48.4528072] Could not find 'GameViewportClient', falling back to '/Script/Engine.Default__GameViewportClient'
+[2026-12-11 12:53:48.5222931] GameViewportClient CDO/Instance: 0x00007FF3E62C8D20 [n: 283836]
+[2026-12-11 12:53:48.5229458] Finding GameEngine::LoadMap
+[2026-12-11 12:53:48.5243555] GameEngine::LoadMap address 0x7ff74ea473e0
+[2026-12-11 12:53:48.5245623] Finding GameEngine::Tick
+[2026-12-11 12:53:48.5247637] GameEngine::Tick address (vtable: 0x7ff74fa770b8; scan: 0x7ff74fa770b8)
+[2026-12-11 12:53:48.5249799] Using scan address for GameEngine::Tick
+[2026-12-11 12:53:48.5271921] [UE4SS.EngineTick.GameThreadInitializer] Added prehook with Id '0X6020000000000001'!
+[2026-12-11 12:53:48.5275459] Finding GameModeBase::InitGameState
+[2026-12-11 12:53:48.5279160] GameModeBase::InitGameState address 0x7ff74e922728
+[2026-12-11 12:53:48.5281625] Finding AActor::BeginPlay
+[2026-12-11 12:53:48.5287913] AActor::BeginPlay address 0x7ff74e2d5644
+[2026-12-11 12:53:48.5290133] Finding AActor::EndPlay
+[2026-12-11 12:53:48.5295412] AActor::EndPlay address 0x7ff74e1c9518
+[2026-12-11 12:53:48.5298484] Finding AActor::Tick
+[2026-12-11 12:53:48.5302339] AActor::Tick address 0x7ff74e2d5e60
+[2026-12-11 12:53:48.5306393] Finding GameViewportClient::Tick
+[2026-12-11 12:53:48.5309330] GameViewportClient::Tick address 0x7ff7512c841c
+[2026-12-11 12:53:48.5316394] Finding ProcessEvent
+[2026-12-11 12:53:48.5318360] ProcessEvent address 0x7ff74e2302c8
+[2026-12-11 12:53:48.5320227] Finding ProcessConsoleExec
+[2026-12-11 12:53:48.5325271] ProcessConsoleExec address 0x7ff74e9215b0
+[2026-12-11 12:53:48.5328639] Finding UStruct::Link
+[2026-12-11 12:53:48.5331392] UStruct::Link address 0x7ff74e69676c
+[2026-12-11 12:53:48.5340267] Initializing global FName variables
+[2026-12-11 12:53:48.5344443] Constructed 0 of 0 objects
+[2026-12-11 12:53:48.5347144] Initializing type system
+[2026-12-11 12:53:48.8310872] FText size detected as 0x10 bytes.
+[2026-12-11 12:53:48.8431064] FSoftObjectPath layout: size 0x20, SubPathString at 0x10, FTopLevelAssetPath shape, from reflection
+[2026-12-11 12:53:48.8437306] FSoftObjectPtr layout: size 0x28, ObjectID at 0x8, from reflection
+[2026-12-11 12:53:48.8447700] Finding ProcessInternal
+[2026-12-11 12:53:48.8464791] ProcessInternal address: 0x7ff74ebbb9a4
+[2026-12-11 12:53:48.8470447] Finding ProcessLocalScriptFunction
+[2026-12-11 12:53:48.8476619] UnrealConfig.FExecVTableOffsetInLocalPlayer: 28
+[2026-12-11 12:53:48.8489795] Post-initialization: GMalloc: 0x7ff75762cca8 -> 0x20114c79010
+[2026-12-11 12:53:48.8494306] Adding shutdown listener
+[2026-12-11 12:53:48.8496892] Starting callback garbage collector!
+[2026-12-11 12:53:48.8500453] Hooking StaticConstructObject for searcher pools
+[2026-12-11 12:53:48.8513374] [UE4SS.StaticConstructObject.ObjectSearcherPoolHook] Added posthook with Id '0X9000000000000001'!
+[2026-12-11 12:53:48.8515431] FAssetData Size: 0x68
+[2026-12-11 12:53:48.8518702] FVector Size: 0x18
+[2026-12-11 12:53:48.8526027] FQuat Size: 0x20
+[2026-12-11 12:53:48.8529041] FFieldVariant Size: 0x8
+[2026-12-11 12:53:48.8534839] FText Size: 0x10
+[2026-12-11 12:53:48.8538091] FName Size: 0x8
+[2026-12-11 12:53:48.8540891] FName Alignment: 0x4
+[2026-12-11 12:53:48.8544656] 
+##### MEMBER OFFSETS START (Coalesced) #####
+
+[2026-12-11 12:53:48.8547588] UObjectBase::NamePrivate = 0x18
+[2026-12-11 12:53:48.8549533] UObjectBase::ObjectFlags = 0x8
+[2026-12-11 12:53:48.8553955] UObjectBase::ClassPrivate = 0x10
+[2026-12-11 12:53:48.8556582] UObjectBase::InternalIndex_Private = 0xC
+[2026-12-11 12:53:48.8559323] UObjectBase::OuterPrivate = 0x20
+[2026-12-11 12:53:48.8565553] UObjectBase::UEP_TotalSize = 0x28
+[2026-12-11 12:53:48.8567716] UScriptStruct::ICppStructOps::Size = 0x8
+[2026-12-11 12:53:48.8572577] UScriptStruct::ICppStructOps::Alignment = 0xC
+[2026-12-11 12:53:48.8576401] UScriptStruct::ICppStructOps::UEP_TotalSize = 0x10
+[2026-12-11 12:53:48.8578464] UStruct::SuperStruct = 0x40
+[2026-12-11 12:53:48.8581060] UStruct::ChildProperties = 0x50
+[2026-12-11 12:53:48.8582254] UStruct::Children = 0x48
+[2026-12-11 12:53:48.8585802] UStruct::PropertiesSize = 0x58
+[2026-12-11 12:53:48.8587008] UStruct::UnresolvedScriptProperties = 0xA0
+[2026-12-11 12:53:48.8588501] UStruct::MinAlignment = 0x5C
+[2026-12-11 12:53:48.8589631] UStruct::PropertyLink = 0x70
+[2026-12-11 12:53:48.8591239] UStruct::Script = 0x60
+[2026-12-11 12:53:48.8599088] UStruct::RefLink = 0x78
+[2026-12-11 12:53:48.8602367] UStruct::DestructorLink = 0x80
+[2026-12-11 12:53:48.8605854] UStruct::PostConstructLink = 0x88
+[2026-12-11 12:53:48.8608732] UStruct::ScriptAndPropertyObjectReferences = 0x90
+[2026-12-11 12:53:48.8611062] UStruct::UEP_TotalSize = 0xB0
+[2026-12-11 12:53:48.8617351] UScriptStruct::UEP_TotalSize = 0xC0
+[2026-12-11 12:53:48.8619175] UScriptStruct::CppStructOps = 0xB8
+[2026-12-11 12:53:48.8620587] UScriptStruct::StructFlags = 0xB0
+[2026-12-11 12:53:48.8624512] UScriptStruct::bPrepareCppStructOpsCompleted = 0xB4
+[2026-12-11 12:53:48.8626353] UClass::ClassConstructor = 0xB0
+[2026-12-11 12:53:48.8628478] UClass::ClassVTableHelperCtorCaller = 0xB8
+[2026-12-11 12:53:48.8641292] UClass::ClassUnique = 0xC8
+[2026-12-11 12:53:48.8669935] UClass::ClassCastFlags = 0xD8
+[2026-12-11 12:53:48.8674153] UClass::FirstOwnedClassRep = 0xCC
+[2026-12-11 12:53:48.8678649] UClass::ClassWithin = 0xE0
+[2026-12-11 12:53:48.8685785] UClass::bLayoutChanging = 0xD1
+[2026-12-11 12:53:48.8688098] UClass::ClassConfigName = 0xE8
+[2026-12-11 12:53:48.8690523] UClass::bCooked = 0xD0
+[2026-12-11 12:53:48.8697983] UClass::ClassFlags = 0xD4
+[2026-12-11 12:53:48.8700823] UClass::NetFields = 0x100
+[2026-12-11 12:53:48.8703952] UClass::ClassDefaultObject = 0x110
+[2026-12-11 12:53:48.8706253] UClass::SparseClassData = 0x118
+[2026-12-11 12:53:48.8709097] UClass::SparseClassDataStruct = 0x120
+[2026-12-11 12:53:48.8715439] UClass::FuncMap = 0x128
+[2026-12-11 12:53:48.8717809] UClass::AllFunctionsCache = 0x180
+[2026-12-11 12:53:48.8724516] UClass::Interfaces = 0x1D8
+[2026-12-11 12:53:48.8728698] UClass::ReferenceSchema = 0x1E8
+[2026-12-11 12:53:48.8735189] UClass::NativeFunctionLookupTable = 0x1F0
+[2026-12-11 12:53:48.8737516] UClass::UEP_TotalSize = 0x200
+[2026-12-11 12:53:48.8743408] UEnum::CppType = 0x30
+[2026-12-11 12:53:48.8746162] UEnum::EnumFlags_Internal = 0x51
+[2026-12-11 12:53:48.8751582] UEnum::Names = 0x40
+[2026-12-11 12:53:48.8760736] UEnum::CppForm = 0x50
+[2026-12-11 12:53:48.8763572] UEnum::EnumPackage = 0x54
+[2026-12-11 12:53:48.8768201] UEnum::EnumDisplayNameFn = 0x60
+[2026-12-11 12:53:48.8770497] UEnum::UEP_TotalSize = 0x68
+[2026-12-11 12:53:48.8776451] UFunction::FunctionFlags = 0xB0
+[2026-12-11 12:53:48.8780676] UFunction::NumParms = 0xB4
+[2026-12-11 12:53:48.8787280] UFunction::ParmsSize = 0xB6
+[2026-12-11 12:53:48.8790382] UFunction::FirstPropertyToInit = 0xC0
+[2026-12-11 12:53:48.8793085] UFunction::RPCId = 0xBA
+[2026-12-11 12:53:48.8830681] UFunction::ReturnValueOffset = 0xB8
+[2026-12-11 12:53:48.8837842] UFunction::RPCResponseId = 0xBC
+[2026-12-11 12:53:48.8840282] UFunction::EventGraphFunction = 0xC8
+[2026-12-11 12:53:48.8842066] UFunction::EventGraphCallOffset = 0xD0
+[2026-12-11 12:53:48.8846890] UFunction::Func = 0xD8
+[2026-12-11 12:53:48.8848880] UFunction::UEP_TotalSize = 0xE0
+[2026-12-11 12:53:48.8854162] UField::Next = 0x28
+[2026-12-11 12:53:48.8859749] UField::UEP_TotalSize = 0x30
+[2026-12-11 12:53:48.8869774] FField::ClassPrivate = 0x8
+[2026-12-11 12:53:48.8871441] FField::Owner = 0x10
+[2026-12-11 12:53:48.8875141] FField::Next = 0x18
+[2026-12-11 12:53:48.8879095] FField::FlagsPrivate = 0x28
+[2026-12-11 12:53:48.8880491] FField::NamePrivate = 0x20
+[2026-12-11 12:53:48.8881939] FField::UEP_TotalSize = 0x30
+[2026-12-11 12:53:48.8886858] FProperty::RepIndex = 0x40
+[2026-12-11 12:53:48.8888572] FProperty::ArrayDim = 0x30
+[2026-12-11 12:53:48.8891296] FProperty::ElementSize = 0x34
+[2026-12-11 12:53:48.8897608] FProperty::PropertyLinkNext = 0x48
+[2026-12-11 12:53:48.8902053] FProperty::PropertyFlags = 0x38
+[2026-12-11 12:53:48.8908951] FProperty::Offset_Internal = 0x44
+[2026-12-11 12:53:48.8911370] FProperty::NextRef = 0x50
+[2026-12-11 12:53:48.8919441] FProperty::DestructorLinkNext = 0x58
+[2026-12-11 12:53:48.8921622] FProperty::PostConstructLinkNext = 0x60
+[2026-12-11 12:53:48.8927112] FProperty::RepNotifyFunc = 0x68
+[2026-12-11 12:53:48.8932930] FProperty::UEP_TotalSize = 0x70
+[2026-12-11 12:53:48.8937215] FNumericProperty::RepIndex = 0x40
+[2026-12-11 12:53:48.8941009] FNumericProperty::ArrayDim = 0x30
+[2026-12-11 12:53:48.8944106] FNumericProperty::ElementSize = 0x34
+[2026-12-11 12:53:48.8948979] FNumericProperty::PropertyLinkNext = 0x48
+[2026-12-11 12:53:48.8985291] FNumericProperty::PropertyFlags = 0x38
+[2026-12-11 12:53:48.8988978] FNumericProperty::Offset_Internal = 0x44
+[2026-12-11 12:53:48.8992044] FNumericProperty::NextRef = 0x50
+[2026-12-11 12:53:48.8995767] FNumericProperty::DestructorLinkNext = 0x58
+[2026-12-11 12:53:48.9000895] FNumericProperty::PostConstructLinkNext = 0x60
+[2026-12-11 12:53:48.9006782] FNumericProperty::RepNotifyFunc = 0x68
+[2026-12-11 12:53:48.9009247] FNumericProperty::UEP_TotalSize = 0x70
+[2026-12-11 12:53:48.9015343] FObjectPropertyBase::PropertyClass = 0x70
+[2026-12-11 12:53:48.9018078] FObjectPropertyBase::UEP_TotalSize = 0x78
+[2026-12-11 12:53:48.9021445] FStructProperty::Struct = 0x70
+[2026-12-11 12:53:48.9026920] FStructProperty::UEP_TotalSize = 0x78
+[2026-12-11 12:53:48.9029869] FArrayProperty::Inner = 0x78
+[2026-12-11 12:53:48.9035681] FArrayProperty::ArrayFlags = 0x70
+[2026-12-11 12:53:48.9038300] FArrayProperty::UEP_TotalSize = 0x80
+[2026-12-11 12:53:48.9045972] FMapProperty::KeyProp = 0x70
+[2026-12-11 12:53:48.9049531] FMapProperty::MapLayout = 0x80
+[2026-12-11 12:53:48.9051998] FMapProperty::ValueProp = 0x78
+[2026-12-11 12:53:48.9058567] FMapProperty::MapFlags = 0x98
+[2026-12-11 12:53:48.9062283] FMapProperty::UEP_TotalSize = 0xA0
+[2026-12-11 12:53:48.9073797] FSetProperty::ElementProp = 0x70
+[2026-12-11 12:53:48.9076165] FSetProperty::UEP_TotalSize = 0x90
+[2026-12-11 12:53:48.9078524] FSetProperty::SetLayout = 0x78
+[2026-12-11 12:53:48.9082558] FBoolProperty::ByteOffset = 0x71
+[2026-12-11 12:53:48.9085510] FBoolProperty::FieldSize = 0x70
+[2026-12-11 12:53:48.9088037] FBoolProperty::FieldMask = 0x73
+[2026-12-11 12:53:48.9093491] FBoolProperty::ByteMask = 0x72
+[2026-12-11 12:53:48.9096514] FBoolProperty::UEP_TotalSize = 0x78
+[2026-12-11 12:53:48.9099011] FByteProperty::Enum = 0x70
+[2026-12-11 12:53:48.9105654] FByteProperty::UEP_TotalSize = 0x78
+[2026-12-11 12:53:48.9143203] FEnumProperty::UEP_TotalSize = 0x80
+[2026-12-11 12:53:48.9151219] FEnumProperty::UnderlyingProp = 0x70
+[2026-12-11 12:53:48.9155784] FEnumProperty::Enum = 0x78
+[2026-12-11 12:53:48.9158020] FClassProperty::MetaClass = 0x78
+[2026-12-11 12:53:48.9169200] FClassProperty::UEP_TotalSize = 0x80
+[2026-12-11 12:53:48.9172690] FSoftClassProperty::MetaClass = 0x78
+[2026-12-11 12:53:48.9179706] FSoftClassProperty::UEP_TotalSize = 0x80
+[2026-12-11 12:53:48.9182828] FDelegateProperty::SignatureFunction = 0x70
+[2026-12-11 12:53:48.9187839] FDelegateProperty::UEP_TotalSize = 0x78
+[2026-12-11 12:53:48.9190485] FMulticastDelegateProperty::SignatureFunction = 0x70
+[2026-12-11 12:53:48.9197159] FMulticastDelegateProperty::UEP_TotalSize = 0x78
+[2026-12-11 12:53:48.9199412] FInterfaceProperty::InterfaceClass = 0x70
+[2026-12-11 12:53:48.9201938] FInterfaceProperty::UEP_TotalSize = 0x78
+[2026-12-11 12:53:48.9208249] FFieldPathProperty::PropertyClass = 0x70
+[2026-12-11 12:53:48.9210756] FFieldPathProperty::UEP_TotalSize = 0x78
+[2026-12-11 12:53:48.9217046] FWorldContext::ThisCurrentWorld = 0x2C0
+[2026-12-11 12:53:48.9222116] FWorldContext::ExternalReferences = 0x2B0
+[2026-12-11 12:53:48.9227018] FWorldContext::LastRemoteURL = 0x128
+[2026-12-11 12:53:48.9228994] FWorldContext::ContextHandle = 0xA0
+[2026-12-11 12:53:48.9233155] FWorldContext::PendingMapChangeFailureDescription = 0x1C8
+[2026-12-11 12:53:48.9237146] FWorldContext::TravelURL = 0xA8
+[2026-12-11 12:53:48.9239115] FWorldContext::TravelType = 0xB8
+[2026-12-11 12:53:48.9242176] FWorldContext::LastURL = 0xC0
+[2026-12-11 12:53:48.9244660] FWorldContext::LevelsToLoadForPendingMapChange = 0x1A8
+[2026-12-11 12:53:48.9247161] FWorldContext::GarbageObjectsToVerify = 0x260
+[2026-12-11 12:53:48.9249994] FWorldContext::bShouldCommitPendingMapChange = 0x1D8
+[2026-12-11 12:53:48.9252738] FWorldContext::GameViewport = 0x200
+[2026-12-11 12:53:48.9256648] FWorldContext::PIEInstance = 0x220
+[2026-12-11 12:53:48.9261320] FWorldContext::PIEFixedTickSeconds = 0x258
+[2026-12-11 12:53:48.9282732] FWorldContext::PIEPrefix = 0x228
+[2026-12-11 12:53:48.9286607] FWorldContext::RunAsDedicated = 0x23C
+[2026-12-11 12:53:48.9287915] FWorldContext::bWaitingOnOnlineSubsystem = 0x23D
+[2026-12-11 12:53:48.9289468] FWorldContext::bIsPrimaryPIEInstance = 0x23E
+[2026-12-11 12:53:48.9290517] FWorldContext::AudioDeviceID = 0x240
+[2026-12-11 12:53:48.9291512] FWorldContext::CustomDescription = 0x248
+[2026-12-11 12:53:48.9292533] FWorldContext::PIEAccumulatedTickSeconds = 0x25C
+[2026-12-11 12:53:48.9293602] FWorldContext::UEP_TotalSize = 0x2C8
+[2026-12-11 12:53:48.9294746] FOutputDevice::bSuppressEventTag = 0x8
+[2026-12-11 12:53:48.9295901] FOutputDevice::bAutoEmitLineTerminator = 0x9
+[2026-12-11 12:53:48.9297071] FOutputDevice::UEP_TotalSize = 0x10
+[2026-12-11 12:53:48.9298231] FArchiveState::ArIsTextFormat = 0x28
+[2026-12-11 12:53:48.9299375] FArchiveState::ArIsLoading = 0x28
+[2026-12-11 12:53:48.9300538] FArchiveState::ArIsLoadingFromCookedPackage = 0x28
+[2026-12-11 12:53:48.9301703] FArchiveState::ArPortFlags = 0x34
+[2026-12-11 12:53:48.9304127] FArchiveState::ArIsTransacting = 0x28
+[2026-12-11 12:53:48.9305932] FArchiveState::ArIsSaving = 0x28
+[2026-12-11 12:53:48.9307162] FArchiveState::ArForceUnicode = 0x28
+[2026-12-11 12:53:48.9308023] FArchiveState::ArIsModifyingWeakAndStrongReferences = 0x2B
+[2026-12-11 12:53:48.9308884] FArchiveState::ArUseUnversionedPropertySerialization = 0x28
+[2026-12-11 12:53:48.9309730] FArchiveState::ArWantBinaryPropertySerialization = 0x28
+[2026-12-11 12:53:48.9310584] FArchiveState::ArIsObjectReferenceCollector = 0x2B
+[2026-12-11 12:53:48.9311424] FArchiveState::ArIsPersistent = 0x29
+[2026-12-11 12:53:48.9312269] FArchiveState::ArForceByteSwapping = 0x2A
+[2026-12-11 12:53:48.9313823] FArchiveState::ArIsError = 0x29
+[2026-12-11 12:53:48.9314669] FArchiveState::ArUEVer = 0x40
+[2026-12-11 12:53:48.9315511] FArchiveState::ArIsCriticalError = 0x29
+[2026-12-11 12:53:48.9316353] FArchiveState::ArMaxSerializeSize = 0x38
+[2026-12-11 12:53:48.9317193] FArchiveState::ArShouldSkipCompilingAssets = 0x29
+[2026-12-11 12:53:48.9318032] FArchiveState::ArShouldSkipUpdateCustomVersion = 0x29
+[2026-12-11 12:53:48.9319229] FArchiveState::ArCustomPropertyList = 0x60
+[2026-12-11 12:53:48.9320696] FArchiveState::ArContainsCode = 0x29
+[2026-12-11 12:53:48.9322200] FArchiveState::ArIsNetArchive = 0x2B
+[2026-12-11 12:53:48.9324918] FArchiveState::ArContainsMap = 0x29
+[2026-12-11 12:53:48.9326411] FArchiveState::ArRequiresLocalizationGather = 0x29
+[2026-12-11 12:53:48.9327890] FArchiveState::ArIgnoreArchetypeRef = 0x2A
+[2026-12-11 12:53:48.9329364] FArchiveState::ArNoDelta = 0x2A
+[2026-12-11 12:53:48.9330702] FArchiveState::ArNoIntraPropertyDelta = 0x2A
+[2026-12-11 12:53:48.9331541] FArchiveState::ArIgnoreOuterRef = 0x2A
+[2026-12-11 12:53:48.9332375] FArchiveState::ArIgnoreClassGeneratedByRef = 0x2A
+[2026-12-11 12:53:48.9334034] FArchiveState::ArLicenseeUEVer = 0x48
+[2026-12-11 12:53:48.9334876] FArchiveState::ArMergeOverrides = 0x2C
+[2026-12-11 12:53:48.9335716] FArchiveState::ArIgnoreClassRef = 0x2A
+[2026-12-11 12:53:48.9336547] FArchiveState::ArAllowLazyLoading = 0x2A
+[2026-12-11 12:53:48.9337381] FArchiveState::NextProxy = 0x88
+[2026-12-11 12:53:48.9338222] FArchiveState::ArIsCountingMemory = 0x2B
+[2026-12-11 12:53:48.9339096] FArchiveState::bCustomVersionsAreReset = 0x80
+[2026-12-11 12:53:48.9339949] FArchiveState::ArShouldSkipBulkData = 0x2B
+[2026-12-11 12:53:48.9340795] FArchiveState::ArIsFilterEditorOnly = 0x2B
+[2026-12-11 12:53:48.9341628] FArchiveState::ArIsSaveGame = 0x2B
+[2026-12-11 12:53:48.9342559] FArchiveState::ArUseCustomPropertyList = 0x2B
+[2026-12-11 12:53:48.9343498] FArchiveState::UEP_TotalSize = 0x90
+[2026-12-11 12:53:48.9344656] FArchiveState::ArSerializingDefaults = 0x30
+[2026-12-11 12:53:48.9345631] FArchiveState::ArEngineVer = 0x4C
+[2026-12-11 12:53:48.9346580] FArchiveState::CustomVersionContainer = 0x58
+[2026-12-11 12:53:48.9347536] FArchiveState::SavePackageData = 0x68
+[2026-12-11 12:53:48.9348476] FArchiveState::SerializedProperty = 0x70
+[2026-12-11 12:53:48.9349491] AActor::PrimaryActorTick = 0x28
+[2026-12-11 12:53:48.9350435] AActor::bNetTemporary = 0x58
+[2026-12-11 12:53:48.9351379] AActor::ActorHasBegunPlay = 0x5D
+[2026-12-11 12:53:48.9352323] AActor::bReplicateUsingRegisteredSubObjectList = 0x5B
+[2026-12-11 12:53:48.9353415] AActor::bIsEditorOnlyActor = 0x5B
+[2026-12-11 12:53:48.9354508] AActor::bReplicateMovement = 0x58
+[2026-12-11 12:53:48.9355595] AActor::bAlwaysRelevant = 0x58
+[2026-12-11 12:53:48.9356703] AActor::bNetStartup = 0x58
+[2026-12-11 12:53:48.9357792] AActor::bActorIsBeingConstructed = 0x5D
+[2026-12-11 12:53:48.9358886] AActor::bActorBeginningPlayFromLevelStreaming = 0x5C
+[2026-12-11 12:53:48.9359987] AActor::bNetCheckedInitialPhysicsState = 0x5B
+[2026-12-11 12:53:48.9361082] AActor::bOnlyRelevantToOwner = 0x58
+[2026-12-11 12:53:48.9362168] AActor::bCallPreReplicationForReplay = 0x58
+[2026-12-11 12:53:48.9364173] AActor::bCallPreReplication = 0x58
+[2026-12-11 12:53:48.9365029] AActor::bReplayRewindable = 0x59
+[2026-12-11 12:53:48.9365868] AActor::bHidden = 0x58
+[2026-12-11 12:53:48.9367069] AActor::bTearOff = 0x59
+[2026-12-11 12:53:48.9368089] AActor::bForceNetAddressable = 0x59
+[2026-12-11 12:53:48.9368971] AActor::InputPriority = 0x16C
+[2026-12-11 12:53:48.9370010] AActor::bCanBeInCluster = 0x5B
+[2026-12-11 12:53:48.9371449] AActor::bAllowTickBeforeBeginPlay = 0x5A
+[2026-12-11 12:53:48.9376075] AActor::bExchangedRoles = 0x59
+[2026-12-11 12:53:48.9377641] AActor::bNetLoadOnClient = 0x59
+[2026-12-11 12:53:48.9379226] AActor::AutoReceiveInput = 0x16B
+[2026-12-11 12:53:48.9381588] AActor::bNetUseOwnerRelevancy = 0x59
+[2026-12-11 12:53:48.9385319] AActor::Role = 0x168
+[2026-12-11 12:53:48.9387930] AActor::bGenerateOverlapEventsDuringLevelStreaming = 0x5A
+[2026-12-11 12:53:48.9390131] AActor::bCollideWhenPlacing = 0x5A
+[2026-12-11 12:53:48.9392037] AActor::bRelevantForNetworkReplays = 0x59
+[2026-12-11 12:53:48.9396050] AActor::bEnableAutoLODGeneration = 0x5B
+[2026-12-11 12:53:48.9397526] AActor::bHasRegisteredAllComponents = 0x5C
+[2026-12-11 12:53:48.9399078] AActor::bActorInitialized = 0x5C
+[2026-12-11 12:53:48.9400323] AActor::bRelevantForLevelBounds = 0x59
+[2026-12-11 12:53:48.9402199] AActor::InputComponent = 0x178
+[2026-12-11 12:53:48.9404201] AActor::bHasFinishedSpawning = 0x5C
+[2026-12-11 12:53:48.9405304] AActor::bAutoDestroyWhenFinished = 0x5A
+[2026-12-11 12:53:48.9407644] AActor::bCanBeDamaged = 0x5A
+[2026-12-11 12:53:48.9408734] AActor::SpawnCollisionHandlingMethod = 0x16A
+[2026-12-11 12:53:48.9409953] AActor::bIgnoresOriginShifting = 0x5A
+[2026-12-11 12:53:48.9411467] AActor::bBlockInput = 0x5A
+[2026-12-11 12:53:48.9416228] AActor::bFindCameraComponentWhenViewTarget = 0x5A
+[2026-12-11 12:53:48.9439176] AActor::bActorSeamlessTraveled = 0x5B
+[2026-12-11 12:53:48.9440361] AActor::bReplicates = 0x5B
+[2026-12-11 12:53:48.9442898] AActor::bActorEnableCollision = 0x5C
+[2026-12-11 12:53:48.9444926] AActor::bAllowReceiveTickEventOnDedicatedServer = 0x5B
+[2026-12-11 12:53:48.9448020] AActor::bTickFunctionsRegistered = 0x5C
+[2026-12-11 12:53:48.9449395] AActor::bHasDeferredComponentRegistration = 0x5C
+[2026-12-11 12:53:48.9450590] AActor::AttachmentReplication = 0x70
+[2026-12-11 12:53:48.9453070] AActor::bRunningUserConstructionScript = 0x5C
+[2026-12-11 12:53:48.9455064] AActor::bActorIsBeingDestroyed = 0x5D
+[2026-12-11 12:53:48.9456693] AActor::bActorWantsDestroyDuringBeginPlay = 0x5D
+[2026-12-11 12:53:48.9458846] AActor::bAsyncPhysicsTickEnabled = 0x5D
+[2026-12-11 12:53:48.9460395] AActor::UpdateOverlapsMethodDuringLevelStreaming = 0x5E
+[2026-12-11 12:53:48.9462678] AActor::DefaultUpdateOverlapsMethodDuringLevelStreaming = 0x5F
+[2026-12-11 12:53:48.9464851] AActor::RemoteRole = 0x60
+[2026-12-11 12:53:48.9468314] AActor::ActorCategory = 0x61
+[2026-12-11 12:53:48.9469987] AActor::InitialLifeSpan = 0x64
+[2026-12-11 12:53:48.9471853] AActor::CustomTimeDilation = 0x68
+[2026-12-11 12:53:48.9476065] AActor::RayTracingGroupId = 0x6C
+[2026-12-11 12:53:48.9477568] AActor::ReplicatedMovement = 0xD0
+[2026-12-11 12:53:48.9479688] AActor::Owner = 0x158
+[2026-12-11 12:53:48.9509074] AActor::NetDriverName = 0x160
+[2026-12-11 12:53:48.9510558] AActor::NetDormancy = 0x169
+[2026-12-11 12:53:48.9515030] AActor::CreationTime = 0x170
+[2026-12-11 12:53:48.9516623] AActor::NetTag = 0x180
+[2026-12-11 12:53:48.9519811] AActor::NetCullDistanceSquared = 0x184
+[2026-12-11 12:53:48.9521218] AActor::NetUpdateFrequency = 0x188
+[2026-12-11 12:53:48.9523727] AActor::MinNetUpdateFrequency = 0x18C
+[2026-12-11 12:53:48.9526265] AActor::NetPriority = 0x190
+[2026-12-11 12:53:48.9527216] AActor::PhysicsReplicationMode = 0x194
+[2026-12-11 12:53:48.9528640] AActor::LastRenderTime = 0x198
+[2026-12-11 12:53:48.9529577] AActor::Children = 0x1A8
+[2026-12-11 12:53:48.9530945] AActor::RootComponent = 0x1B8
+[2026-12-11 12:53:48.9531901] AActor::TimerHandle_LifeSpanExpired = 0x1C0
+[2026-12-11 12:53:48.9535634] AActor::Layers = 0x1C8
+[2026-12-11 12:53:48.9537113] AActor::ParentComponent = 0x1D8
+[2026-12-11 12:53:48.9539211] AActor::Tags = 0x1E0
+[2026-12-11 12:53:48.9540722] AActor::OnTakeAnyDamage = 0x1F0
+[2026-12-11 12:53:48.9545543] AActor::OnTakePointDamage = 0x1F1
+[2026-12-11 12:53:48.9547085] AActor::OnTakeRadialDamage = 0x1F2
+[2026-12-11 12:53:48.9550451] AActor::OnActorBeginOverlap = 0x1F3
+[2026-12-11 12:53:48.9552014] AActor::OnActorEndOverlap = 0x1F4
+[2026-12-11 12:53:48.9555924] AActor::OnBeginCursorOver = 0x1F5
+[2026-12-11 12:53:48.9557004] AActor::OnEndCursorOver = 0x1F6
+[2026-12-11 12:53:48.9558327] AActor::OnClicked = 0x1F7
+[2026-12-11 12:53:48.9559292] AActor::OnReleased = 0x1F8
+[2026-12-11 12:53:48.9560584] AActor::OnInputTouchBegin = 0x1F9
+[2026-12-11 12:53:48.9561626] AActor::OnInputTouchEnd = 0x1FA
+[2026-12-11 12:53:48.9564156] AActor::OnInputTouchEnter = 0x1FB
+[2026-12-11 12:53:48.9565220] AActor::OnInputTouchLeave = 0x1FC
+[2026-12-11 12:53:48.9566522] AActor::OnActorHit = 0x1FD
+[2026-12-11 12:53:48.9567811] AActor::OnDestroyed = 0x1FE
+[2026-12-11 12:53:48.9589917] AActor::OnEndPlay = 0x1FF
+[2026-12-11 12:53:48.9592100] AActor::ReplicatedSubObjects = 0x200
+[2026-12-11 12:53:48.9595715] AActor::ReplicatedComponentsInfo = 0x210
+[2026-12-11 12:53:48.9597087] AActor::DetachFence = 0x2A0
+[2026-12-11 12:53:48.9598740] AActor::UEP_TotalSize = 0x2A8
+[2026-12-11 12:53:48.9599911] AGameModeBase::OptionsString = 0x2A8
+[2026-12-11 12:53:48.9600845] AGameModeBase::ServerStatReplicator = 0x310
+[2026-12-11 12:53:48.9602089] AGameModeBase::GameSessionClass = 0x2B8
+[2026-12-11 12:53:48.9604208] AGameModeBase::PlayerStateClass = 0x2D0
+[2026-12-11 12:53:48.9605294] AGameModeBase::HUDClass = 0x2D8
+[2026-12-11 12:53:48.9607763] AGameModeBase::SpectatorClass = 0x2E8
+[2026-12-11 12:53:48.9608663] AGameModeBase::GameSession = 0x300
+[2026-12-11 12:53:48.9610539] AGameModeBase::ServerStatReplicatorClass = 0x2F8
+[2026-12-11 12:53:48.9612215] AGameModeBase::DefaultPlayerName = 0x318
+[2026-12-11 12:53:48.9617606] AGameModeBase::bUseSeamlessTravel = 0x328
+[2026-12-11 12:53:48.9619168] AGameModeBase::bStartPlayersAsSpectators = 0x328
+[2026-12-11 12:53:48.9623614] AGameModeBase::bPauseable = 0x328
+[2026-12-11 12:53:48.9626133] AGameModeBase::GameNetDriverReplicationSystem = 0x32C
+[2026-12-11 12:53:48.9627263] AGameModeBase::UEP_TotalSize = 0x340
+[2026-12-11 12:53:48.9628383] AGameMode::NumBots = 0x354
+[2026-12-11 12:53:48.9629575] AGameMode::MatchState = 0x340
+[2026-12-11 12:53:48.9630988] AGameMode::NumSpectators = 0x34C
+[2026-12-11 12:53:48.9632265] AGameMode::NumPlayers = 0x350
+[2026-12-11 12:53:48.9633360] AGameMode::bDelayedStart = 0x348
+[2026-12-11 12:53:48.9634580] AGameMode::MinRespawnDelay = 0x358
+[2026-12-11 12:53:48.9635782] AGameMode::EngineMessageClass = 0x360
+[2026-12-11 12:53:48.9636995] AGameMode::NumTravellingPlayers = 0x35C
+[2026-12-11 12:53:48.9638665] AGameMode::InactivePlayerArray = 0x368
+[2026-12-11 12:53:48.9642270] AGameMode::InactivePlayerStateLifeSpan = 0x378
+[2026-12-11 12:53:48.9645171] AGameMode::MaxInactivePlayers = 0x37C
+[2026-12-11 12:53:48.9647210] AGameMode::bHandleDedicatedServerReplays = 0x380
+[2026-12-11 12:53:48.9648802] AGameMode::UEP_TotalSize = 0x388
+[2026-12-11 12:53:48.9650571] UEngine::NamePrivate = 0x18
+[2026-12-11 12:53:48.9651726] UEngine::ObjectFlags = 0x8
+[2026-12-11 12:53:48.9655432] UEngine::ClassPrivate = 0x10
+[2026-12-11 12:53:48.9656601] UEngine::InternalIndex_Private = 0xC
+[2026-12-11 12:53:48.9657957] UEngine::OuterPrivate = 0x20
+[2026-12-11 12:53:48.9660206] UEngine::UEP_TotalSize = 0x28
+[2026-12-11 12:53:48.9661319] UGameViewportClient::ViewportConsole = 0x40
+[2026-12-11 12:53:48.9664061] UGameViewportClient::SplitscreenInfo = 0x58
+[2026-12-11 12:53:48.9665388] UGameViewportClient::HardwareCursorCache = 0x180
+[2026-12-11 12:53:48.9668411] UGameViewportClient::DebugProperties = 0x48
+[2026-12-11 12:53:48.9669720] UGameViewportClient::ActiveSplitscreenType = 0x70
+[2026-12-11 12:53:48.9671580] UGameViewportClient::World = 0x78
+[2026-12-11 12:53:48.9674504] UGameViewportClient::ViewportOverlayWidget = 0x120
+[2026-12-11 12:53:48.9676283] UGameViewportClient::bHasAudioFocus = 0x10C
+[2026-12-11 12:53:48.9677373] UGameViewportClient::MaxSplitscreenPlayers = 0x68
+[2026-12-11 12:53:48.9678628] UGameViewportClient::bDisableWorldRendering = 0x6C
+[2026-12-11 12:53:48.9679608] UGameViewportClient::bIsPlayInEditorViewport = 0x6C
+[2026-12-11 12:53:48.9680864] UGameViewportClient::CurrentLumenVisualizationMode = 0x150
+[2026-12-11 12:53:48.9681766] UGameViewportClient::bSuppressTransitionMessage = 0x88
+[2026-12-11 12:53:48.9684201] UGameViewportClient::ViewModeIndex = 0xB0
+[2026-12-11 12:53:48.9685088] UGameViewportClient::EngineShowFlags = 0xB8
+[2026-12-11 12:53:48.9687549] UGameViewportClient::Viewport = 0xF8
+[2026-12-11 12:53:48.9688440] UGameViewportClient::MouseLockMode = 0x3BC
+[2026-12-11 12:53:48.9690414] UGameViewportClient::ViewportFrame = 0x100
+[2026-12-11 12:53:48.9691953] UGameViewportClient::AudioDeviceHandle = 0x108
+[2026-12-11 12:53:48.9698399] UGameViewportClient::bDisableSplitScreenOverride = 0x3B8
+[2026-12-11 12:53:48.9700104] UGameViewportClient::Window = 0x110
+[2026-12-11 12:53:48.9702341] UGameViewportClient::CurrentGroomVisualizationMode = 0x160
+[2026-12-11 12:53:48.9703457] UGameViewportClient::GameLayerManagerPtr = 0x130
+[2026-12-11 12:53:48.9704747] UGameViewportClient::UEP_TotalSize = 0x3C0
+[2026-12-11 12:53:48.9707292] UGameViewportClient::CurrentBufferVisualizationMode = 0x140
+[2026-12-11 12:53:48.9708335] UGameViewportClient::CurrentNaniteVisualizationMode = 0x148
+[2026-12-11 12:53:48.9709571] UGameViewportClient::CurrentSubstrateVisualizationMode = 0x158
+[2026-12-11 12:53:48.9710441] UGameViewportClient::CurrentVirtualShadowMapVisualizationMode = 0x168
+[2026-12-11 12:53:48.9711673] UGameViewportClient::HighResScreenshotDialog = 0x170
+[2026-12-11 12:53:48.9713249] UGameViewportClient::HardwareCursors = 0x1D0
+[2026-12-11 12:53:48.9716119] UGameViewportClient::CursorWidgets = 0x220
+[2026-12-11 12:53:48.9718067] UGameViewportClient::bUseSoftwareCursorWidgets = 0x270
+[2026-12-11 12:53:48.9720199] UGameViewportClient::StatUnitData = 0x3A8
+[2026-12-11 12:53:48.9722925] UGameViewportClient::StatHitchesData = 0x3B0
+[2026-12-11 12:53:48.9743931] UGameViewportClient::bIgnoreInput = 0x3B9
+[2026-12-11 12:53:48.9745226] UGameViewportClient::MouseCaptureMode = 0x3BA
+[2026-12-11 12:53:48.9746966] UGameViewportClient::bHideCursorDuringCapture = 0x3BB
+[2026-12-11 12:53:48.9747906] UGameViewportClient::bIsMouseOverClient = 0x3BD
+[2026-12-11 12:53:48.9749127] UPlayer::CurrentNetSpeed = 0x38
+[2026-12-11 12:53:48.9750009] UPlayer::UEP_TotalSize = 0x48
+[2026-12-11 12:53:48.9751214] UPlayer::ConfiguredLanSpeed = 0x40
+[2026-12-11 12:53:48.9752364] UPlayer::ConfiguredInternetSpeed = 0x3C
+[2026-12-11 12:53:48.9756371] ULocalPlayer::SlateOperations = 0x1F8
+[2026-12-11 12:53:48.9757637] ULocalPlayer::ControllerId = 0xE0
+[2026-12-11 12:53:48.9760191] ULocalPlayer::CachedUniqueNetId = 0x48
+[2026-12-11 12:53:48.9761606] ULocalPlayer::ViewportClient = 0x78
+[2026-12-11 12:53:48.9765407] ULocalPlayer::AspectRatioAxisConstraint = 0xB8
+[2026-12-11 12:53:48.9767289] ULocalPlayer::bSentSplitJoin = 0xC8
+[2026-12-11 12:53:48.9786767] ULocalPlayer::PlatformUserId = 0x100
+[2026-12-11 12:53:48.9795498] ULocalPlayer::UEP_TotalSize = 0x2B0
+[2026-12-11 12:53:48.9799054] UWorld::PerModuleDataObjects = 0x78
+[2026-12-11 12:53:48.9807145] UWorld::ExtraReferencedObjects = 0x68
+[2026-12-11 12:53:48.9809998] UWorld::bPlayersOnlyPending = 0x13D
+[2026-12-11 12:53:48.9812184] UWorld::bWorldWasLoadedThisTick = 0x13B
+[2026-12-11 12:53:48.9817606] UWorld::bShouldForceVisibleStreamingLevels = 0x13E
+[2026-12-11 12:53:48.9818990] UWorld::bSupportsMakingVisibleTransactionRequests = 0xD8
+[2026-12-11 12:53:48.9820671] UWorld::bAggressiveLOD = 0x13C
+[2026-12-11 12:53:48.9822914] UWorld::StreamingLevelsPrefix = 0xC8
+[2026-12-11 12:53:48.9824900] UWorld::bSupportsMakingInvisibleTransactionRequests = 0xDA
+[2026-12-11 12:53:48.9826483] UWorld::bPlayersOnly = 0x13D
+[2026-12-11 12:53:48.9827991] UWorld::DeltaTimeSeconds = 0x6DC
+[2026-12-11 12:53:48.9830846] UWorld::bIsRunningConstructionScript = 0x13C
+[2026-12-11 12:53:48.9832351] UWorld::bAllowDeferredPhysicsStateCreation = 0x108
+[2026-12-11 12:53:48.9835944] UWorld::LastRenderTime = 0x130
+[2026-12-11 12:53:48.9837726] UWorld::StreamingVolumeUpdateDelay = 0x674
+[2026-12-11 12:53:48.9840504] UWorld::bIsLevelStreamingFrozen = 0x13B
+[2026-12-11 12:53:48.9842636] UWorld::bTriggerPostLoadMap = 0x13B
+[2026-12-11 12:53:48.9849549] UWorld::bInTick = 0x13B
+[2026-12-11 12:53:48.9850990] UWorld::TimeSeconds = 0x6B8
+[2026-12-11 12:53:48.9854663] UWorld::bIsBuilt = 0x13B
+[2026-12-11 12:53:48.9857544] UWorld::DeltaRealTimeSeconds = 0x6D8
+[2026-12-11 12:53:48.9859587] UWorld::bTickNewlySpawned = 0x13B
+[2026-12-11 12:53:48.9864608] UWorld::AuthorityGameMode = 0x158
+[2026-12-11 12:53:48.9868056] UWorld::bPostTickComponentUpdate = 0x13B
+[2026-12-11 12:53:48.9870649] UWorld::bShouldSimulatePhysics = 0x13C
+[2026-12-11 12:53:48.9874518] UWorld::bIsWorldInitialized = 0x13B
+[2026-12-11 12:53:48.9877412] UWorld::bDoDelayedUpdateCullDistanceVolumes = 0x13C
+[2026-12-11 12:53:48.9896915] UWorld::bRequestedBlockOnAsyncLoading = 0x13C
+[2026-12-11 12:53:48.9898724] UWorld::bDropDetail = 0x13C
+[2026-12-11 12:53:48.9900660] UWorld::PlayerNum = 0x670
+[2026-12-11 12:53:48.9906576] UWorld::bIsDefaultLevel = 0x13C
+[2026-12-11 12:53:48.9908786] UWorld::bIsBeingCleanedUp = 0x140
+[2026-12-11 12:53:48.9912859] UWorld::bActorsInitialized = 0x13C
+[2026-12-11 12:53:48.9915588] UWorld::bBegunPlay = 0x13D
+[2026-12-11 12:53:48.9916911] UWorld::bIsCameraMoveableWhenPaused = 0x13E
+[2026-12-11 12:53:48.9918442] UWorld::bMatchStarted = 0x13D
+[2026-12-11 12:53:48.9921439] UWorld::bStartup = 0x13D
+[2026-12-11 12:53:48.9922669] UWorld::bAreConstraintsDirty = 0x13E
+[2026-12-11 12:53:48.9926562] UWorld::bIsTearingDown = 0x13D
+[2026-12-11 12:53:48.9928152] UWorld::bKismetScriptError = 0x13D
+[2026-12-11 12:53:48.9932027] UWorld::bDebugPauseExecution = 0x13D
+[2026-12-11 12:53:48.9935841] UWorld::ActiveLevelCollectionIndex = 0x198
+[2026-12-11 12:53:48.9938647] UWorld::bAllowAudioPlayback = 0x13E
+[2026-12-11 12:53:48.9942278] UWorld::bRequiresHitProxies = 0x13E
+[2026-12-11 12:53:48.9948947] UWorld::bShouldTick = 0x13E
+[2026-12-11 12:53:48.9951293] UWorld::bStreamingDataDirty = 0x13E
+[2026-12-11 12:53:48.9957370] UWorld::bShouldForceUnloadStreamingLevels = 0x13E
+[2026-12-11 12:53:48.9959526] UWorld::NextURL = 0x738
+[2026-12-11 12:53:48.9962085] UWorld::RealTimeSeconds = 0x6C8
+[2026-12-11 12:53:48.9971309] UWorld::bMaterialParameterCollectionInstanceNeedsDeferredUpdate = 0x13F
+[2026-12-11 12:53:48.9981688] UWorld::NextSwitchCountdown = 0x718
+[2026-12-11 12:53:49.0027550] UWorld::bHasEverBeenInitialized = 0x13F
+[2026-12-11 12:53:49.0035047] UWorld::PreparingLevelNames = 0x748
+[2026-12-11 12:53:49.0109378] UWorld::IsInBlockTillLevelStreamingCompleted = 0x144
+[2026-12-11 12:53:49.0113747] UWorld::BlockTillLevelStreamingCompletedEpoch = 0x148
+[2026-12-11 12:53:49.0116807] UWorld::BuildStreamingDataTimer = 0x4A8
+[2026-12-11 12:53:49.0119348] UWorld::URL = 0x5A0
+[2026-12-11 12:53:49.0122495] UWorld::LastTimeUnbuiltLightingWasEncountered = 0x6B0
+[2026-12-11 12:53:49.0129267] UWorld::UnpausedTimeSeconds = 0x6C0
+[2026-12-11 12:53:49.0131955] UWorld::CommittedPersistentLevelName = 0x758
+[2026-12-11 12:53:49.0137098] UWorld::AudioTimeSeconds = 0x6D0
+[2026-12-11 12:53:49.0139823] UWorld::PauseDelay = 0x6E0
+[2026-12-11 12:53:49.0146931] UWorld::NumStreamingLevelsBeingLoaded = 0x732
+[2026-12-11 12:53:49.0149721] UWorld::bMarkedObjectsPendingKill = 0x760
+[2026-12-11 12:53:49.0152279] UWorld::CleanupWorldTag = 0x764
+[2026-12-11 12:53:49.0155497] UWorld::UEP_TotalSize = 0x908
+[2026-12-11 12:53:49.0157517] UDataTable::RowStruct = 0x28
+[2026-12-11 12:53:49.0162567] UDataTable::RowMap = 0x30
+[2026-12-11 12:53:49.0168572] UDataTable::bStripFromClientBuilds = 0x80
+[2026-12-11 12:53:49.0170956] UDataTable::bPreserveExistingValues = 0x80
+[2026-12-11 12:53:49.0177124] UDataTable::bIgnoreExtraFields = 0x80
+[2026-12-11 12:53:49.0179066] UDataTable::bIgnoreMissingFields = 0x80
+[2026-12-11 12:53:49.0181717] UDataTable::UEP_TotalSize = 0xB0
+[2026-12-11 12:53:49.0188015] UDataTable::ImportKeyField = 0x88
+[2026-12-11 12:53:49.0213014] FUObjectItem::Object = 0x0
+[2026-12-11 12:53:49.0219355] FUObjectItem::Flags = 0x8
+[2026-12-11 12:53:49.0221405] FUObjectItem::RefCount = 0x14
+[2026-12-11 12:53:49.0223532] FUObjectItem::ClusterRootIndex = 0xC
+[2026-12-11 12:53:49.0229689] FUObjectItem::SerialNumber = 0x10
+[2026-12-11 12:53:49.0234555] FUObjectItem::UEP_TotalSize = 0x18
+[2026-12-11 12:53:49.0239101] FUObjectArray::ObjFirstGCIndex = 0x0
+[2026-12-11 12:53:49.0265958] FUObjectArray::ObjLastNonGCIndex = 0x4
+[2026-12-11 12:53:49.0280941] FUObjectArray::MaxObjectsNotConsideredByGC = 0x8
+[2026-12-11 12:53:49.0285301] FUObjectArray::ObjObjects = 0x10
+[2026-12-11 12:53:49.0290989] FUObjectArray::UObjectCreateListeners = 0x68
+[2026-12-11 12:53:49.0296019] FUObjectArray::OpenForDisregardForGC = 0xC
+[2026-12-11 12:53:49.0299196] FUObjectArray::UObjectDeleteListeners = 0x78
+[2026-12-11 12:53:49.0302091] FUObjectArray::ObjAvailableList = 0x58
+[2026-12-11 12:53:49.0307564] FUObjectArray::PrimarySerialNumber = 0xB0
+[2026-12-11 12:53:49.0309088] FUObjectArray::bShouldRecycleObjectIndices = 0xB4
+[2026-12-11 12:53:49.0313326] FUObjectArray::UEP_TotalSize = 0xB8
+[2026-12-11 12:53:49.0318293] TUObjectArray::NumChunks = 0x1C
+[2026-12-11 12:53:49.0320751] TUObjectArray::Objects = 0x0
+[2026-12-11 12:53:49.0326909] TUObjectArray::UEP_TotalSize = 0x20
+[2026-12-11 12:53:49.0328714] TUObjectArray::PreAllocatedObjects = 0x8
+[2026-12-11 12:53:49.0330924] TUObjectArray::MaxElements = 0x10
+[2026-12-11 12:53:49.0332592] TUObjectArray::NumElements = 0x14
+[2026-12-11 12:53:49.0338722] TUObjectArray::MaxChunks = 0x18
+[2026-12-11 12:53:49.0357689] 
+##### MEMBER OFFSETS END (Coalesced) #####
+
+[2026-12-11 12:53:49.0361209] [HashTables] FUObjectHashTables unavailable, object lookups use GUObjectArray
+[2026-12-11 12:53:49.0365269] ProcessLocalScriptFunction is not available, the following features will be unavailable:
+[2026-12-11 12:53:49.0366953] <Put function here responsible for creating custom UFunctions or events for BPs>
+[2026-12-11 12:53:49.0370010] Unreal Engine modules (non-modular):
+[2026-12-11 12:53:49.0372227] MainExe @ 0x7ff74d190000 size=0xb089000
+[2026-12-11 12:53:49.0389422] [UE4SSLuaEventBridge] object lifetimes available: the UObject layout probe verified 2 of 2 objects
+[2026-12-11 12:53:49.0392321] [UnknownMod.EngineTick.PostHook] Added posthook with Id '0X20000000000002'!
+[2026-12-11 12:53:49.0397672] [UE4SSLuaEventBridge] Lua delivery: every callback runs once per frame from the engine tick (game thread)
+[2026-12-11 12:53:49.0400366] [UnknownMod.EngineTick.PostHook] Added posthook with Id '0X20000000000003'!
+[2026-12-11 12:53:49.0403031] [UE4SSLuaFileBridge] Tail delivery: callbacks run once per frame from the engine tick (game thread)
+[2026-12-11 12:53:49.0408155] [UnknownMod.EngineTick.PostHook] Added posthook with Id '0X20000000000004'!
+[2026-12-11 12:53:49.0410757] m_shared_functions: 0x201121828a0
+[2026-12-11 12:53:49.0420977] Input source set to: Win32Async
+[2026-12-11 12:53:49.0435844] [UE4SS.LoadMap.LuaModImpl] Added prehook with Id '0X2040000000000001'!
+[2026-12-11 12:53:49.0438478] [UE4SS.LoadMap.LuaModImpl] Added posthook with Id '0X40000000000002'!
+[2026-12-11 12:53:49.0447897] [UE4SS.InitGameState.LuaModImpl] Added prehook with Id '0X2010000000000001'!
+[2026-12-11 12:53:49.0451273] [UE4SS.InitGameState.LuaModImpl] Added posthook with Id '0X10000000000002'!
+[2026-12-11 12:53:49.0468459] [UE4SS.BeginPlay.LuaModImpl] Added prehook with Id '0X2008000000000001'!
+[2026-12-11 12:53:49.0470484] [UE4SS.BeginPlay.LuaModImpl] Added posthook with Id '0X8000000000002'!
+[2026-12-11 12:53:49.0482987] [UE4SS.EndPlay.LuaModImpl] Added prehook with Id '0X2004000000000001'!
+[2026-12-11 12:53:49.0491061] [UE4SS.EndPlay.LuaModImpl] Added posthook with Id '0X4000000000002'!
+[2026-12-11 12:53:49.0498589] [UnknownMod.StaticConstructObject.PostHook] Added posthook with Id '0X1000000000000002'!
+[2026-12-11 12:53:49.1210398] [UnknownMod.ULocalPlayerExec.PreHook] Added prehook with Id '0X2000400000000001'!
+[2026-12-11 12:53:49.1214118] [UnknownMod.ULocalPlayerExec.PostHook] Added posthook with Id '0X400000000002'!
+[2026-12-11 12:53:49.1236752] [UnknownMod.CallFunctionByNameWithArguments.PreHook] Added prehook with Id '0X2000800000000001'!
+[2026-12-11 12:53:49.1240820] [UnknownMod.CallFunctionByNameWithArguments.PostHook] Added posthook with Id '0X800000000002'!
+[2026-12-11 12:53:49.1253127] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000001'!
+[2026-12-11 12:53:49.1257613] [UnknownMod.ProcessConsoleExec.PreHook] Added prehook with Id '0X2400000000000002'!
+[2026-12-11 12:53:49.1264014] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000003'!
+[2026-12-11 12:53:49.1265702] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000004'!
+[2026-12-11 12:53:49.1269127] [UnknownMod.ProcessConsoleExec.PostHook] Added posthook with Id '0X400000000000005'!
+[2026-12-11 12:53:49.1276377] Starting mods (from mods.txt (D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss\Mods\mods.txt) load order)...
+[2026-12-11 12:53:49.1290146] Starting Lua mod 'CheatManagerEnablerMod'
+[2026-12-11 12:53:49.1297633] [Lua] Exposing size of 'class RC::Unreal::FObjectProperty' as 0x8
+[2026-12-11 12:53:49.1301565] [Lua] Failed to expose size of 'class RC::Unreal::FObjectPtrProperty', internal value invalid, manually set this value in your Lua mod if you intend to use it.
+[2026-12-11 12:53:49.1306397] [Lua] Exposing size of 'class RC::Unreal::FInt8Property' as 0x1
+[2026-12-11 12:53:49.1309233] [Lua] Exposing size of 'class RC::Unreal::FInt16Property' as 0x2
+[2026-12-11 12:53:49.1311903] [Lua] Exposing size of 'class RC::Unreal::FIntProperty' as 0x4
+[2026-12-11 12:53:49.1314431] [Lua] Exposing size of 'class RC::Unreal::FInt64Property' as 0x8
+[2026-12-11 12:53:49.1319650] [Lua] Exposing size of 'class RC::Unreal::FByteProperty' as 0x1
+[2026-12-11 12:53:49.1322470] [Lua] Exposing size of 'class RC::Unreal::FUInt16Property' as 0x2
+[2026-12-11 12:53:49.1325489] [Lua] Exposing size of 'class RC::Unreal::FUInt32Property' as 0x4
+[2026-12-11 12:53:49.1331057] [Lua] Exposing size of 'class RC::Unreal::FUInt64Property' as 0x8
+[2026-12-11 12:53:49.1332941] [Lua] Exposing size of 'class RC::Unreal::FNameProperty' as 0x8
+[2026-12-11 12:53:49.1335129] [Lua] Exposing size of 'class RC::Unreal::FFloatProperty' as 0x4
+[2026-12-11 12:53:49.1339981] [Lua] Exposing size of 'class RC::Unreal::FBoolProperty' as 0x1
+[2026-12-11 12:53:49.1342266] [Lua] Exposing size of 'class RC::Unreal::FArrayProperty' as 0x10
+[2026-12-11 12:53:49.1346126] [Lua] Exposing size of 'class RC::Unreal::FSetProperty' as 0x50
+[2026-12-11 12:53:49.1352139] [Lua] Exposing size of 'class RC::Unreal::FMapProperty' as 0x50
+[2026-12-11 12:53:49.1353972] [Lua] Exposing size of 'class RC::Unreal::FStructProperty' as 0x38
+[2026-12-11 12:53:49.1356170] [Lua] Exposing size of 'class RC::Unreal::FClassProperty' as 0x8
+[2026-12-11 12:53:49.1361415] [Lua] Exposing size of 'class RC::Unreal::FWeakObjectProperty' as 0x8
+[2026-12-11 12:53:49.1363414] [Lua] Exposing size of 'class RC::Unreal::FEnumProperty' as 0x1
+[2026-12-11 12:53:49.1365844] [Lua] Exposing size of 'class RC::Unreal::FTextProperty' as 0x10
+[2026-12-11 12:53:49.1369899] [Lua] Exposing size of 'class RC::Unreal::FStrProperty' as 0x10
+[2026-12-11 12:53:49.1466831] [RegisterHook] Registered native hook (1, 2) for Function /Script/Engine.PlayerController:ClientRestart
+[2026-12-11 12:53:49.1471820] Starting Lua mod 'ConsoleCommandsMod'
+[2026-12-11 12:53:49.1564629] Starting Lua mod 'ConsoleEnablerMod'
+[2026-12-11 12:53:49.1661703] [UE4SS.EngineTick.LuaModImpl] Added prehook with Id '0X2020000000000005'!
+[2026-12-11 12:53:49.1692324] [RegisterHook] Registered native hook (3, 4) for Function /Script/Engine.PlayerController:ClientRestart
+[2026-12-11 12:53:49.1699280] Mod 'SplitScreenMod' disabled in mods.txt.
+[2026-12-11 12:53:49.1706173] Mod 'LineTraceMod' disabled in mods.txt.
+[2026-12-11 12:53:49.1710819] Starting Lua mod 'BPML_GenericFunctions'
+[2026-12-11 12:53:49.1793730] Starting Lua mod 'BPModLoaderMod'
+[2026-12-11 12:53:49.2495379] [Lua] [BPModLoaderMod] Mod: DawnwalkerMinimap
+[2026-12-11 12:53:49.2507666] [Lua] [BPModLoaderMod]     ModFile: config.lua
+[2026-12-11 12:53:49.2526299] [Lua] [BPModLoaderMod] Mods/BPModLoaderMod/load_order.txt not present or no matching mods, loading all BP mods in random order.
+[2026-12-11 12:53:49.2534042] [Lua] [BPModLoaderMod] DawnwalkerMinimap == table: 0000020101F41B90
+[2026-12-11 12:53:49.2537890] [Lua] [BPModLoaderMod]     AssetNameAsFName == FNameUserdata: 000002027C5BFCC8
+[2026-12-11 12:53:49.2543352] [Lua] [BPModLoaderMod]     Name == DawnwalkerMinimap
+[2026-12-11 12:53:49.2546800] [Lua] [BPModLoaderMod]     AssetPath == /Game/Mods/DawnwalkerMinimap/ModActor
+[2026-12-11 12:53:49.2552353] [Lua] [BPModLoaderMod]     AssetName == ModActor_C
+[2026-12-11 12:53:49.2555526] Starting Lua mod 'Keybinds'
+[2026-12-11 12:53:49.2612160] Starting mods (from enabled.txt (D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss\Mods), no defined load order)...
+[2026-12-11 12:53:49.2618294] Mod '0_ModCore_UE4SSLuaEventBridge' has enabled.txt, starting mod.
+[2026-12-11 12:53:49.2706448] Mod '0_ModCore_UE4SSLuaEXtensions' has enabled.txt, starting mod.
+[2026-12-11 12:53:49.3189552] [Lua] [UE4SSLuaEXtensions] menu published for 4 extension(s)
+[2026-12-11 12:53:49.3207259] Mod '0_ModCore_UE4SSLuaFileBridge' has enabled.txt, starting mod.
+[2026-12-11 12:53:49.3315566] Mod '0_ModCore_UE4SSLuaLogBridge' has enabled.txt, starting mod.
+[2026-12-11 12:53:49.3410356] Mod '0_ModCore_UE4SSLuaSoundBridge' has enabled.txt, starting mod.
+[2026-12-11 12:53:49.3500073] Mod 'AbilitiesUnbound' has enabled.txt, starting mod.
+[2026-12-11 12:53:49.3648254] [NotifyOnNewObject] Registered notification for /Game/_Dawnwalker/UI/_Unified/GameHub/WBP_Window_GameHub.WBP_Window_GameHub_C
+[2026-12-11 12:53:49.3663296] [Lua] [INFO] [BryanHudson_AbilitiesUnbound] >> ready: v1.0.10, passives no slot, any mix on, manuals not needed, ultimates all three, Corruption needed, second page V / Gamepad_LeftThumbstick x2
+[2026-12-11 12:53:49.3669138] Mod 'AncaRearMaskQA' has enabled.txt, starting mod.
+[2026-12-11 12:53:49.3747147] Mod 'AutoQTE' has enabled.txt, starting mod.
+[2026-12-11 12:53:49.3849053] [Lua] [AutoQTE] AutoQTE.defaults.ini: 6 setting(s) applied
+[2026-12-11 12:53:49.3900300] [RegisterHook] Registered native hook (5, 6) for Function /Script/DogwoodWorld.InteractiveSceneObject:OnInteractiveScenePlaybackStarted
+[2026-12-11 12:53:49.3914290] [Lua] [AutoQTE] hooked OnInteractiveScenePlaybackStarted
+[2026-12-11 12:53:49.3954739] [RegisterHook] Registered native hook (7, 8) for Function /Script/DogwoodWorld.InteractiveSceneObject:OnCompletedInteractiveSceneNotification
+[2026-12-11 12:53:49.3962147] [Lua] [AutoQTE] hooked OnCompletedInteractiveSceneNotification
+[2026-12-11 12:53:49.3998734] [RegisterHook] Registered native hook (9, 10) for Function /Script/DogwoodWorld.InteractiveSceneObject:OnCancelledInteractiveSceneNotification
+[2026-12-11 12:53:49.4005095] [Lua] [AutoQTE] hooked OnCancelledInteractiveSceneNotification
+[2026-12-11 12:53:49.4041281] [RegisterHook] Registered native hook (11, 12) for Function /Script/DogwoodWorld.DISLevelSequenceDirector:TriggerDISInteraction
+[2026-12-11 12:53:49.4047956] [Lua] [AutoQTE] hooked TriggerDISInteraction
+[2026-12-11 12:53:49.4054789] [Lua] [AutoQTE] INS is already claimed by another mod - not binding; change it in AutoQTE.ini
+[2026-12-11 12:53:49.4058087] [Lua] [AutoQTE] 
+[2026-12-11 12:53:49.4068957] [Lua] [AutoQTE] AutoQTE v1.0.9 loaded (0 blocklist patterns)
+[2026-12-11 12:53:49.4092788] Event loop start
