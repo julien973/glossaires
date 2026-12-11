@@ -1,0 +1,8 @@
+==== NOUVEAU TEST ====
+Mod : Focus Customizer
+Date : 2026-12-11 21:24:35
+Code de sortie : 3
+Duree avant crash : 18 s
+Test numero : 23 sur 57
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-8F13D5FE4BEF21981DE5BE804709A4CE_0000
