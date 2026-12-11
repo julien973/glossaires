@@ -1,5 +1,5 @@
 # ============================================================
-#  sonde_vlayout.ps1 - v1.0 - 12/12/2026
+#  sonde_vlayout.ps1 - v1.1 - 12/12/2026 (fix Select-Object -Object invalide)
 #  Test du correctif suggere par le mainteneur UE4SS dans le
 #  ticket #1391 : installer les fichiers de layout officiels
 #  de la config Dawnwalker (VTableLayout.ini +
@@ -109,10 +109,10 @@ Write-Host "SONDE : ZZ_ProbeLoadMap creee dans Mods (seule a avoir des hooks Loa
 
 $exe = Get-ChildItem $binDir -Filter "*.exe" -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -like "*Shipping*" } |
-    Select-Object -Object -First 1
+    Select-Object -First 1
 if (-not $exe) {
     $exe = Get-ChildItem $binDir -Filter "*.exe" -ErrorAction SilentlyContinue |
-        Sort-Object Length -Descending | Select-Object -Object -First 1
+        Sort-Object Length -Descending | Select-Object -First 1
 }
 if (-not $exe) {
     Write-Host "ERREUR : exe introuvable dans $binDir"
@@ -172,7 +172,7 @@ for ($essai = 1; $essai -le 2 -and $verdict -eq "INCONNU"; $essai++) {
         Start-Sleep -Seconds 10
         $uecc = Get-ChildItem $crashes -Directory -ErrorAction SilentlyContinue |
             Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-5) } |
-            Sort-Object LastWriteTime -Descending | Select-Object -Object -First 1
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
         if ($uecc) {
             Copy-Item $uecc.FullName $preuves -Recurse -Force
             Write-Host "Preuve UECC copiee : $($uecc.Name)"
