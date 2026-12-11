@@ -1,0 +1,9 @@
+==== NOUVEAU TEST ====
+Mod : HCL_MistFlight
+Date : 2026-12-11 21:24:57
+Code de sortie : 3
+Duree avant crash : 18 s
+Test numero : 26 sur 57
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-4446ED044F8C9450B1E558A69E5FC17C_0000
+Isolement v3.7 : sonde crash=True, pile crashes=3/3. HCL retire de Mods, son OK du run v3.6 etait de la chance (crash intermittent).

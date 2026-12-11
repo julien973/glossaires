@@ -1,0 +1,19 @@
+Note : le code complet de HCL_MistFlight est archive dans 26_HCL_MistFlight\HCL_MistFlight.
+==== ESSAI 1 (pile) ====
+Date : 2026-12-11 22:39:23
+Verdict : CRASH | Duree : 15 s | Code : 3
+LoadMap PRE vu : False | POST vu : False | BeginPlay vu : False
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-D1F84A564CFA4E7F8E2DC0BFCE14CE77_0000
+==== ESSAI 2 (pile) ====
+Date : 2026-12-11 22:39:42
+Verdict : CRASH | Duree : 15 s | Code : 3
+LoadMap PRE vu : False | POST vu : False | BeginPlay vu : False
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-B8C6A77A4378B7E7F853B6ADBD094DB9_0000
+==== ESSAI 3 (pile) ====
+Date : 2026-12-11 22:40:01
+Verdict : CRASH | Duree : 15 s | Code : 3
+LoadMap PRE vu : False | POST vu : False | BeginPlay vu : False
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-D2BFFC764EF63A6671F366A24AAF5ABA_0000

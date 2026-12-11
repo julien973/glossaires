@@ -1,0 +1,952 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FGenericCrashContext>
+<RuntimeProperties>
+<CrashVersion>3</CrashVersion>
+<ExecutionGuid>D6E1D16E4732B102A497118BDD9D6230</ExecutionGuid>
+<CrashGUID>UECC-Windows-FD2E346D43158E2C1DF3148666BBB940_0000</CrashGUID>
+<IsEnsure>false</IsEnsure>
+<IsStall>false</IsStall>
+<IsAssert>false</IsAssert>
+<CrashType>Crash</CrashType>
+<ErrorMessage>Unhandled Exception: EXCEPTION_ACCESS_VIOLATION reading address 0x0000000000000008</ErrorMessage>
+<CrashReporterMessage></CrashReporterMessage>
+<CrashReporterMessage>Attended</CrashReporterMessage>
+<ProcessId>31980</ProcessId>
+<SecondsSinceStart>0</SecondsSinceStart>
+<IsInternalBuild>false</IsInternalBuild>
+<IsPerforceBuild>false</IsPerforceBuild>
+<IsWithDebugInfo>false</IsWithDebugInfo>
+<IsSourceDistribution>false</IsSourceDistribution>
+<GameName>UE-Dawnwalker</GameName>
+<ExecutableName>Dawnwalker</ExecutableName>
+<BuildConfiguration>Shipping</BuildConfiguration>
+<GameSessionID></GameSessionID>
+<PlatformName>Windows</PlatformName>
+<PlatformFullName>Windows</PlatformFullName>
+<PlatformNameIni>Windows</PlatformNameIni>
+<EngineMode>Game</EngineMode>
+<EngineModeEx>Unset</EngineModeEx>
+<DeploymentName></DeploymentName>
+<EngineVersion>5.5.4-271441+dw1-pc-271441-shipping-Patch4-all</EngineVersion>
+<EngineCompatibleVersion>5.5.4-271441+dw1-pc-271441-shipping-Patch4-all</EngineCompatibleVersion>
+<CommandLine></CommandLine>
+<LanguageLCID>9</LanguageLCID>
+<AppDefaultLocale>en-GB</AppDefaultLocale>
+<BuildVersion>dw1-pc-271441-shipping-Patch4-all-CL-271441</BuildVersion>
+<Symbols>dw1-pc-271441-shipping-Patch4-all-CL-271441-Win64-Shipping</Symbols>
+<IsUERelease>true</IsUERelease>
+<IsRequestingExit>false</IsRequestingExit>
+<SourceContext></SourceContext>
+<UserDescription></UserDescription>
+<UserActivityHint></UserActivityHint>
+<CrashDumpMode>0</CrashDumpMode>
+<GameStateName></GameStateName>
+<Misc.NumberOfCores>8</Misc.NumberOfCores>
+<Misc.NumberOfCoresIncludingHyperthreads>16</Misc.NumberOfCoresIncludingHyperthreads>
+<Misc.Is64bitOperatingSystem>1</Misc.Is64bitOperatingSystem>
+<Misc.CPUVendor>GenuineIntel</Misc.CPUVendor>
+<Misc.CPUBrand>11th Gen Intel(R) Core(TM) i9-11900H @ 2.50GHz</Misc.CPUBrand>
+<Misc.PrimaryGPUBrand>Intel(R) UHD Graphics</Misc.PrimaryGPUBrand>
+<Misc.OSVersionMajor>Windows 11 (24H2) [10.0.26100.8037]</Misc.OSVersionMajor>
+<Misc.OSVersionMinor></Misc.OSVersionMinor>
+<Misc.AnticheatProvider></Misc.AnticheatProvider>
+<MemoryStats.TotalPhysical>34128322560</MemoryStats.TotalPhysical>
+<MemoryStats.TotalVirtual>60971868160</MemoryStats.TotalVirtual>
+<MemoryStats.PageSize>4096</MemoryStats.PageSize>
+<MemoryStats.TotalPhysicalGB>32</MemoryStats.TotalPhysicalGB>
+<MemoryStats.AvailablePhysical>0</MemoryStats.AvailablePhysical>
+<MemoryStats.AvailableVirtual>0</MemoryStats.AvailableVirtual>
+<MemoryStats.UsedPhysical>0</MemoryStats.UsedPhysical>
+<MemoryStats.PeakUsedPhysical>0</MemoryStats.PeakUsedPhysical>
+<MemoryStats.UsedVirtual>0</MemoryStats.UsedVirtual>
+<MemoryStats.PeakUsedVirtual>0</MemoryStats.PeakUsedVirtual>
+<MemoryStats.bIsOOM>0</MemoryStats.bIsOOM>
+<MemoryStats.OOMAllocationSize>0</MemoryStats.OOMAllocationSize>
+<MemoryStats.OOMAllocationAlignment>0</MemoryStats.OOMAllocationAlignment>
+<NumMinidumpFramesToIgnore>0</NumMinidumpFramesToIgnore>
+<CallStack></CallStack>
+<PCallStack>
+
+UE4SS       0x00007ff9e0ae0000 + 316103          
+UE4SS       0x00007ff9e0ae0000 + 316369          
+UE4SS       0x00007ff9e0ae0000 + 3282b3          
+UE4SS       0x00007ff9e0ae0000 + b53284          
+UE4SS       0x00007ff9e0ae0000 + b5172c          
+UE4SS       0x00007ff9e0ae0000 + b5c08e          
+Dawnwalker  0x00007ff74d190000 + 1791b38         
+Dawnwalker  0x00007ff74d190000 + 1b81419         
+Dawnwalker  0x00007ff74d190000 + 139611f         
+Dawnwalker  0x00007ff74d190000 + 2778d53         
+Dawnwalker  0x00007ff74d190000 + 17bb820         
+Dawnwalker  0x00007ff74d190000 + 28bd46b         
+Dawnwalker  0x00007ff74d190000 + 3b57c12         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</PCallStack>
+<PCallStackHash>AF6492C5A86FC6C88D3D417289C949B744FC3331</PCallStackHash>
+<Threads><Thread><CallStack>ntdll         0x00007ffafa9c0000 + 161b14          
+KERNELBASE    0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker    0x00007ff74d190000 + 421285c         
+Dawnwalker    0x00007ff74d190000 + 3d67aff         
+VCRUNTIME140  0x00007ffad9d40000 + 1a9c0           
+ntdll         0x00007ffafa9c0000 + 1661cf          
+ntdll         0x00007ffafa9c0000 + 123a7           
+ntdll         0x00007ffafa9c0000 + 165b0e          
+UE4SS         0x00007ff9e0ae0000 + 316103          
+UE4SS         0x00007ff9e0ae0000 + 316369          
+UE4SS         0x00007ff9e0ae0000 + 3282b3          
+UE4SS         0x00007ff9e0ae0000 + b53284          
+UE4SS         0x00007ff9e0ae0000 + b5172c          
+UE4SS         0x00007ff9e0ae0000 + b5c08e          
+Dawnwalker    0x00007ff74d190000 + 1791b38         
+Dawnwalker    0x00007ff74d190000 + 1b81419         
+Dawnwalker    0x00007ff74d190000 + 139611f         
+Dawnwalker    0x00007ff74d190000 + 2778d53         
+Dawnwalker    0x00007ff74d190000 + 17bb820         
+Dawnwalker    0x00007ff74d190000 + 28bd46b         
+Dawnwalker    0x00007ff74d190000 + 3b57c12         
+KERNEL32      0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>true</IsCrashed>
+<Registers></Registers>
+<ThreadID>30000</ThreadID>
+<ThreadName>GameThread</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>34984</ThreadID>
+<ThreadName>BackgroundThreadPool #0</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>32148</ThreadID>
+<ThreadName>BackgroundThreadPool #1</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>16584</ThreadID>
+<ThreadName>Foreground Worker #0</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>35764</ThreadID>
+<ThreadName>Background Worker #0</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>15420</ThreadID>
+<ThreadName>Background Worker #1</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>34604</ThreadID>
+<ThreadName>Background Worker #2</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>33964</ThreadID>
+<ThreadName>Foreground Worker #1</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>18396</ThreadID>
+<ThreadName>Background Worker #3</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 10956a0         
+Dawnwalker  0x00007ff74d190000 + 1686bac         
+Dawnwalker  0x00007ff74d190000 + 1686ae3         
+Dawnwalker  0x00007ff74d190000 + 16865c3         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>3348</ThreadID>
+<ThreadName>Foreground Worker (Standby #0)</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 162114          
+ntdll       0x00007ffafa9c0000 + d10c4           
+KERNELBASE  0x00007ffaf77b0000 + 46f01           
+Dawnwalker  0x00007ff74d190000 + 4192c67         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>10352</ThreadID>
+<ThreadName>FHeartBeatThread</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 27358dd         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>6544</ThreadID>
+<ThreadName>FMediaTicker</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 1625e4          
+KERNELBASE  0x00007ffaf77b0000 + 41a93           
+Dawnwalker  0x00007ff74d190000 + 35c03f7         
+Dawnwalker  0x00007ff74d190000 + 35be23d         
+Dawnwalker  0x00007ff74d190000 + 164554f         
+Dawnwalker  0x00007ff74d190000 + 1644a0b         
+Dawnwalker  0x00007ff74d190000 + 1644917         
+Dawnwalker  0x00007ff74d190000 + 28b9d1e         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>35228</ThreadID>
+<ThreadName>HttpManagerThread</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1b64547         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>31612</ThreadID>
+<ThreadName>OnlineAsyncTaskThreadSteam DefaultInstance</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 1656e4          
+ntdll       0x00007ffafa9c0000 + 9c113           
+KERNELBASE  0x00007ffaf77b0000 + e0ae8           
+Dawnwalker  0x00007ff74d190000 + 10157b5         
+Dawnwalker  0x00007ff74d190000 + 18d3e18         
+Dawnwalker  0x00007ff74d190000 + 18d32ef         
+Dawnwalker  0x00007ff74d190000 + 18d39fb         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>18072</ThreadID>
+<ThreadName>OutputDeviceRedirector</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>13868</ThreadID>
+<ThreadName>IOThreadPool #0</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>34028</ThreadID>
+<ThreadName>IOThreadPool #1</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>2372</ThreadID>
+<ThreadName>IOThreadPool #2</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>34220</ThreadID>
+<ThreadName>IOThreadPool #3</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 10921ed         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>9716</ThreadID>
+<ThreadName>IoService</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 10930b0         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>16940</ThreadID>
+<ThreadName>IoDispatcher</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 14bb5cc         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>34324</ThreadID>
+<ThreadName>RHIInterruptThread</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 14bb5cc         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>36304</ThreadID>
+<ThreadName>RHISubmissionThread</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>22632</ThreadID>
+<ThreadName>Background Worker #4</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 13b2ed5         
+Dawnwalker  0x00007ff74d190000 + 13b2d1d         
+Dawnwalker  0x00007ff74d190000 + 23fe32a         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>33652</ThreadID>
+<ThreadName>RHIThread</ThreadName>
+</Thread>
+<Thread><CallStack>Dawnwalker  0x00007ff74d190000 + 1060f30         
+Dawnwalker  0x00007ff74d190000 + 105f9b4         
+Dawnwalker  0x00007ff74d190000 + 11c102e         
+Dawnwalker  0x00007ff74d190000 + 16b0bad         
+Dawnwalker  0x00007ff74d190000 + 165be2f         
+Dawnwalker  0x00007ff74d190000 + 1488532         
+Dawnwalker  0x00007ff74d190000 + 1487752         
+Dawnwalker  0x00007ff74d190000 + 1da1e0c         
+Dawnwalker  0x00007ff74d190000 + 14865d5         
+Dawnwalker  0x00007ff74d190000 + 1485655         
+Dawnwalker  0x00007ff74d190000 + 148916f         
+Dawnwalker  0x00007ff74d190000 + 183cc3b         
+Dawnwalker  0x00007ff74d190000 + 14ddfd7         
+Dawnwalker  0x00007ff74d190000 + 14ddf06         
+Dawnwalker  0x00007ff74d190000 + 12d5e93         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b4dc61         
+Dawnwalker  0x00007ff74d190000 + 1161268         
+Dawnwalker  0x00007ff74d190000 + 13b2f8b         
+Dawnwalker  0x00007ff74d190000 + 13b2d1d         
+Dawnwalker  0x00007ff74d190000 + 23fe3cc         
+Dawnwalker  0x00007ff74d190000 + 1b5a92d         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>4188</ThreadID>
+<ThreadName>RenderThread 0</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 162114          
+ntdll       0x00007ffafa9c0000 + d10c4           
+KERNELBASE  0x00007ffaf77b0000 + 46f01           
+Dawnwalker  0x00007ff74d190000 + 10172a8         
+Dawnwalker  0x00007ff74d190000 + 10165a6         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>32256</ThreadID>
+<ThreadName>RTHeartBeat 0</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>34140</ThreadID>
+<ThreadName>Background Worker #5</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>24968</ThreadID>
+<ThreadName>Background Worker #6</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>36056</ThreadID>
+<ThreadName>Background Worker #7</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>35316</ThreadID>
+<ThreadName>Background Worker #8</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>32400</ThreadID>
+<ThreadName>Background Worker #9</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1095553         
+Dawnwalker  0x00007ff74d190000 + 1096bf3         
+Dawnwalker  0x00007ff74d190000 + 1095eda         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>36540</ThreadID>
+<ThreadName>Background Worker #10</ThreadName>
+</Thread>
+<Thread><CallStack>Dawnwalker  0x00007ff74d190000 + 1095d95         
+Dawnwalker  0x00007ff74d190000 + 1686557         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>31316</ThreadID>
+<ThreadName>Background Worker #11</ThreadName>
+</Thread>
+<Thread><CallStack>ucrtbase    0x00007ffaf84b0000 + edc81           
+D3D12Core   0x00007ffa088a0000 + 33089           
+D3D12Core   0x00007ffa088a0000 + 13561           
+D3D12Core   0x00007ffa088a0000 + 1a051           
+D3D12Core   0x00007ffa088a0000 + 19488           
+D3D12Core   0x00007ffa088a0000 + 894bb           
+Dawnwalker  0x00007ff74d190000 + 3e8f86a         
+Dawnwalker  0x00007ff74d190000 + 1974ef3         
+Dawnwalker  0x00007ff74d190000 + 1053fca         
+Dawnwalker  0x00007ff74d190000 + 1055de2         
+Dawnwalker  0x00007ff74d190000 + 1056487         
+Dawnwalker  0x00007ff74d190000 + 1017986         
+Dawnwalker  0x00007ff74d190000 + 1017424         
+Dawnwalker  0x00007ff74d190000 + 1016eb7         
+Dawnwalker  0x00007ff74d190000 + 1016d99         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>21464</ThreadID>
+<ThreadName>PSOPrecompilePool #0</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>17084</ThreadID>
+<ThreadName>PSOPrecompilePool #1</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>34624</ThreadID>
+<ThreadName>PSOPrecompilePool #2</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>33144</ThreadID>
+<ThreadName>PSOPrecompilePool #3</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>29176</ThreadID>
+<ThreadName>PSOPrecompilePool #4</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>30072</ThreadID>
+<ThreadName>PSOPrecompilePool #5</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 1d6c0           
+ntdll       0x00007ffafa9c0000 + 1ce64           
+ntdll       0x00007ffafa9c0000 + 1cd24           
+ucrtbase    0x00007ffaf84b0000 + 10139           
+ucrtbase    0x00007ffaf84b0000 + 15c95           
+D3D12Core   0x00007ffa088a0000 + 3e211           
+D3D12Core   0x00007ffa088a0000 + 456c            
+D3D12Core   0x00007ffa088a0000 + 4628            
+D3D12Core   0x00007ffa088a0000 + 19e04           
+D3D12Core   0x00007ffa088a0000 + 19488           
+D3D12Core   0x00007ffa088a0000 + 894bb           
+Dawnwalker  0x00007ff74d190000 + 3e8f86a         
+Dawnwalker  0x00007ff74d190000 + 1974ef3         
+Dawnwalker  0x00007ff74d190000 + 1053fca         
+Dawnwalker  0x00007ff74d190000 + 1055de2         
+Dawnwalker  0x00007ff74d190000 + 1056487         
+Dawnwalker  0x00007ff74d190000 + 1017986         
+Dawnwalker  0x00007ff74d190000 + 1017424         
+Dawnwalker  0x00007ff74d190000 + 1016eb7         
+Dawnwalker  0x00007ff74d190000 + 1016d99         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>33440</ThreadID>
+<ThreadName>PSOPrecompilePool #6</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>36736</ThreadID>
+<ThreadName>PSOPrecompilePool #7</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>8972</ThreadID>
+<ThreadName>PSOPrecompilePool #8</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>18040</ThreadID>
+<ThreadName>PSOPrecompilePool #9</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>35516</ThreadID>
+<ThreadName>PSOPrecompilePool #10</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>36508</ThreadID>
+<ThreadName>PSOPrecompilePool #11</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 10956a0         
+Dawnwalker  0x00007ff74d190000 + 10163a9         
+Dawnwalker  0x00007ff74d190000 + 1686a84         
+Dawnwalker  0x00007ff74d190000 + 16865c3         
+Dawnwalker  0x00007ff74d190000 + 22df6d7         
+Dawnwalker  0x00007ff74d190000 + 12d4a84         
+Dawnwalker  0x00007ff74d190000 + 1b5bbf5         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>33940</ThreadID>
+<ThreadName>Background Worker (Standby #0)</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 162114          
+ntdll       0x00007ffafa9c0000 + d10c4           
+KERNELBASE  0x00007ffaf77b0000 + 46f01           
+Dawnwalker  0x00007ff74d190000 + 10172a8         
+Dawnwalker  0x00007ff74d190000 + 17468d0         
+Dawnwalker  0x00007ff74d190000 + 26effa9         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>33432</ThreadID>
+<ThreadName>SlateLoadingThread1</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 16dc221         
+Dawnwalker  0x00007ff74d190000 + 16dc1f3         
+Dawnwalker  0x00007ff74d190000 + 11b2a2f         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>13080</ThreadID>
+<ThreadName>FAsyncLoadingThread</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 162114          
+ntdll       0x00007ffafa9c0000 + d10c4           
+KERNELBASE  0x00007ffaf77b0000 + 46f01           
+Dawnwalker  0x00007ff74d190000 + 10172a8         
+Dawnwalker  0x00007ff74d190000 + 21a8400         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>36008</ThreadID>
+<ThreadName>ScreenSaverInhibitor</ThreadName>
+</Thread>
+<Thread><CallStack>ntdll       0x00007ffafa9c0000 + 161b14          
+KERNELBASE  0x00007ffaf77b0000 + 3b1bf           
+Dawnwalker  0x00007ff74d190000 + 109591d         
+Dawnwalker  0x00007ff74d190000 + 1016d16         
+Dawnwalker  0x00007ff74d190000 + 1b5c61f         
+Dawnwalker  0x00007ff74d190000 + 1b5c4bf         
+KERNEL32    0x00007ffaf9490000 + 2e8d7           
+</CallStack>
+<IsCrashed>false</IsCrashed>
+<Registers></Registers>
+<ThreadID>35200</ThreadID>
+<ThreadName>ZBiomesRuntimeSpawningSubsystem #0</ThreadName>
+</Thread>
+</Threads>
+</RuntimeProperties>
+<PlatformProperties>
+<PlatformIsRunningWindows>1</PlatformIsRunningWindows>
+<PlatformIsRunningWine>false</PlatformIsRunningWine>
+<IsRunningOnBattery>true</IsRunningOnBattery>
+<DriveStats.Project.Type>SSD</DriveStats.Project.Type>
+<DriveStats.Project.FreeSpaceKb>64039816</DriveStats.Project.FreeSpaceKb>
+<DriveStats.PersistentDownload.Type>SSD</DriveStats.PersistentDownload.Type>
+<DriveStats.PersistentDownload.FreeSpaceKb>6389252</DriveStats.PersistentDownload.FreeSpaceKb>
+<PlatformCallbackResult>0</PlatformCallbackResult>
+<CrashTrigger>0</CrashTrigger>
+</PlatformProperties>
+<EngineData>
+<MatchingDPStatus>WindowsNo errors</MatchingDPStatus>
+<RHI.IntegratedGPU>false</RHI.IntegratedGPU>
+<RHI.DriverDenylisted>false</RHI.DriverDenylisted>
+<RHI.D3DDebug>false</RHI.D3DDebug>
+<RHI.DRED>false</RHI.DRED>
+<RHI.DREDMarkersOnly>false</RHI.DREDMarkersOnly>
+<RHI.DREDContext>false</RHI.DREDContext>
+<RHI.Aftermath>true</RHI.Aftermath>
+<RHI.RHIName>D3D12</RHI.RHIName>
+<RHI.AdapterName>NVIDIA GeForce RTX 3060 Laptop GPU</RHI.AdapterName>
+<RHI.UserDriverVersion>621.47</RHI.UserDriverVersion>
+<RHI.InternalDriverVersion>32.0.16.2147</RHI.InternalDriverVersion>
+<RHI.DriverDate>11-28-2026</RHI.DriverDate>
+<RHI.FeatureLevel>SM6</RHI.FeatureLevel>
+<RHI.GPUVendor>NVIDIA</RHI.GPUVendor>
+<RHI.DeviceId>2520</RHI.DeviceId>
+<DeviceProfile.Name>Windows</DeviceProfile.Name>
+</EngineData>
+<GameData>
+<Changelist>271441</Changelist>
+<BuildVersion>dw1-pc-271441-shipping-Patch4-all-CL-271441</BuildVersion>
+<ProjectVersion>1.0.17.0</ProjectVersion>
+</GameData>
+</FGenericCrashContext>

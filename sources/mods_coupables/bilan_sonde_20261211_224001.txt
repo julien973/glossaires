@@ -1,0 +1,14 @@
+=== BILAN SONDE DISPATCH DU 2026-12-11 22:40:01 (v3.7) ===
+Exe : D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\Dawnwalker.exe
+Sonde : crash=True, PRE vu=False
+Detail sonde :
+essai 1 : CRASH (84 s), PRE=False, POST=False, BP=False
+Detail pile (crashes 3/3) :
+run 1 : CRASH (15 s, code 3)
+run 2 : CRASH (15 s, code 3)
+run 3 : CRASH (15 s, code 3)
+HCL isole a la fin : True
+Code complet de HCL archive dans : 26_HCL_MistFlight\HCL_MistFlight
+
+--- Mods non proteges restant dans Mods ---
+54 mod(s)

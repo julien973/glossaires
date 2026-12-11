@@ -1,0 +1,81 @@
+=== BILAN DU 2026-12-11 23:55:21 (v3.8) ===
+Exe : D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\Dawnwalker.exe
+Mods lua non proteges dans Mods : 57
+Menage ce run : 0 | restaures : 3 | recuperes de mods_coupables : AncaRearMaskQA, Focus Customizer, HCL_MistFlight
+Sonde : INCONCLU (essais : 2, PRE : False, POST : False, BeginPlay : False)
+Pak OK : DawnwalkerMinimap
+Pak isoles (crash) : 
+Configs orphelines quarantainees : 
+Code archive dans l'ancien dossier d'isolement (mods finis OK) : AncaRearMaskQA, Focus Customizer, HCL_MistFlight
+
+--- Contenu restant de Paks_parking ---
+(vide)
+
+--- Inventaire final LogicMods ---
+  DawnwalkerMinimap : config.lua
+
+--- Inventaire Content\Paks (*.pak) ---
+  Content\Paks\Dawnwalker-Windows.pak (10401.6 Mo)
+  Content\Paks\~mods\000000000_MoreTraits391_P.pak (0 Mo)
+  Content\Paks\~mods\00000000_BetterQuickslots_P.pak (0 Mo)
+  Content\Paks\~mods\Anca Makeup_P.pak (0 Mo)
+  Content\Paks\~mods\A_ThiccAnca_P.pak (0 Mo)
+  Content\Paks\~mods\CodexScabbard_P.pak (0 Mo)
+  Content\Paks\~mods\Dawnwalker_ActivationChargeRegen_P.pak (0 Mo)
+  Content\Paks\~mods\Dawnwalker_BeardedCoen_P.pak (0 Mo)
+  Content\Paks\~mods\Dawnwalker_BountifulLoot_8x_P.pak (0 Mo)
+  Content\Paks\~mods\Dawnwalker_IncreasedGathering_10x_P.pak (0 Mo)
+  Content\Paks\~mods\Dawnwalker_IncreasedLoot_P.pak (0 Mo)
+  Content\Paks\~mods\Dawnwalker_NoAbilityCooldowns_P.pak (0 Mo)
+  Content\Paks\~mods\FreeCombatEscapeInput_P.pak (0 Mo)
+  Content\Paks\~mods\Lacra Eye Makeup_P.pak (0 Mo)
+  Content\Paks\~mods\LacraHair_Physics_Core_109_P.pak (0 Mo)
+  Content\Paks\~mods\MercurialSprint_P.pak (0 Mo)
+  Content\Paks\~mods\NightVisionConfigurable_P.pak (0 Mo)
+  Content\Paks\~mods\pakchunk9995-LacraWrinkles_P.pak (0 Mo)
+  Content\Paks\~mods\pakchunk9996-LacraSmoothSkin_P.pak (0 Mo)
+  Content\Paks\~mods\pakchunk9998-AncaSmoothNC_V3_P.pak (0 Mo)
+  Content\Paks\~mods\pakchunk9999-AncaCatEyeV9_P.pak (0 Mo)
+  Content\Paks\~mods\r457ModLoader.pak (0 Mo)
+  Content\Paks\~mods\SwordDawnwalker5aB_OP_P.pak (0 Mo)
+  Content\Paks\~mods\Sword_Of_SaintM_OP_P.pak (0 Mo)
+  Content\Paks\~mods\ThiccAnca_P.pak (0 Mo)
+  Content\Paks\~mods\VampireMagicAssignableBite_P.pak (0 Mo)
+  Content\Paks\~mods\VampireMagicExtraHumanWheel_P.pak (0 Mo)
+  Content\Paks\~mods\VampireMagicPassives_P.pak (0 Mo)
+  Content\Paks\~mods\X_BetterLegendaryJewerly_80%_P.pak (0 Mo)
+  Content\Paks\~mods\ZZZZZZ_LacraHair_DeepBlack_P.pak (0 Mo)
+  Content\Paks\~mods\zzzz_DawnwalkerMinimap_P.pak (0 Mo)
+  Content\Paks\~mods\zzzz_DodgeWhileBlocking_P.pak (0 Mo)
+  Content\Paks\~mods\zzzz_RegionBorders_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ABBT_HalfJailTimeCost_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ABBT_NoAstralCommunionTimeCost_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ABBT_NoBanditCampTimeCost_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ABBT_NoCourtActivityTimeCost_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ABBT_NoMonsterDenTimeCost_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ABBT_NoPersonInDangerTimeCost_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ABBT_NoSoldierTimeCost_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ArbiterStarterChest_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_BlackGreyCoat_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_CorruptionCap_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_DodgeDistance_120_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_LasleaArbiterChest_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_LCat_Audio_P.pak (0.2 Mo)
+  Content\Paks\~mods\zzz_LCat_Dawnwalker_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_LevelCapEnemies_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_LevelCapGear_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_LevelCapStats_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_LevelCap_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_LevelTraitsAnywhere_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_NoChestsTime_All_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_NoHighInfamyRecognition_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_NoShrineRepairTime_P.pak (0 Mo)
+  Content\Paks\~mods\zzz_ShadowHaste_P.pak (11.8 Mo)
+  Content\Paks\~mods\zzz_SIGHTSekiroParry_P.pak (1.9 Mo)
+  Content\Paks\~mods\zz_SwordOnBackAnimations_P.pak (0 Mo)
+  Content\Paks\~mods\zz_SwordOnBackFixed_P.pak (0 Mo)
+  Content\Paks\~mods\Z_LifeLock_Overhaul_DMG_5x_P.pak (0 Mo)
+  Content\Paks\~mods\Z_Rewards_x20_HalfBribes_P.pak (0 Mo)
+  Content\Paks\~mods\~optimyzer_tbod_byAiorro_LowEnd_MinSpecs_P.pak (0 Mo)
+  Content\Paks\~mods\~optimyzer_tbod_byAiorro_Optional_ClearVision_P.pak (0 Mo)
+  Content\Paks\~mods\~TBODoptimizedTweaksBASE_P.pak (0 Mo)
