@@ -1,7 +1,0 @@
-Mod : Focus Customizer
-Date : 2026-12-11 18:39:25
-Code de sortie : 3
-Duree avant crash : 19 s
-Test numero : 26 sur 61
-UE4SS.log sauvegarde : True
-Dossier de crash copie : UECC-Windows-AEA823934F9100D2C44DF3B2B61FC17D_0000

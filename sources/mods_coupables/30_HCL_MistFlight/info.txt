@@ -1,7 +1,0 @@
-Mod : HCL_MistFlight
-Date : 2026-12-11 18:42:24
-Code de sortie : 3
-Duree avant crash : 19 s
-Test numero : 30 sur 61
-UE4SS.log sauvegarde : True
-Dossier de crash copie : UECC-Windows-3BCB0D6F482DF2BBFFAD7FAEB8D6612C_0000
