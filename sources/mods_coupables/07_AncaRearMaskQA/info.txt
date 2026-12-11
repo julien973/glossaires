@@ -1,0 +1,31 @@
+Mod : AncaRearMaskQA
+Date : 2026-12-11 18:24:23
+Code de sortie : 3
+Duree avant crash : 21 s
+Test numero : 7 sur 61
+UE4SS.log sauvegarde : True
+Dossier de crash copie : UECC-Windows-E7F63B60472EC3D3E8984A941EC3BF67_0000
+==== NOUVEAU TEST ====
+Mod : AncaRearMaskQA
+Date : 2026-12-11 20:06:57
+Code de sortie : 3
+Duree avant crash : 14 s
+Test numero : 7 sur 61
+UE4SS.log sauvegarde : True
+Dossier de crash copie : UECC-Windows-B2195E704802CE04F90C2382A359187D_0000
+==== NOUVEAU TEST ====
+Mod : AncaRearMaskQA
+Date : 2026-12-11 21:24:13
+Code de sortie : 3
+Duree avant crash : 19 s
+Test numero : 7 sur 57
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-9CB7C1C2453CB2FB06BAB9A22DDCECD4_0000
+==== NOUVEAU TEST ====
+Mod : AncaRearMaskQA
+Date : 2026-12-11 21:59:30
+Code de sortie : 3
+Duree avant crash : 21 s
+Test numero : 7 sur 57
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-C4C5674749E2D9836EF2F8AFD1E57330_0000

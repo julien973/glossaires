@@ -1,0 +1,52 @@
+==== NOUVEAU TEST ====
+Mod : BPModLoaderMod
+Date : 2026-12-11 20:06:30
+Code de sortie : 3
+Duree avant crash : 14 s
+UE4SS.log sauvegarde : True
+Dossier de crash copie : UECC-Windows-3EC45DD149F4DC222DD0AB8F26570488_0000
+==== NOUVEAU TEST ====
+Mod : BPModLoaderMod
+Date : 2026-12-11 20:21:51
+Code de sortie : 3
+Duree avant crash : 15 s
+UE4SS.log sauvegarde : True
+Dossier de crash copie : UECC-Windows-F2F69C45425EDCDBAA77AE98D15BBEBB_0000
+==== NOUVEAU TEST ====
+Mod : AncaRearMaskQA
+Date : 2026-12-11 20:22:19
+Code de sortie : 3
+Duree avant crash : 14 s
+Test numero : 7 sur 57
+UE4SS.log sauvegarde : True
+Dossier de crash copie : UECC-Windows-BACC5EDC43671EBEDC246594572ADA3E_0000
+==== NOUVEAU TEST ====
+Mod : Focus Customizer
+Date : 2026-12-11 20:22:46
+Code de sortie : 3
+Duree avant crash : 14 s
+Test numero : 23 sur 57
+UE4SS.log sauvegarde : True
+Dossier de crash copie : UECC-Windows-E0EB07A4428F2FFE6D8537875D1ED201_0000
+==== NOUVEAU TEST ====
+Mod : HCL_MistFlight
+Date : 2026-12-11 20:23:14
+Code de sortie : 3
+Duree avant crash : 14 s
+Test numero : 26 sur 57
+UE4SS.log sauvegarde : True
+Dossier de crash copie : UECC-Windows-7CC4D0A949F86EFD15AF4EA026834C79_0000
+==== NOUVEAU TEST ====
+Mod : BPModLoaderMod
+Date : 2026-12-11 21:22:49
+Code de sortie : 3
+Duree avant crash : 16 s
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-3E6C6CD540F6E25ABE95D0BD97F39888_0000
+==== NOUVEAU TEST ====
+Mod : BPModLoaderMod
+Date : 2026-12-11 21:57:34
+Code de sortie : 3
+Duree avant crash : 20 s
+Signatures HashTables actives : OUI
+Dossier de crash copie : UECC-Windows-BD3440A543AAB812D64D3D8B89C65EA9_0000
