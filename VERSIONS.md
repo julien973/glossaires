@@ -161,7 +161,7 @@ Note : avant v1.0, ce même EPUB a été publié pendant le marathon sous des no
 
 ## sources/Astartes of the Bear School - section 5 - corrigé COMPLET.epub (EPUB section 5 réparé, import appli)
 
-**Version actuelle : v1.3** (11/12/2026, 654671 octets, md5 411e1c688afc2214d034539a6b71a35e, blob 7b3388bc6f3d7a78c29a84b2795d04c19561d6d7, commit A RELEVER APRES DEPOT ASCENSEUR.)
+**Version actuelle : v1.3** (11/12/2026, 654671 octets, md5 411e1c688afc2214d034539a6b71a35e, blob 7b3388bc6f3d7a78c29a84b2795d04c19561d6d7, commit 0b80727ff2cd62e2e18b6e4c9e329625889184d4 (dépôt ascenseur binaire ; parts commit 5f098f396b34d8ae37320a73238f2f5189f80ad0, manifeste+registre commit 7b835749ff87c4c0c176d89e262d3d191f776f5a).)
 
 | Version | Date | Taille | md5 | Changement |
 | --- | --- | --- | --- | --- |
