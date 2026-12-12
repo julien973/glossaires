@@ -11,9 +11,13 @@
 # Placement : dossier ue4ss, a cote de UE4SS.log et de Mods\.
 # Lanceur : Empaqueter-Fixes.bat (double-clic).
 # Rejouable : les zips existants sont remplaces.
+# INVENTAIRE : un zip dont le mod n'est pas empaquete ce tour (mod
+# retire de Mods\, ou main.lua non patche) est DEPLACE dans
+# paquets_fixes\_obsoletes\, jamais supprime. Les dossiers de Mods\
+# hors liste sont listes a la fin (nouveaux mods a me signaler).
 # ============================================================
 
-$version = "1.0"
+$version = "1.1"
 $ErrorActionPreference = "Stop"
 
 Write-Host ""
@@ -61,6 +65,7 @@ $MODS = @(
 $ok = 0
 $absents = 0
 $nonPatches = 0
+$crees = @()
 
 foreach ($m in $MODS) {
     $nom = $m.nom
@@ -132,11 +137,48 @@ foreach ($m in $MODS) {
     Remove-Item -LiteralPath $staging -Recurse -Force
     $taille = [math]::Round((Get-Item -LiteralPath $zip).Length / 1KB, 1)
     Write-Host ("  OK : {0} ({1} Ko)" -f (Split-Path -Leaf $zip), $taille) -ForegroundColor Green
+    $crees += (Split-Path -Leaf $zip)
     $ok++
     Write-Host ""
 }
 
-Write-Host ("BILAN : {0} zip(s) cree(s) dans paquets_fixes\, {1} absent(s), {2} non patche(s)." -f $ok, $absents, $nonPatches) -ForegroundColor Green
+# ---- INVENTAIRE 1 : zips obsoletes ----
+# Un zip n'est garde que si son mod a ete empaquete avec succes ce tour.
+# Sinon (mod retire de Mods\, ou main.lua non patche), il est DEPLACE
+# dans _obsoletes\ : jamais supprime, tu vides le dossier quand tu veux.
+$obsoletes = 0
+$stagingMort = Join-Path $sortie "_staging"
+if (Test-Path -LiteralPath $stagingMort) { Remove-Item -LiteralPath $stagingMort -Recurse -Force }
+foreach ($z in @(Get-ChildItem -LiteralPath $sortie -Filter "*.zip" -File)) {
+    if ($crees -notcontains $z.Name) {
+        $poubelle = Join-Path $sortie "_obsoletes"
+        if (-not (Test-Path -LiteralPath $poubelle)) { New-Item -ItemType Directory -Path $poubelle | Out-Null }
+        Move-Item -LiteralPath $z.FullName -Destination $poubelle -Force
+        Write-Host ("[OBSOLETE] {0} deplace dans _obsoletes\ (mod retire ou non patche ce tour)" -f $z.Name) -ForegroundColor Yellow
+        $obsoletes++
+    }
+}
+
+# ---- INVENTAIRE 2 : dossiers de Mods\ hors liste ----
+# Liste les mods installes qui ne sont PAS dans la table des 5 patches :
+# un NOUVEAU mod apparait ici, signale-le pour l'ajouter a la table si
+# tu le patches un jour. Ils sont juste listes, jamais touches.
+$horsListe = @()
+foreach ($d in @(Get-ChildItem -LiteralPath $modsDir -Directory)) {
+    $couvert = $false
+    foreach ($m in $MODS) { if ($d.Name -like $m.motif) { $couvert = $true; break } }
+    if (-not $couvert) { $horsListe += $d.Name }
+}
+
+Write-Host ""
+Write-Host ("BILAN : {0} zip(s) cree(s) dans paquets_fixes\, {1} absent(s), {2} non patche(s), {3} obsolete(s) deplace(s) dans _obsoletes\." -f $ok, $absents, $nonPatches, $obsoletes) -ForegroundColor Green
 if ($nonPatches -gt 0) {
     Write-Host "Un mod non patche n'est jamais distribue sous un nom de fix : installe les versions patchees puis relance." -ForegroundColor Yellow
+}
+if ($obsoletes -gt 0) {
+    Write-Host "Les zips obsoletes sont deplaces (pas supprimes) dans paquets_fixes\_obsoletes\ : vide ce dossier quand tu veux." -ForegroundColor Yellow
+}
+if ($horsListe.Count -gt 0) {
+    Write-Host ("Mods installes hors liste ({0}, ignores) : {1}" -f $horsListe.Count, ($horsListe -join ", ")) -ForegroundColor DarkGray
+    Write-Host "Un mod absent de la table ne sera jamais empaquete : signale-le pour l'ajouter si tu le patches un jour." -ForegroundColor DarkGray
 }
