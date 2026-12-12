@@ -17,12 +17,18 @@
 # cote de ce script (jamais dans le script, jamais poussee).
 # Placement : dossier ue4ss, AVEC mods_manifest.csv a cote.
 # Lanceur : Dater-Mods.bat (double-clic).
+# MISE A JOUR DU MANIFESTE : en fin de run, le CSV local
+# (mods_manifest.csv) recoit 2 colonnes en fin de ligne :
+#   nexus_updated (date de derniere mise a jour Nexus)
+#   community (verdict indicatif RETIRE/ATTENTION/OK/SILENCIEUX)
+# La version GitHub du manifeste reste inchangee : partage le
+# CSV mis a jour et la mise a jour sera poussee.
 # Rejouable : checkpoints datation_progress.txt et
 # investigation_progress.txt, la collecte reprend ou elle
 # s'etait arretee (limite de debit geree proprement).
 # ============================================================
 
-$version = "1.1"
+$version = "1.2"
 $ErrorActionPreference = "Stop"
 
 Write-Host ""
@@ -332,6 +338,53 @@ foreach ($m in $mods) {
 [IO.File]::WriteAllLines($rapportInv, $rapInv)
 Write-Host ""
 Write-Host ("PHASE 2 : {0}/{1} mods investigates, rapport : rapport_investigation.txt" -f $invData.Count, $mods.Count) -ForegroundColor Green
+
+# ---------- MISE A JOUR DU MANIFESTE LOCAL ----------
+Write-Host ""
+Write-Host "=== Mise a jour du manifeste local ===" -ForegroundColor Cyan
+$brut = [IO.File]::ReadAllText($csvPath)
+$crlfS = [string][char]13 + [string][char]10
+$lfS = [string][char]10
+$sep = $lfS
+if ($brut.Contains($crlfS)) { $sep = $crlfS }
+$lignesCsv = @(Get-Content -LiteralPath $csvPath)
+if ($lignesCsv.Count -gt 0) {
+    $headerEnrichi = ($lignesCsv[0] -match 'nexus_updated')
+    $modifies = 0
+    $outCsv = for ($i = 0; $i -lt $lignesCsv.Count; $i++) {
+        $l = $lignesCsv[$i]
+        if ($i -eq 0) {
+            if ($headerEnrichi) { $l } else { ($l + ",nexus_updated,community") }
+            continue
+        }
+        if (-not $l) { $l; continue }
+        $f = $null
+        if ($headerEnrichi) { $f = @($l -split ',', 7) } else { $f = @($l -split ',', 5) }
+        if ($f.Count -lt 5) { $l; continue }
+        if ($f[2] -notmatch '/mods/(\d+)$') { $l; continue }
+        $idM = [int]$Matches[1]
+        $dM = ""
+        if ($dejaDates.ContainsKey($idM)) {
+            $dM = $dejaDates[$idM].date
+            if ($dM.Length -ge 10) { $dM = $dM.Substring(0, 10) }
+        }
+        $vM = ""
+        if ($invData.ContainsKey($idM)) { $vM = $invData[$idM].verdict }
+        if (-not $headerEnrichi) {
+            ($l + "," + $dM + "," + $vM)
+        } else {
+            $f[5] = $dM
+            $f[6] = $vM
+            ($f -join ",")
+        }
+        $modifies++
+    }
+    $nouveauCsv = (@($outCsv) -join $sep)
+    if ($brut.EndsWith($sep)) { $nouveauCsv += $sep }
+    [IO.File]::WriteAllText($csvPath, $nouveauCsv)
+    Write-Host ("Manifeste local mis a jour : {0} ligne(s) de mods, colonnes nexus_updated + community." -f $modifies)
+    Write-Host "La version GitHub reste inchangee : partage ce CSV et la mise a jour sera poussee."
+}
 if ($limiteAtteinte) {
     Write-Host "Relance plus tard pour completer (checkpoints conserves)." -ForegroundColor Yellow
 } else {
