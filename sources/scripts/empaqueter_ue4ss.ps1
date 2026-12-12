@@ -1,17 +1,20 @@
 # ============================================================
-#  empaqueter_ue4ss.ps1 - v1.1 - 12/12/2026 (mention "patch
-#  disponible sur demande" pour les 3 mods reparations)
+#  empaqueter_ue4ss.ps1 - v1.2 - 12/12/2026 (edition anglaise
+#  du paquet : launch_game.ps1 v2.0, Launch-Game.bat,
+#  mods_manifest.csv, README.txt + CREDITS-LICENSE.txt en
+#  anglais ; les messages de ce script restent en francais,
+#  c'est un outil personnel qui ne va pas dans le paquet)
 #  Construit le paquet Nexus "UE4SS Dawnwalker Preconfigure".
 #
 #  Ce que fait ce script, dans l'ordre :
 #   1. VERIFIE la source (ce dossier ue4ss) : fichiers UE4SS,
 #      signatures officielles, 2 ini de layout, loader v2
-#      (marqueur dispatch fix), lanceur PORTABLE v1.1,
+#      (marqueur dispatch fix), lanceur ANGLAIS v2.0,
 #      manifeste des mods testes.
 #   2. ASSEMBLE une copie propre dans un dossier temporaire :
 #      UE4SS + configs + loader v2 + lanceur + manifeste +
-#      LISEZMOI + CREDITS-LICENCE. TOUT le contenu personnel
-#      est EXCLU : tes 57 mods, logs, rapports, scripts de
+#      README + CREDITS-LICENSE. TOUT le contenu personnel
+#      est EXCLU : tes mods, logs, rapports, scripts de
 #      test, dossier mods_coupables.
 #   3. VERIFIE le contenu assemble (fichiers requis presents).
 #   4. COMPRESSE en zip sur le Bureau :
@@ -40,8 +43,8 @@ $requis = @(
     @{ Fichier = "MemberVariableLayout.ini"; Chemin = (Join-Path $ue4ss "MemberVariableLayout.ini") },
     @{ Fichier = "Mods\BPModLoaderMod\Scripts\main.lua"; Chemin = (Join-Path $ue4ss "Mods\BPModLoaderMod\Scripts\main.lua") },
     @{ Fichier = "Mods\BPModLoaderMod\enabled.txt"; Chemin = (Join-Path $ue4ss "Mods\BPModLoaderMod\enabled.txt") },
-    @{ Fichier = "lancer_jeu.ps1"; Chemin = (Join-Path $ue4ss "lancer_jeu.ps1") },
-    @{ Fichier = "Lancer-Jeu.bat"; Chemin = (Join-Path $ue4ss "Lancer-Jeu.bat") }
+    @{ Fichier = "launch_game.ps1"; Chemin = (Join-Path $ue4ss "launch_game.ps1") },
+    @{ Fichier = "Launch-Game.bat"; Chemin = (Join-Path $ue4ss "Launch-Game.bat") }
 )
 $manquants = @()
 foreach ($r in $requis) {
@@ -60,16 +63,16 @@ if ($null -eq $t -or -not $t.Contains("dispatch fix 2026-12-12")) {
     exit 1
 }
 $t = $null
-try { $t = Get-Content (Join-Path $ue4ss "lancer_jeu.ps1") -Raw -ErrorAction Stop } catch {}
-if ($null -eq $t -or -not $t.Contains("PSScriptRoot")) {
-    Write-Host "ERREUR : lancer_jeu.ps1 n'est pas la version PORTABLE v1.1"
-    Write-Host "(chemins derives de PSScriptRoot). Telecharge la v1.1 et"
-    Write-Host "remplace ton fichier local, puis relance."
+try { $t = Get-Content (Join-Path $ue4ss "launch_game.ps1") -Raw -ErrorAction Stop } catch {}
+if ($null -eq $t -or -not $t.Contains("PSScriptRoot") -or -not $t.Contains("v2.0")) {
+    Write-Host "ERREUR : launch_game.ps1 n'est pas la version ANGLAISE v2.0"
+    Write-Host "(portable, chemins derives de PSScriptRoot). Telecharge la"
+    Write-Host "v2.0 et remplace ton fichier local, puis relance."
     exit 1
 }
-$manifestePresent = Test-Path (Join-Path $ue4ss "mods_manifeste.csv")
+$manifestePresent = Test-Path (Join-Path $ue4ss "mods_manifest.csv")
 if (-not $manifestePresent) {
-    Write-Host "ALERTE : mods_manifeste.csv absent du dossier ue4ss."
+    Write-Host "ALERTE : mods_manifest.csv absent du dossier ue4ss."
     Write-Host "Le paquet sera construit SANS manifeste des mods testes."
     Write-Host "Telecharge-le et place-le dans le dossier ue4ss pour l'inclure."
 }
@@ -88,60 +91,63 @@ foreach ($d in @("rapports_sessions", "mods_coupables", "archives", "crashes")) 
     if (Test-Path $p) { Remove-Item $p -Recurse -Force }
 }
 Get-ChildItem $stage -Filter "*.log" -ErrorAction SilentlyContinue | Remove-Item -Force
-Get-ChildItem $stage -Filter "*.ps1" -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "lancer_jeu.ps1" } | Remove-Item -Force
-Get-ChildItem $stage -Filter "*.bat" -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "Lancer-Jeu.bat" } | Remove-Item -Force
+Get-ChildItem $stage -Filter "*.ps1" -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "launch_game.ps1" } | Remove-Item -Force
+Get-ChildItem $stage -Filter "*.bat" -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "Launch-Game.bat" } | Remove-Item -Force
 
 if ($manifestePresent) {
-    Copy-Item (Join-Path $ue4ss "mods_manifeste.csv") $stage -Force
+    Copy-Item (Join-Path $ue4ss "mods_manifest.csv") $stage -Force
 }
 
-$lisezmoi = @'
-=== UE4SS Dawnwalker Preconfigure (v1.0) ===
+$readme = @'
+=== UE4SS Dawnwalker Preconfigured (v1.0) ===
 
-UE4SS v4.0.0 preconfigure pour The Blood of Dawnwalker (Patch 4,
-UE 5.5.4, build dw1-pc-271441) : signatures officielles du depot
-UE4SS-RE, VTableLayout.ini + MemberVariableLayout.ini officiels,
-BPModLoaderMod repare (dispatch fix 2026-12-12), lanceur-surveillant
-du jeu, manifeste des mods testes.
+UE4SS v4.0.0 preconfigured for The Blood of Dawnwalker (Patch 4,
+UE 5.5.4, build dw1-pc-271441): official signatures from the
+UE4SS-RE repository, official VTableLayout.ini +
+MemberVariableLayout.ini, repaired BPModLoaderMod (dispatch fix
+2026-12-12), a watchdog game launcher, and a manifest of the
+mods tested with this setup.
 
-INSTALLATION :
-1. Copie le dossier "ue4ss" dans :
-   <jeu>\Dawnwalker\Binaries\Win64\
-   (le dossier ue4ss doit se retrouver a cote de Dawnwalker.exe)
-2. Lance le jeu UNIQUEMENT via Lancer-Jeu.bat (double-clic).
-   La fenetre noire surveille la session, mod par mod, et ecrit un
-   rapport dans ue4ss\rapports_sessions a la fin.
-3. Installation des mods :
-   - mod Lua : ue4ss\Mods\<NomDuMod>\Scripts\main.lua + un fichier
-     enabled.txt VIDE dans <NomDuMod>
-   - mod pak : <jeu>\Dawnwalker\Content\Paks\~mods\
-   - mod Blueprint (pak + config.lua) : pak dans ~mods, config.lua
-     dans <jeu>\Dawnwalker\Content\Paks\LogicMods\<NomDuMod>\
-4. Consulte mods_manifeste.csv : liste des mods testes, avec statut
-   et lien Nexus de chaque mod (a remplir avec les liens des auteurs).
+INSTALLATION:
+1. Copy the "ue4ss" folder into:
+   <game>\Dawnwalker\Binaries\Win64\
+   (the ue4ss folder must end up next to Dawnwalker.exe)
+2. ALWAYS start the game through Launch-Game.bat (double-click).
+   The black window watches the session, mod by mod, and writes
+   a report into ue4ss\rapports_sessions when you are done.
+3. Installing mods:
+   - Lua mod: ue4ss\Mods\<ModName>\Scripts\main.lua + an EMPTY
+     enabled.txt file inside <ModName>
+   - pak mod: <game>\Dawnwalker\Content\Paks\~mods\
+   - Blueprint mod (pak + config.lua): pak into ~mods, config.lua
+     into <game>\Dawnwalker\Content\Paks\LogicMods\<ModName>\
+4. Check mods_manifest.csv: list of the mods tested on this
+   build, with status and the Nexus link of each mod.
 
-ATTENTION :
-- 3 mods (AncaRearMaskQA, Focus Customizer, HCL_MistFlight) crashent
-  avec UE4SS v4 sur ce build sans patch. Les patchs ne sont pas
-  publies ici (respect du travail des auteurs), mais ils sont
-  DISPONIBLES SUR DEMANDE : contacte-moi sur Nexus.
-- Les mods du manifeste sont testes SUR CE BUILD uniquement.
+WARNING:
+- 3 mods (AncaRearMaskQA, Focus Customizer, HCL_MistFlight)
+  crash with UE4SS v4 on this build without a patch. The
+  patches are NOT published here (out of respect for the
+  authors' work), but they are AVAILABLE ON REQUEST: contact
+  me on Nexus.
+- The mods in the manifest were tested ON THIS BUILD only.
 '@
-Set-Content -Path (Join-Path $stage "LISEZMOI.txt") -Value $lisezmoi -Encoding UTF8
+Set-Content -Path (Join-Path $stage "README.txt") -Value $readme -Encoding UTF8
 
 $credits = @'
-=== CREDITS ET LICENCE ===
+=== CREDITS AND LICENSE ===
 
-Ce paquet contient UE4SS (https://github.com/UE4SS-RE/RE-UE4SS),
-ainsi que la configuration officielle Dawnwalker du depot UE4SS-RE
-(signatures, VTableLayout.ini, MemberVariableLayout.ini).
+This package contains UE4SS (https://github.com/UE4SS-RE/RE-UE4SS),
+as well as the official Dawnwalker configuration from the UE4SS-RE
+repository (signatures, VTableLayout.ini, MemberVariableLayout.ini).
 
-BPModLoaderMod (inclus, modifie) fait partie d'UE4SS. Modification
-locale "dispatch fix 2026-12-12" : le hook LoadMap post est remplace
-par InitGameStatePost (contournement du bug de dispatch decrit dans
-le ticket https://github.com/UE4SS-RE/RE-UE4SS/issues/1391).
+BPModLoaderMod (included, modified) is part of UE4SS. Local
+modification "dispatch fix 2026-12-12": the LoadMap post hook is
+replaced with InitGameStatePost (workaround for the dispatch bug
+described in ticket
+https://github.com/UE4SS-RE/RE-UE4SS/issues/1391).
 
-UE4SS est distribue sous la licence MIT :
+UE4SS is distributed under the MIT license:
 
 MIT License
 
@@ -165,10 +171,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Les mods listes dans mods_manifeste.csv appartiennent a leurs auteurs
-respectifs et NE SONT PAS inclus dans ce paquet.
+The mods listed in mods_manifest.csv belong to their respective
+authors and are NOT included in this package.
 '@
-Set-Content -Path (Join-Path $stage "CREDITS-LICENCE.txt") -Value $credits -Encoding UTF8
+Set-Content -Path (Join-Path $stage "CREDITS-LICENSE.txt") -Value $credits -Encoding UTF8
 
 # ---------- PHASE 3 : verification de l'assemble ----------
 $verif = @(
@@ -180,10 +186,10 @@ $verif = @(
     "MemberVariableLayout.ini",
     "Mods\BPModLoaderMod\Scripts\main.lua",
     "Mods\BPModLoaderMod\enabled.txt",
-    "lancer_jeu.ps1",
-    "Lancer-Jeu.bat",
-    "LISEZMOI.txt",
-    "CREDITS-LICENCE.txt"
+    "launch_game.ps1",
+    "Launch-Game.bat",
+    "README.txt",
+    "CREDITS-LICENSE.txt"
 )
 $absents = @()
 foreach ($v in $verif) {
@@ -215,7 +221,7 @@ Write-Host "Taille : $([int]($taille / 1MB)) Mo ($taille octets)"
 Write-Host "MD5 : $md5"
 Write-Host "Fichiers : $nbFichiers"
 if (-not $manifestePresent) {
-    Write-Host "RAPPEL : paquet construit SANS mods_manifeste.csv."
+    Write-Host "RAPPEL : paquet construit SANS mods_manifest.csv."
 }
 Write-Host "=================================================="
 Write-Host "Prochaine etape : upload sur Nexus + page de description"
