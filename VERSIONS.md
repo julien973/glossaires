@@ -186,7 +186,7 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 
 | Fichier | Version actuelle | Taille | md5 | Remarque |
 | --- | --- | --- | --- | --- |
-| lancer_jeu.ps1 | v1.1 | 16 567 o | cf. commit 12/12 | Lanceur-surveillant portable, diagnostic auto en cas de crash |
+| lancer_jeu.ps1 | v1.2 | 18 781 o | d010284dc167e201efe03778008f444e | Lanceur-surveillant portable ; v1.2 (12/12) : fausses erreurs filtrées (offsets layout, fallbacks UE4SS, FObjectPtrProperty, BetterSorting minuterie, SkipAlways polling), compteur de mods corrigé (formulation log v4), rapporteurs de crash JAMAIS tués + attente 30 s + dump UE4SS crash_*.dmp détecté et noté |
 | Lancer-Jeu.bat | v1.0 | 99 o | cf. commit 12/12 | Wrapper du lanceur |
 | test_loader.ps1 | v1.1 | 11 232 o | cf. commit 12/12 | Test du loader BPModLoaderMod v2 (verdict LOADER_OK le 12/12 01h52) |
 | test_loader.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper du test loader |

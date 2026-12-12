@@ -1,8 +1,23 @@
 # ============================================================
-#  lancer_jeu.ps1 - v1.1 - 12/12/2026 (chemins PORTABLES : tout est
+#  lancer_jeu.ps1 - v1.2 - 12/12/2026 (chemins PORTABLES : tout est
 #  derive de la position du script, fonctionne chez n'importe qui)
 #  LANCEUR-SURVEILLANT de The Blood of Dawnwalker.
 #  C'est LE moyen de lancer le jeu : jamais manuellement.
+#
+#  CHANGEMENTS v1.2 :
+#   - FAUSSES ERREURS FILTREES : les lignes benignes qui contiennent
+#     les mots "error"/"could not"/"failed" sans etre des pannes
+#     (offsets de layout "X::Y = 0x..", fallbacks normaux d'UE4SS,
+#     avertissement FObjectPtrProperty, BetterSorting en mode
+#     minuterie, SkipAlways polling) ne s'affichent plus en rouge.
+#     Seules les VRAIES erreurs restent en rouge.
+#   - COMPTEUR DE MODS CORRIGE : la formulation du log UE4SS v4 est
+#     "Mod 'X' has enabled.txt, starting mod." (l'ancien compteur
+#     cherchait une phrase qui n'existe pas dans les logs v4).
+#   - PREUVES DE CRASH PRESERVEES : les rapporteurs de crash ne sont
+#     PLUS JAMAIS tues, et le lanceur attend 30 s apres la mort pour
+#     laisser l'UECC du jeu et le dump crash_*.dmp d'UE4SS s'ecrire
+#     (le nom du dump est note dans le rapport de session).
 #
 #  Ce que fait ce script, dans l'ordre :
 #   1. PRE-FLIGHT : jeu ferme, restauration d'un eventuel
@@ -13,9 +28,11 @@
 #      lignes et des erreurs par mod, erreurs affichees en live,
 #      resume toutes les 60 s. Pas de limite de duree : la
 #      session finit quand TU quittes le jeu.
-#   3. SI CRASH : le rapport de crash est capture (UECC + log),
-#      puis RELANCE AUTOMATIQUE UNE FOIS en MODE DIAGNOSTIC :
-#      tous les mods desactives, une sonde isolee a la place.
+#   3. SI CRASH : attente de 30 s sans jamais tuer les rapporteurs
+#      (l'UECC du jeu et le dump crash_*.dmp d'UE4SS doivent
+#      pouvoir s'ecrire), capture des preuves, puis RELANCE
+#      AUTOMATIQUE UNE FOIS en MODE DIAGNOSTIC : tous les mods
+#      desactives, une sonde isolee a la place.
 #      Verdict : BASE_OK (le jeu tient sans aucun mod) ou
 #      CRASH_MEME_SANS_MODS (probleme UE4SS/jeu, pas un mod).
 #      Les mods sont ensuite restaures automatiquement.
@@ -43,6 +60,16 @@ $fenetreDiag = 300
 
 New-Item -ItemType Directory -Path $archives -Force | Out-Null
 New-Item -ItemType Directory -Path $crashDir -Force | Out-Null
+
+# Motifs de lignes BENIGNES qui contiennent quand meme un mot
+# d'erreur : elles ne comptent pas comme erreurs (v1.2).
+$faussesErreurs = @(
+    '::\w+ = 0x[0-9A-Fa-f]+\s*$',
+    "Could not find '.+', falling back to",
+    'Failed to expose size of',
+    'status=error reason=process_event: pattern not found\); using timed',
+    'polling armed'
+)
 
 function Restaure-Mods {
     $n = 0
@@ -125,7 +152,6 @@ if (Test-Path $logPath) {
     Move-Item $logPath $arch -Force
     Write-Host "PRE-FLIGHT : log precedent archive : $arch"
 }
-Get-Process -Name "CrashReportClient*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
 # ---------- PHASE 1 : lancement + surveillance ----------
 Write-Host ""
@@ -170,13 +196,18 @@ while (-not $proc.HasExited) {
             $totalLignes++
             $dernieresLignes.Enqueue($ligne)
             if ($dernieresLignes.Count -gt 50) { $null = $dernieresLignes.Dequeue() }
-            if ($ligne -match "Starting Lua mod '([^']+)'") {
+            if ($ligne -match "Mod '([^']+)' has enabled\.txt, starting mod\.") {
                 $modsDemarres++
             }
             $modNom = $null
-            if ($ligne -match "\[Lua\] \[([^\]]+)\]") { $modNom = $Matches[1] }
+            if ($ligne -match "\[Lua\] \[(?!ERROR\]|INFO\])([^\]]+)\]") { $modNom = $Matches[1] }
             $estErreur = $false
-            if ($ligne -match "not valid|error|failed|erreur|exception|could not") { $estErreur = $true }
+            if ($ligne -match "not valid|error|failed|erreur|exception|could not") {
+                $estErreur = $true
+                foreach ($faux in $faussesErreurs) {
+                    if ($ligne -match $faux) { $estErreur = $false; break }
+                }
+            }
             if ($modNom) {
                 if (-not $stats.ContainsKey($modNom)) { $stats[$modNom] = @{ Lignes = 0; Erreurs = 0 } }
                 $stats[$modNom].Lignes = $stats[$modNom].Lignes + 1
@@ -212,7 +243,7 @@ if ($dernierChunk) {
         $dernieresLignes.Enqueue($ligne)
         if ($dernieresLignes.Count -gt 50) { $null = $dernieresLignes.Dequeue() }
         $modNom = $null
-        if ($ligne -match "\[Lua\] \[([^\]]+)\]") { $modNom = $Matches[1] }
+        if ($ligne -match "\[Lua\] \[(?!ERROR\]|INFO\])([^\]]+)\]") { $modNom = $Matches[1] }
         if ($modNom) {
             if (-not $stats.ContainsKey($modNom)) { $stats[$modNom] = @{ Lignes = 0; Erreurs = 0 } }
             $stats[$modNom].Lignes = $stats[$modNom].Lignes + 1
@@ -221,18 +252,30 @@ if ($dernierChunk) {
 }
 
 # ---------- determination crash ----------
-Start-Sleep -Seconds 5
+if ($codeSortie -ne 0) {
+    Write-Host "CRASH : le jeu est mort (code $codeSortie). Attente de 30 s pour"
+    Write-Host "laisser les rapporteurs de crash ecrire leurs preuves. Les"
+    Write-Host "rapporteurs ne sont JAMAIS tues : ne ferme aucune fenetre."
+    Start-Sleep -Seconds 30
+}
 $uecc = Get-ChildItem $crashes -Directory -ErrorAction SilentlyContinue |
-    Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-5) } |
+    Where-Object { $_.LastWriteTime -gt $debutSession } |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$dumpUE4SS = Get-ChildItem $ue4ss -Filter "crash_*.dmp" -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.LastWriteTime -gt $debutSession } |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 $crash = $false
 $ueccNom = ""
+$dumpNom = ""
 if ($codeSortie -ne 0 -or $null -ne $uecc) { $crash = $true }
 if ($null -ne $uecc) {
     $ueccNom = $uecc.Name
     Copy-Item $uecc.FullName $crashDir -Recurse -Force
-    Get-Process -Name "CrashReportClient*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Write-Host "CRASH DETECTE : rapport $ueccNom copie dans rapports_sessions\crashes." -ForegroundColor Red
+}
+if ($null -ne $dumpUE4SS) {
+    $dumpNom = $dumpUE4SS.Name
+    Write-Host "CRASH DETECTE : dump UE4SS $dumpNom (dans le dossier ue4ss, GARDE-LE)." -ForegroundColor Red
 }
 
 # ---------- PHASE 2 : diagnostic si crash ----------
@@ -277,7 +320,6 @@ P("ExecuteInGameThread programme, sonde chargee")
 '@
     Set-Content -Path (Join-Path $sondeDir "Scripts\main.lua") -Value $sondeLua -Encoding ASCII
     Set-Content -Path (Join-Path $sondeDir "enabled.txt") -Value "" -Encoding ASCII
-    Get-Process -Name "CrashReportClient*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 1
     $procDiag = Start-Process -FilePath $exe.FullName -PassThru
     $tDiag = Get-Date
@@ -300,9 +342,9 @@ P("ExecuteInGameThread programme, sonde chargee")
         Start-Sleep -Seconds 3
     }
     if ($diagVerdict -ne "BASE_OK") {
-        Start-Sleep -Seconds 10
+        Start-Sleep -Seconds 20
         $ueccDiag = Get-ChildItem $crashes -Directory -ErrorAction SilentlyContinue |
-            Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-3) } |
+            Where-Object { $_.LastWriteTime -gt $tDiag } |
             Sort-Object LastWriteTime -Descending | Select-Object -First 1
         if ($null -ne $ueccDiag) {
             $diagVerdict = "CRASH_MEME_SANS_MODS"
@@ -312,7 +354,12 @@ P("ExecuteInGameThread programme, sonde chargee")
             $diagVerdict = "INCONNU"
             $diagDetail = "le jeu est mort sans rapport pendant le diagnostic"
         }
-        Get-Process -Name "CrashReportClient*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+        $dumpDiag = Get-ChildItem $ue4ss -Filter "crash_*.dmp" -File -ErrorAction SilentlyContinue |
+            Where-Object { $_.LastWriteTime -gt $tDiag } |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if ($null -ne $dumpDiag) {
+            $diagDetail += " ; dump UE4SS : $($dumpDiag.Name)"
+        }
     } else {
         Stop-Process -Name "Dawnwalker*" -Force -ErrorAction SilentlyContinue
         $diagDetail = "boot + menu tenus $fenetreDiag s sans aucun mod"
@@ -332,7 +379,10 @@ $rapport = @()
 $rapport += "=== RAPPORT DE SESSION DU $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
 $rapport += "Duree : $([int]$duree.TotalMinutes) min, lignes de log : $totalLignes, mods demarres : $modsDemarres"
 $rapport += "Verdict session : $verdictSession (code de sortie : $codeSortie)"
-if ($crash) { $rapport += "Rapport de crash : $ueccNom (copie dans rapports_sessions\crashes)" }
+if ($crash) {
+    $rapport += "Rapport de crash : $ueccNom (copie dans rapports_sessions\crashes)"
+    if ($dumpNom -ne "") { $rapport += "Dump UE4SS : $dumpNom (dans le dossier ue4ss, A GARDER)" }
+}
 $rapport += ""
 $rapport += "--- Activite par mod (lignes / erreurs) ---"
 foreach ($k in ($stats.Keys | Sort-Object)) {
@@ -364,6 +414,7 @@ if ($crash) {
     Write-Host "Diagnostic : $diagVerdict"
     Write-Host "BASE_OK = le crash vient d'un mod (voir le rapport),"
     Write-Host "CRASH_MEME_SANS_MODS = probleme jeu/UE4SS, pas un mod."
+    if ($dumpNom -ne "") { Write-Host "Dump UE4SS a garder : $dumpNom" }
 } else {
     Write-Host "Aucun crash. Bon jeu."
 }
