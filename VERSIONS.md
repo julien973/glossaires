@@ -205,6 +205,8 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | test_regionlevels.bat | v1.0 | 106 o | b13506cf6e7580ebb48175a57f6a058c | PREMIÈRE MISE EN LIGNE : wrapper du test RegionLevels |
 | envoyer_mods_suspects.ps1 | v1.0 | 4 907 o | 2535461a4c55a7f2296612bb6c878aa3 | PREMIÈRE MISE EN LIGNE : envoi AUTOMATIQUE des mods suspects du crash 02:10 (RegionLevels + trio No*) vers GitHub via l'API Contents (sources/mods_suspects/) pour l'analyse Lua chirurgicale ; token JAMAIS dans le script (dépôt public) : lu depuis token_github.txt posé à côté, créé par one-liner ; liste des suspects éditable en tête + param -Autres « Nom1,Nom2 » ; rejouable (mise à jour via sha), dossiers absents signalés sans arrêt |
 | Envoyer-Mods-Suspects.bat | v1.0 | 110 o | ba0a470210fc45260a4ae087bacd21d3 | PREMIÈRE MISE EN LIGNE : wrapper de l'envoi des mods suspects |
+| empaqueter_fixes.ps1 | v1.0 | 7 143 o | b94ae183c4863f330e60dd5862f015d8 | PREMIÈRE MISE EN LIGNE : zips individuels des mods patchés, chacun avec « (fix for ue4ss 4.0.0) » dans le nom, md5 du main.lua vérifié avant empaquetage |
+| Empaqueter-Fixes.bat | v1.0 | 105 o | efff2234e147e8306a1905998fa54d28 | PREMIÈRE MISE EN LIGNE : lanceur double-clic de empaqueter_fixes.ps1 |
 
 ## sources/reparations (mods UE4SS Dawnwalker réparés)
 
