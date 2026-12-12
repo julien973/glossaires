@@ -201,6 +201,8 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | mods_manifest.csv | v1.4 | 2 180 o | 9ec7b07931a33be8d75bd4f4d8439fe6 | v1.4 (12/12) : délimiteur converti `;` → `,` (CSV standard) — la doc GitHub « Working with non-code files » liste les points-virgules comme délimiteurs NON pris en charge par le rendu tableau interactif ; le fichier s'affiche maintenant en tableau cherchable sur GitHub ; aucun champ ne contenant ni virgule ni guillemet, zéro quotation nécessaire ; v1.3 : virgule de la note DawnwalkerMinimap remplacée par un point ; v1.2 : PREMIÈRE MISE EN LIGNE, édition anglaise (en-têtes name,type,nexus_link,test_status,notes, WARNING, notes traduites) |
 | test_suspects.ps1 | v1.0 | 8 585 o | 7c8349dbc48945c4c955047ed63a67a3 | PREMIÈRE MISE EN LIGNE : test d'ablation des 4 suspects du crash au boot du 02:10 (RegionLevels + trio No*), 2 boots de 180 s sans clic, restauration automatique, UECC préservé |
 | test_suspects.bat | v1.0 | 102 o | 8af453e1909c13ff1f240eb83fb81baa | PREMIÈRE MISE EN LIGNE : wrapper du test suspects |
+| test_regionlevels.ps1 | v1.0 | 9 028 o | 2144713afca5a3612d6d8d5180f84a23 | PREMIÈRE MISE EN LIGNE : test d'ablation CIBLÉE de RegionLevels seul (suspect n°1 du crash 02:10 désigné par l'analyse du dump), 4 boots automatiques de 180 s sans clic, UECC/dump jamais tués, restauration automatique, verdict par boot + lecture statistique honnête, option -nbBoots N pour renforcer le signal |
+| test_regionlevels.bat | v1.0 | 106 o | b13506cf6e7580ebb48175a57f6a058c | PREMIÈRE MISE EN LIGNE : wrapper du test RegionLevels |
 
 ## Sources de référence (bruts, pas des livrables corrigés)
 
