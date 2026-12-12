@@ -195,7 +195,7 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | sonde_vlayout.ps1 | v1.2 | 13 199 o | cf. commit 12/12 | Sonde VTableLayout mode manuel |
 | sonde_vlayout.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper de la sonde |
 | test_un_par_un.ps1 | v3.8 | cf. commit 12/12 | cf. commit 12/12 | Bisection un mod par boot (run v3.8 = 57 mods OK) |
-| mods_manifest.csv | v1.3 | 5365 o | 541e5a1657bd5af0faba56e8e15db98e | MISE À JOUR : les 3 liens du bundle Atlas of Dawn (DawnwalkerMinimap, MinimapOwn, RegionLevels) corrigés vers mods/849 « Region Levels Fix for Dawnwalker 1.2 » (version de décembre installée par Julien, bundle complet ; l'original mods/506 de doordom était la version de septembre) |
+| mods_manifest.csv | v1.5 | 6085 o | 083b426b33a66625141fe0221cf15cf7 | MISE A JOUR : enrichi automatiquement par dater_mods.ps1 des colonnes nexus_updated (date de mise a jour Nexus) et community (verdict indicatif RETIRE/ATTENTION/OK/SILENCIEUX) ; colonnes vides = mod pas encore date ou investigue, completees au re-run |
 | dater_mods.ps1 | v1.3 | 23144 o | 1a835311cee3c03ef1c40c4d7c2d8992 | MISE À JOUR : pousse automatiquement le manifeste enrichi vers GitHub via l'API Contents (token_github.txt, PAT fine-grained glossaires, Contents RW) : mods_manifest.csv passe en v1.5 (colonnes nexus_updated + community) et sa ligne du registre VERSIONS.md est mise à jour (taille + md5) ; sans token, le push est sauté sans erreur et le CSV local reste enrichi |
 | Dater-Mods.bat | v1.0 | 99 o | 588dbf1e73a6288790360d63b149cfdb | PREMIÈRE MISE EN LIGNE : lanceur double-clic de dater_mods.ps1 |
 | Empaqueter-UE4SS.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper de l'empaqueteur |
@@ -225,3 +225,4 @@ Registre ouvert le 12/12/2026 à l'occasion de RegionLevels_v2 (premier mod rép
 ## Sources de référence (bruts, pas des livrables corrigés)
 
 Le dossier `sources/` contient aussi les fichiers bruts de référence (PDF 1-497, EPUB originaux, export original du glossaire Astartes, fusionne v2.2 du même roman). Ils servent de référence aux chantiers et ne portent pas de version ici : ce qui est versionné, c'est ce que nous livrons.
+
