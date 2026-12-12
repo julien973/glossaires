@@ -187,7 +187,7 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | Fichier | Version actuelle | Taille | md5 | Remarque |
 | --- | --- | --- | --- | --- |
 | lancer_jeu.ps1 | v1.2 | 18 781 o | d010284dc167e201efe03778008f444e | Lanceur-surveillant portable français ; REMPLACÉ le 12/12 par launch_game.ps1 v2.0 (édition anglaise pour le paquet Nexus, même logique que v1.2), fichier supprimé du dépôt |
-| launch_game.ps1 | v2.0 | 17 962 o | 8e49b5947035a9d2ffa33b5a23fc4edd | PREMIÈRE MISE EN LIGNE : édition anglaise du lanceur-surveillant (v1.0-v1.2 = lancer_jeu.ps1 français) ; v2.0 = traduction des chaînes (verdicts BASE_OK / CRASH_EVEN_WITHOUT_MODS / UNKNOWN, sonde « probe started »), logique identique à v1.2 |
+| launch_game.ps1 | v2.1 | 20 651 o | aedd09c1cb50b76c028b3ca04eed42f4 | Édition anglaise du lanceur-surveillant (v1.0-v1.2 = lancer_jeu.ps1 français) ; v2.1 (12/12) : le diagnostic post-crash demande le CONSENTEMENT d'abord (explication détaillée de ce qu'il fait + durée ~7 min + Y/N avec délai 60 s, défaut N ; refus = rapport seul, verdict SKIPPED_BY_USER, aucun mod touché) ; v2.0 = traduction des chaînes (verdicts BASE_OK / CRASH_EVEN_WITHOUT_MODS / UNKNOWN, sonde « probe started »), logique identique à v1.2 |
 | Lancer-Jeu.bat | v1.0 | 99 o | cf. commit 12/12 | Wrapper du lanceur français ; REMPLACÉ le 12/12 par Launch-Game.bat, fichier supprimé du dépôt |
 | Launch-Game.bat | v1.0 | 100 o | 14bc14bcf2e3a9b4f974eb89e7f2daaf | PREMIÈRE MISE EN LIGNE : wrapper pointant launch_game.ps1 |
 | test_loader.ps1 | v1.1 | 11 232 o | cf. commit 12/12 | Test du loader BPModLoaderMod v2 (verdict LOADER_OK le 12/12 01h52) |
@@ -195,7 +195,7 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | sonde_vlayout.ps1 | v1.2 | 13 199 o | cf. commit 12/12 | Sonde VTableLayout mode manuel |
 | sonde_vlayout.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper de la sonde |
 | test_un_par_un.ps1 | v3.8 | cf. commit 12/12 | cf. commit 12/12 | Bisection un mod par boot (run v3.8 = 57 mods OK) |
-| empaqueter_ue4ss.ps1 | v1.2 | 10 293 o | 11310be79058ba601df7422d4f0d2012 | Empaqueteur Nexus ; v1.2 (12/12) : édition anglaise du paquet (checks et prunage sur launch_game.ps1 / Launch-Game.bat / mods_manifest.csv, README.txt + CREDITS-LICENSE.txt anglais), messages console de l'outil restés en français ; v1.1 : LISEZMOI « patchs disponibles sur demande » |
+| empaqueter_ue4ss.ps1 | v1.3 | 10 448 o | 744bb5d1827124241af9847f4cb0de0d | Empaqueteur Nexus ; v1.3 (12/12) : contrôle du lanceur passé à launch_game.ps1 v2.1 (consentement diagnostic) ; v1.2 : édition anglaise du paquet (checks et prunage sur launch_game.ps1 / Launch-Game.bat / mods_manifest.csv, README.txt + CREDITS-LICENSE.txt anglais), messages console de l'outil restés en français ; v1.1 : LISEZMOI « patchs disponibles sur demande » |
 | Empaqueter-UE4SS.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper de l'empaqueteur |
 | mods_manifeste.csv | v1.1 | cf. commit 12/12 | cf. commit 12/12 | 58 mods, liens Nexus à remplir, 3 réparés « patch sur demande » ; REMPLACÉ le 12/12 par mods_manifest.csv, fichier supprimé du dépôt |
 | mods_manifest.csv | v1.2 | 2 180 o | 90226a3fe881142416aeb80979865d62 | PREMIÈRE MISE EN LIGNE : édition anglaise du manifeste (en-têtes name;type;nexus_link;test_status;notes, WARNING au lieu d'ATTENTION, notes traduites, point-virgule interne des notes « patch » corrigé en point pour ne pas casser le CSV) |

@@ -1,15 +1,18 @@
 # ============================================================
-#  empaqueter_ue4ss.ps1 - v1.2 - 12/12/2026 (edition anglaise
+#  empaqueter_ue4ss.ps1 - v1.3 - 12/12/2026 (controle du lanceur
+#  passe a launch_game.ps1 v2.1 : le diagnostic apres crash se
+#  declenche seulement avec le consentement de l'utilisateur)
+#  v1.2 : edition anglaise
 #  du paquet : launch_game.ps1 v2.0, Launch-Game.bat,
 #  mods_manifest.csv, README.txt + CREDITS-LICENSE.txt en
 #  anglais ; les messages de ce script restent en francais,
-#  c'est un outil personnel qui ne va pas dans le paquet)
+#  c'est un outil personnel qui ne va pas dans le paquet.
 #  Construit le paquet Nexus "UE4SS Dawnwalker Preconfigure".
 #
 #  Ce que fait ce script, dans l'ordre :
 #   1. VERIFIE la source (ce dossier ue4ss) : fichiers UE4SS,
 #      signatures officielles, 2 ini de layout, loader v2
-#      (marqueur dispatch fix), lanceur ANGLAIS v2.0,
+#      (marqueur dispatch fix), lanceur ANGLAIS v2.1,
 #      manifeste des mods testes.
 #   2. ASSEMBLE une copie propre dans un dossier temporaire :
 #      UE4SS + configs + loader v2 + lanceur + manifeste +
@@ -64,10 +67,10 @@ if ($null -eq $t -or -not $t.Contains("dispatch fix 2026-12-12")) {
 }
 $t = $null
 try { $t = Get-Content (Join-Path $ue4ss "launch_game.ps1") -Raw -ErrorAction Stop } catch {}
-if ($null -eq $t -or -not $t.Contains("PSScriptRoot") -or -not $t.Contains("v2.0")) {
-    Write-Host "ERREUR : launch_game.ps1 n'est pas la version ANGLAISE v2.0"
+if ($null -eq $t -or -not $t.Contains("PSScriptRoot") -or -not $t.Contains("v2.1")) {
+    Write-Host "ERREUR : launch_game.ps1 n'est pas la version ANGLAISE v2.1"
     Write-Host "(portable, chemins derives de PSScriptRoot). Telecharge la"
-    Write-Host "v2.0 et remplace ton fichier local, puis relance."
+    Write-Host "v2.1 et remplace ton fichier local, puis relance."
     exit 1
 }
 $manifestePresent = Test-Path (Join-Path $ue4ss "mods_manifest.csv")

@@ -1,5 +1,5 @@
 # ============================================================
-#  launch_game.ps1 - v2.0 - 12/12/2026 (portable paths: everything
+#  launch_game.ps1 - v2.1 - 12/12/2026 (portable paths: everything
 #  is derived from the script location, works on any machine)
 #  WATCHDOG LAUNCHER for The Blood of Dawnwalker.
 #  This is THE way to launch the game: never manually.
@@ -10,6 +10,10 @@
 #  errors, mod counter fixed for the v4 log wording, crash
 #  reporters NEVER killed, 30 s wait after a crash, UE4SS
 #  crash_*.dmp detected and named in the session report.
+#  v2.1: the post-crash diagnostic now ASKS FIRST. It explains in
+#  detail what it will do and how long it takes, then waits for
+#  your choice (Y/N, 60 s, default N). If you decline, no mod is
+#  touched: only the session report is written.
 #
 #  What this script does, in order:
 #   1. PRE-FLIGHT: game closed, restore any interrupted
@@ -21,9 +25,10 @@
 #      limit: the session ends when YOU quit the game.
 #   3. IF CRASH: wait 30 s without ever killing the reporters
 #      (the game's UECC and UE4SS's crash_*.dmp must be able to
-#      write), capture the evidence, then AUTOMATICALLY RELAUNCH
-#      ONCE in DIAGNOSTIC MODE: all mods disabled, one isolated
-#      probe instead.
+#      write), capture the evidence, then ASK YOU FIRST: what
+#      the diagnostic does, how long it takes, Y/N (60 s, default
+#      N). If you accept, it RELAUNCHES ONCE in DIAGNOSTIC MODE:
+#      all mods disabled, one isolated probe instead.
 #      Verdict: BASE_OK (the game holds with no mod at all) or
 #      CRASH_EVEN_WITHOUT_MODS (a UE4SS/game problem, not a mod).
 #      Mods are then restored automatically.
@@ -269,10 +274,44 @@ if ($null -ne $dumpUE4SS) {
     Write-Host "CRASH DETECTED: UE4SS dump $dumpNom (in the ue4ss folder, KEEP IT)." -ForegroundColor Red
 }
 
-# ---------- PHASE 2: diagnostic if crash ----------
+# ---------- PHASE 2: diagnostic if crash (CONSENT FIRST) ----------
 $diagVerdict = ""
 $diagDetail = ""
+$diagAccepte = $false
 if ($crash) {
+    Write-Host ""
+    Write-Host "=================================================="
+    Write-Host "A CRASH WAS DETECTED. An automatic diagnostic is"
+    Write-Host "available. Here is EXACTLY what it would do:"
+    Write-Host "  1. Temporarily disable ALL your mods (each"
+    Write-Host "     enabled.txt renamed to enabled.txt.off)."
+    Write-Host "  2. Install one tiny isolated probe mod (the"
+    Write-Host "     ONLY mod active during the test)."
+    Write-Host "  3. Relaunch the game by itself and watch it for"
+    Write-Host "     $fenetreDiag s (5 minutes). You touch nothing."
+    Write-Host "  4. Close the game, remove the probe, re-enable"
+    Write-Host "     ALL your mods automatically. Nothing is lost."
+    Write-Host "TOTAL TIME: about 7 minutes. You have nothing to do."
+    Write-Host "Verdict it gives: BASE_OK (the game holds with no"
+    Write-Host "mod: the crash comes from a mod) or"
+    Write-Host "CRASH_EVEN_WITHOUT_MODS (a game/UE4SS problem)."
+    Write-Host "=================================================="
+    Write-Host "Run the diagnostic now?"
+    Write-Host "[Y] yes, run it    [N] no, just write the report"
+    $choixDiag = ""
+    for ($i = 60; $i -gt 0; $i--) {
+        $touchePret = $false
+        try { $touchePret = [Console]::KeyAvailable } catch {}
+        if ($touchePret) {
+            $choixDiag = [Console]::ReadKey($true).Key.ToString()
+            break
+        }
+        if ($i % 10 -eq 0) { Write-Host "Waiting for your answer: $i s left (default: N)" }
+        Start-Sleep -Seconds 1
+    }
+    if ($choixDiag -eq "Y") { $diagAccepte = $true }
+}
+if ($crash -and $diagAccepte) {
     Write-Host ""
     Write-Host "=================================================="
     Write-Host "DIAGNOSTIC MODE: all mods are about to be disabled"
@@ -361,6 +400,12 @@ P("ExecuteInGameThread scheduled, probe loaded")
     Remove-Item $diagFlag -Force -ErrorAction SilentlyContinue
     Write-Host "DIAG: verdict $diagVerdict ($diagDetail)."
     Write-Host "DIAG: $restaures mod(s) re-enabled, probe removed."
+} elseif ($crash) {
+    $diagVerdict = "SKIPPED_BY_USER"
+    $diagDetail = "you chose not to run the automatic diagnostic"
+    Write-Host "DIAGNOSTIC: skipped by you. No mod was touched."
+    Write-Host "The session report is still written, with all the"
+    Write-Host "evidence captured before your choice."
 }
 
 # ---------- PHASE 3: session report ----------
@@ -393,7 +438,8 @@ if ($crash) {
     $rapport += $fin
     $rapport += ""
     $rapport += "--- Diagnostic (relaunch with no mod, isolated probe) ---"
-    $rapport += "Verdict: $diagVerdict ($diagDetail)"
+    if ($diagVerdict -eq "SKIPPED_BY_USER") { $rapport += "Verdict: $diagVerdict (no relaunch happened)" }
+    else { $rapport += "Verdict: $diagVerdict ($diagDetail)" }
 }
 $cheminRapport = Join-Path $rapports "session_$(Get-Date -Format 'yyyyMMdd_HHmmss').txt"
 Set-Content -Path $cheminRapport -Value $rapport -Encoding UTF8
@@ -403,8 +449,14 @@ Write-Host "=================================================="
 Write-Host "SESSION ENDED: $verdictSession"
 if ($crash) {
     Write-Host "Diagnostic: $diagVerdict"
-    Write-Host "BASE_OK = the crash comes from a mod (see the report),"
-    Write-Host "CRASH_EVEN_WITHOUT_MODS = a game/UE4SS problem, not a mod."
+    if ($diagVerdict -eq "SKIPPED_BY_USER") {
+        Write-Host "No diagnostic was run (your choice). To get a"
+        Write-Host "verdict later: play again, and accept it if a"
+        Write-Host "crash happens."
+    } else {
+        Write-Host "BASE_OK = the crash comes from a mod (see the report),"
+        Write-Host "CRASH_EVEN_WITHOUT_MODS = a game/UE4SS problem, not a mod."
+    }
     if ($dumpNom -ne "") { Write-Host "Keep the UE4SS dump: $dumpNom" }
 } else {
     Write-Host "No crash. Enjoy the game."
