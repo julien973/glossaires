@@ -203,6 +203,8 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | test_suspects.bat | v1.0 | 102 o | 8af453e1909c13ff1f240eb83fb81baa | PREMIÈRE MISE EN LIGNE : wrapper du test suspects |
 | test_regionlevels.ps1 | v1.0 | 9 028 o | 2144713afca5a3612d6d8d5180f84a23 | PREMIÈRE MISE EN LIGNE : test d'ablation CIBLÉE de RegionLevels seul (suspect n°1 du crash 02:10 désigné par l'analyse du dump), 4 boots automatiques de 180 s sans clic, UECC/dump jamais tués, restauration automatique, verdict par boot + lecture statistique honnête, option -nbBoots N pour renforcer le signal |
 | test_regionlevels.bat | v1.0 | 106 o | b13506cf6e7580ebb48175a57f6a058c | PREMIÈRE MISE EN LIGNE : wrapper du test RegionLevels |
+| envoyer_mods_suspects.ps1 | v1.0 | 4 907 o | 2535461a4c55a7f2296612bb6c878aa3 | PREMIÈRE MISE EN LIGNE : envoi AUTOMATIQUE des mods suspects du crash 02:10 (RegionLevels + trio No*) vers GitHub via l'API Contents (sources/mods_suspects/) pour l'analyse Lua chirurgicale ; token JAMAIS dans le script (dépôt public) : lu depuis token_github.txt posé à côté, créé par one-liner ; liste des suspects éditable en tête + param -Autres « Nom1,Nom2 » ; rejouable (mise à jour via sha), dossiers absents signalés sans arrêt |
+| Envoyer-Mods-Suspects.bat | v1.0 | 110 o | ba0a470210fc45260a4ae087bacd21d3 | PREMIÈRE MISE EN LIGNE : wrapper de l'envoi des mods suspects |
 
 ## Sources de référence (bruts, pas des livrables corrigés)
 
