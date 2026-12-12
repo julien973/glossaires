@@ -1,5 +1,6 @@
 # ============================================================
-#  empaqueter_ue4ss.ps1 - v1.0 - 12/12/2026
+#  empaqueter_ue4ss.ps1 - v1.1 - 12/12/2026 (mention "patch
+#  disponible sur demande" pour les 3 mods reparations)
 #  Construit le paquet Nexus "UE4SS Dawnwalker Preconfigure".
 #
 #  Ce que fait ce script, dans l'ordre :
@@ -121,8 +122,9 @@ INSTALLATION :
 
 ATTENTION :
 - 3 mods (AncaRearMaskQA, Focus Customizer, HCL_MistFlight) crashent
-  avec UE4SS v4 sur ce build sans patch. Les patchs ne sont PAS
-  inclus (choix de ne pas redistribuer le travail d'autres auteurs).
+  avec UE4SS v4 sur ce build sans patch. Les patchs ne sont pas
+  publies ici (respect du travail des auteurs), mais ils sont
+  DISPONIBLES SUR DEMANDE : contacte-moi sur Nexus.
 - Les mods du manifeste sont testes SUR CE BUILD uniquement.
 '@
 Set-Content -Path (Join-Path $stage "LISEZMOI.txt") -Value $lisezmoi -Encoding UTF8

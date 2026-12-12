@@ -5,7 +5,7 @@ nom;type;lien_nexus;statut_test;notes
 0_ModCore_UE4SSLuaLogBridge;lua;;OK;librairie Lua requise par d'autres mods
 0_ModCore_UE4SSLuaSoundBridge;lua;;OK;librairie Lua requise par d'autres mods
 AbilitiesUnbound;lua;;OK;
-AncaRearMaskQA;lua;;ATTENTION;crashe avec UE4SS v4 sur ce build sans patch (patch non inclus)
+AncaRearMaskQA;lua;;ATTENTION;crashe avec UE4SS v4 sur ce build sans patch ; patch disponible sur demande
 AutoQTE;lua;;OK;
 BetterCrafting;lua;;OK;
 BetterEnemyUI;lua;;OK;
@@ -22,10 +22,10 @@ DawnwalkerModMenu;lua;;OK;
 DialogueKeys;lua;;OK;
 DodgeCancelsBlock;lua;;OK;
 DwQuickLoot;lua;;OK;
-Focus Customizer;lua;;ATTENTION;crashe avec UE4SS v4 sur ce build sans patch (patch non inclus)
+Focus Customizer;lua;;ATTENTION;crashe avec UE4SS v4 sur ce build sans patch ; patch disponible sur demande
 FocusTweaksMSM;lua;;OK;
 FreeCombatEscape;lua;;OK;
-HCL_MistFlight;lua;;ATTENTION;crashe avec UE4SS v4 sur ce build sans patch (patch non inclus)
+HCL_MistFlight;lua;;ATTENTION;crashe avec UE4SS v4 sur ce build sans patch ; patch disponible sur demande
 HealthNumbers;lua;;OK;
 Ignite;lua;;OK;
 InfamyTweaks;lua;;OK;
