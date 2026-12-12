@@ -1,11 +1,17 @@
 # ============================================================
-# dater_mods.ps1 v1.3 (12/12/2026)
+# dater_mods.ps1 v1.4 (12/12/2026)
 # PHASE 1 : date la derniere mise a jour Nexus de chaque mod
 #   du mods_manifest.csv via l'API officielle Nexus.
-# PHASE 2 : INVESTIGATION COMMUNAUTE : lit les posts de la
-#   page de chaque mod, cherche les signaux de panne signales
-#   par la communaute (crash, broken, not working...),
-#   verifie le statut du mod (retire ou non).
+# PHASE 2 : INVESTIGATION COMMUNAUTE : lit le tab Posts de la
+#   page web de chaque mod, cherche les signaux de panne
+#   signales par la communaute (crash, broken, not working...),
+#   verifie le statut du mod (retire ou non, deja recolte en
+#   phase 1). v1.4 : l'API Nexus v1 n'expose PAS les posts
+#   (l'URL posts.json etait un endpoint inexistant -> 404 sur
+#   tous les mods) ; la phase 2 scrape la page web publique
+#   (User-Agent navigateur, sans cle API). Si un mod affiche
+#   0 commentaire, un modele HTML est ecrit dans
+#   api_posts_modele.html (a partager si cela semble faux).
 # Rapports : rapport_datation.txt (classe du plus recent au
 #   plus vieux) + rapport_investigation.txt (groupe par
 #   verdict : RETIRE / ATTENTION / OK / SILENCIEUX).
@@ -33,7 +39,7 @@
 # s'etait arretee (limite de debit geree proprement).
 # ============================================================
 
-$version = "1.3"
+$version = "1.4"
 $ErrorActionPreference = "Stop"
 
 Write-Host ""
@@ -49,7 +55,7 @@ $rapport  = Join-Path $ue4ss "rapport_datation.txt"
 $invProg  = Join-Path $ue4ss "investigation_progress.txt"
 $rapportInv = Join-Path $ue4ss "rapport_investigation.txt"
 $modeleRep = Join-Path $ue4ss "api_reponse_modele.json"
-$modelePosts = Join-Path $ue4ss "api_posts_modele.json"
+$modelePosts = Join-Path $ue4ss "api_posts_modele.html"
 $tokenGitPath = Join-Path $ue4ss "token_github.txt"
 
 if (-not (Test-Path -LiteralPath $csvPath)) {
@@ -246,33 +252,58 @@ Write-Host "=== PHASE 2 : investigation communaute ===" -ForegroundColor Cyan
 Write-Host ("Deja investigates (runs precedents) : {0}" -f $invData.Count)
 
 $pannes = @("crash", "broken", "not working", "doesn't work", "doesnt work", "stopped working", "no longer works", "outdated", "error", "bug", "plante", "plantage", "ne marche plus", "cass")
+$navHeaders = @{ "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"; "Accept" = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"; "Accept-Language" = "en-US,en;q=0.9" }
 
 if (-not $limiteAtteinte) {
     $invRestants = @($mods | Where-Object { -not $invData.ContainsKey($_.id) })
     $modelePostsEcrit = $false
     foreach ($m in $invRestants) {
-        Start-Sleep -Milliseconds 600
+        Start-Sleep -Milliseconds 800
         try {
-            $posts = Invoke-RestMethod -Uri ("https://api.nexusmods.com/v1/games/{0}/mods/{1}/posts.json" -f $domaine, $m.id) -Headers $headers -TimeoutSec 30
-            if ($posts -isnot [System.Array]) { $posts = @($posts) }
-            $nb = $posts.Count
-            $derniers = @($posts | Sort-Object post_date -Descending | Select-Object -First 20)
+            $urlPosts = ("https://www.nexusmods.com/{0}/mods/{1}?tab=posts&page=1" -f $domaine, $m.id)
+            $rep = Invoke-WebRequest -Uri $urlPosts -Headers $navHeaders -TimeoutSec 30 -UseBasicParsing
+            $html = [string]$rep.Content
+            $blocs = [regex]::Matches($html, '(?s)<li[^>]*\bclass="[^"]*\bcomment\b[^"]*"[^>]*id="comment-\d+"[^>]*>.*?(?=<li[^>]*\bclass="[^"]*\bcomment\b[^"]*"[^>]*id="comment-\d+"|$)')
+            $nb = $blocs.Count
+            if ($nb -eq 0 -and $html -match "Just a moment|challenge-platform|cf-browser") {
+                throw "page bloquee par la protection anti-robot du site"
+            }
+            if ($nb -eq 0 -and -not $modelePostsEcrit) {
+                $modelePostsEcrit = $true
+                $htmCourt = $html
+                if ($htmCourt.Length -gt 200000) { $htmCourt = $htmCourt.Substring(0, 200000) }
+                [IO.File]::WriteAllText($modelePosts, $htmCourt)
+            }
             $signaux = 0
             $extraits = @()
             $dernierEpoch = 0
-            foreach ($p in $derniers) {
-                $corps = ""
+            foreach ($b in $blocs) {
                 $ep = 0
-                if ($p.PSObject.Properties.Name -contains "comment_body") { $corps = [string]$p.comment_body }
-                if ($p.PSObject.Properties.Name -contains "post_date") { $ep = [long]$p.post_date }
+                $epM = [regex]::Match($b.Value, 'data-date="(\d+)"')
+                if ($epM.Success) { $ep = [long]$epM.Groups[1].Value }
                 if ($ep -gt $dernierEpoch) { $dernierEpoch = $ep }
+                $corps = ""
+                $txM = [regex]::Match($b.Value, '(?s)<div class="comment-content-text">(.*?)</div>')
+                if ($txM.Success) {
+                    $corps = $txM.Groups[1].Value
+                    $corps = $corps -replace "<[^>]+>", " "
+                    $corps = $corps -replace "&nbsp;", " "
+                    $corps = $corps -replace "&amp;", "&"
+                    $corps = $corps -replace "&quot;", [string][char]34
+                    $corps = $corps -replace "&#39;", "'"
+                    $corps = $corps -replace "&apos;", "'"
+                    $corps = $corps -replace "&lt;", "<"
+                    $corps = $corps -replace "&gt;", ">"
+                    $corps = $corps -replace "\s+", " "
+                    $corps = $corps.Trim()
+                }
                 $low = $corps.ToLower()
                 $hit = $false
                 foreach ($mot in $pannes) { if ($low.Contains($mot)) { $hit = $true; break } }
                 if ($hit) {
                     $signaux++
                     if ($extraits.Count -lt 5) {
-                        $court = $corps -replace "\s+", " "
+                        $court = $corps
                         if ($court.Length -gt 120) { $court = $court.Substring(0, 120) }
                         $dp = ""
                         if ($ep -gt 1000000000) { $dp = (Get-Date "1970-01-01 00:00:00").AddSeconds($ep).ToString("yyyy-MM-dd") }
@@ -310,13 +341,13 @@ function Bloc-Mod($m, $info) {
     if ($dejaDates.ContainsKey($m.id)) { $majTxt = $dejaDates[$m.id].date }
     $b += ("Derniere mise a jour Nexus : {0}" -f $majTxt)
     $b += ("Statut du mod : {0}" -f $info.statut)
-    $b += ("Posts : {0} au total" -f $info.nb)
+    $b += ("Commentaires lus (page 1 du tab Posts) : {0}" -f $info.nb)
     if ($info.dernier -gt 1000000000) {
         $dp = (Get-Date "1970-01-01 00:00:00").AddSeconds($info.dernier)
         $ageJ = [int]((Get-Date) - $dp).TotalDays
         $b += ("Dernier post : {0} (il y a {1} jours)" -f $dp.ToString("yyyy-MM-dd"), $ageJ)
     }
-    $b += ("Signaux de panne dans les 20 derniers posts : {0}" -f $info.signaux)
+    $b += ("Signaux de panne dans les posts lus (page 1) : {0}" -f $info.signaux)
     foreach ($e in $info.extraits) { $b += ("  - {0}" -f $e) }
     $b += ""
     return $b
@@ -325,7 +356,7 @@ function Bloc-Mod($m, $info) {
 $rapInv = @()
 $rapInv += "RAPPORT D'INVESTIGATION COMMUNAUTE - dater_mods.ps1 v$version"
 $rapInv += ("Genere le : {0}" -f (Get-Date).ToString("yyyy-MM-dd HH:mm"))
-$rapInv += ("Source : posts de la page Nexus de chaque mod (API officielle) + statut du mod" )
+$rapInv += ("Source : tab Posts de la page Nexus de chaque mod (page web, page 1) + statut du mod (API)")
 $rapInv += "Verdicts INDICATIFS : lis les extraits avant de juger."
 $rapInv += ("Investigations : {0} / {1}" -f $invData.Count, $mods.Count)
 $rapInv += ""
