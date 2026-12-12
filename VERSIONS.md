@@ -196,7 +196,7 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | sonde_vlayout.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper de la sonde |
 | test_un_par_un.ps1 | v3.8 | cf. commit 12/12 | cf. commit 12/12 | Bisection un mod par boot (run v3.8 = 57 mods OK) |
 | mods_manifest.csv | v1.3 | 5365 o | 541e5a1657bd5af0faba56e8e15db98e | MISE À JOUR : les 3 liens du bundle Atlas of Dawn (DawnwalkerMinimap, MinimapOwn, RegionLevels) corrigés vers mods/849 « Region Levels Fix for Dawnwalker 1.2 » (version de décembre installée par Julien, bundle complet ; l'original mods/506 de doordom était la version de septembre) |
-| dater_mods.ps1 | v1.2 | 18156 o | 49da26810857d3d951be973f00d20464 | MISE À JOUR : enrichit le manifeste local de 2 colonnes nexus_updated (date) et community (verdict indicatif), la version GitHub reste inchangée |
+| dater_mods.ps1 | v1.3 | 23144 o | 1a835311cee3c03ef1c40c4d7c2d8992 | MISE À JOUR : pousse automatiquement le manifeste enrichi vers GitHub via l'API Contents (token_github.txt, PAT fine-grained glossaires, Contents RW) : mods_manifest.csv passe en v1.5 (colonnes nexus_updated + community) et sa ligne du registre VERSIONS.md est mise à jour (taille + md5) ; sans token, le push est sauté sans erreur et le CSV local reste enrichi |
 | Dater-Mods.bat | v1.0 | 99 o | 588dbf1e73a6288790360d63b149cfdb | PREMIÈRE MISE EN LIGNE : lanceur double-clic de dater_mods.ps1 |
 | Empaqueter-UE4SS.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper de l'empaqueteur |
 | mods_manifeste.csv | v1.1 | cf. commit 12/12 | cf. commit 12/12 | 58 mods, liens Nexus à remplir, 3 réparés « patch sur demande » ; REMPLACÉ le 12/12 par mods_manifest.csv, fichier supprimé du dépôt |

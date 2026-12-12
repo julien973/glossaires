@@ -1,5 +1,5 @@
 # ============================================================
-# dater_mods.ps1 v1.1 (12/12/2026)
+# dater_mods.ps1 v1.3 (12/12/2026)
 # PHASE 1 : date la derniere mise a jour Nexus de chaque mod
 #   du mods_manifest.csv via l'API officielle Nexus.
 # PHASE 2 : INVESTIGATION COMMUNAUTE : lit les posts de la
@@ -21,14 +21,19 @@
 # (mods_manifest.csv) recoit 2 colonnes en fin de ligne :
 #   nexus_updated (date de derniere mise a jour Nexus)
 #   community (verdict indicatif RETIRE/ATTENTION/OK/SILENCIEUX)
-# La version GitHub du manifeste reste inchangee : partage le
-# CSV mis a jour et la mise a jour sera poussee.
+# La version GitHub du manifeste est mise a jour AUTOMATIQUEMENT
+#   si token_github.txt est pose a cote du script (ton PAT
+#   fine-grained du depot glossaires, permission Contents RW) :
+#   le CSV enrichi est pousse vers julien973/glossaires
+#   (sources/scripts/mods_manifest.csv, v1.5) et la ligne du
+#   registre VERSIONS.md est mise a jour (taille + md5).
+#   Sans token_github.txt, le push est saute sans erreur.
 # Rejouable : checkpoints datation_progress.txt et
 # investigation_progress.txt, la collecte reprend ou elle
 # s'etait arretee (limite de debit geree proprement).
 # ============================================================
 
-$version = "1.2"
+$version = "1.3"
 $ErrorActionPreference = "Stop"
 
 Write-Host ""
@@ -45,6 +50,7 @@ $invProg  = Join-Path $ue4ss "investigation_progress.txt"
 $rapportInv = Join-Path $ue4ss "rapport_investigation.txt"
 $modeleRep = Join-Path $ue4ss "api_reponse_modele.json"
 $modelePosts = Join-Path $ue4ss "api_posts_modele.json"
+$tokenGitPath = Join-Path $ue4ss "token_github.txt"
 
 if (-not (Test-Path -LiteralPath $csvPath)) {
     Write-Host "[ERREUR] mods_manifest.csv introuvable a cote du script." -ForegroundColor Red
@@ -383,7 +389,71 @@ if ($lignesCsv.Count -gt 0) {
     if ($brut.EndsWith($sep)) { $nouveauCsv += $sep }
     [IO.File]::WriteAllText($csvPath, $nouveauCsv)
     Write-Host ("Manifeste local mis a jour : {0} ligne(s) de mods, colonnes nexus_updated + community." -f $modifies)
-    Write-Host "La version GitHub reste inchangee : partage ce CSV et la mise a jour sera poussee."
+    Write-Host "Colonnes vides = mod pas encore date ou investigue : un re-run les complete."
+}
+
+# ---------- MISE A JOUR DU MANIFESTE GITHUB ----------
+if (-not (Test-Path -LiteralPath $tokenGitPath)) {
+    Write-Host ""
+    Write-Host "token_github.txt introuvable : le manifeste GitHub ne sera pas mis a jour." -ForegroundColor Yellow
+    Write-Host "Pose ton token GitHub (PAT fine-grained du depot glossaires) dans"
+    Write-Host "token_github.txt a cote du script pour activer le push automatique."
+    Write-Host "Le CSV local reste enrichi : rien n'est perdu."
+} else {
+    $ghToken = (Get-Content -LiteralPath $tokenGitPath -Raw).Trim()
+    if (-not $ghToken) {
+        Write-Host ""
+        Write-Host "token_github.txt est vide : push GitHub saute." -ForegroundColor Yellow
+    } else {
+        Write-Host ""
+        Write-Host "=== Mise a jour du manifeste GitHub ===" -ForegroundColor Cyan
+        $ghHeaders = @{ "Authorization" = "token " + $ghToken; "User-Agent" = "dater-mods-script"; "Accept" = "application/vnd.github+json" }
+        $ghApi = "https://api.github.com/repos/julien973/glossaires/contents/"
+        $ghCheminCsv = "sources/scripts/mods_manifest.csv"
+        $tailleCsv = (Get-Item -LiteralPath $csvPath).Length
+        $md5Csv = (Get-FileHash -LiteralPath $csvPath -Algorithm MD5).Hash.ToLower()
+        try {
+            $metaCsv = Invoke-RestMethod -Uri ($ghApi + $ghCheminCsv + "?ref=main") -Headers $ghHeaders -TimeoutSec 30
+            $b64Local = [Convert]::ToBase64String([IO.File]::ReadAllBytes($csvPath))
+            $b64Distant = $metaCsv.content -replace [string][char]10, ""
+            if ($b64Local -eq $b64Distant) {
+                Write-Host "Manifeste GitHub deja a jour : rien a pousser." -ForegroundColor Green
+            } else {
+                $corpsCsv = @{ message = "mods_manifest.csv v1.5 : enrichissement automatique nexus_updated + community par dater_mods.ps1 - " + $tailleCsv + " o, md5 " + $md5Csv; content = $b64Local; sha = $metaCsv.sha; branch = "main" } | ConvertTo-Json
+                $putCsv = Invoke-RestMethod -Uri ($ghApi + $ghCheminCsv) -Headers $ghHeaders -Method Put -Body $corpsCsv -ContentType "application/json" -TimeoutSec 30
+                Write-Host ("Manifeste GitHub mis a jour : commit " + $putCsv.commit.sha.Substring(0, 7)) -ForegroundColor Green
+
+                $metaV = Invoke-RestMethod -Uri ($ghApi + "VERSIONS.md?ref=main") -Headers $ghHeaders -TimeoutSec 30
+                $texteV = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($metaV.content))
+                $eolV = [string][char]13 + [string][char]10
+                if (-not $texteV.Contains($eolV)) { $eolV = [string][char]10 }
+                $lignesV = @($texteV -split [regex]::Escape($eolV))
+                $nouvelleLigneV = "| mods_manifest.csv | v1.5 | " + $tailleCsv + " o | " + $md5Csv + " | MISE A JOUR : enrichi automatiquement par dater_mods.ps1 des colonnes nexus_updated (date de mise a jour Nexus) et community (verdict indicatif RETIRE/ATTENTION/OK/SILENCIEUX) ; colonnes vides = mod pas encore date ou investigue, completees au re-run |"
+                $remplaceV = 0
+                $outV = for ($j = 0; $j -lt $lignesV.Count; $j++) {
+                    if ($remplaceV -eq 0 -and $lignesV[$j] -match '^\|\s*mods_manifest\.csv\s*\|') {
+                        $remplaceV++
+                        $nouvelleLigneV
+                    } else {
+                        $lignesV[$j]
+                    }
+                }
+                if ($remplaceV -eq 1) {
+                    $nouveauV = (@($outV) -join $eolV)
+                    if ($texteV.EndsWith($eolV)) { $nouveauV += $eolV }
+                    $b64V = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($nouveauV))
+                    $corpsV = @{ message = "VERSIONS.md : ligne mods_manifest.csv passee en v1.5 (" + $tailleCsv + " o, md5 " + $md5Csv + ")"; content = $b64V; sha = $metaV.sha; branch = "main" } | ConvertTo-Json
+                    $putV = Invoke-RestMethod -Uri ($ghApi + "VERSIONS.md") -Headers $ghHeaders -Method Put -Body $corpsV -ContentType "application/json" -TimeoutSec 30
+                    Write-Host ("Registre VERSIONS.md mis a jour : commit " + $putV.commit.sha.Substring(0, 7)) -ForegroundColor Green
+                } else {
+                    Write-Host "Ligne mods_manifest.csv introuvable dans VERSIONS.md : registre non mis a jour." -ForegroundColor Yellow
+                }
+            }
+        } catch {
+            Write-Host ("ERREUR pendant le push GitHub : " + $_.Exception.Message) -ForegroundColor Red
+            Write-Host "Le CSV local reste enrichi et sauvegarde : rien n'est perdu, relance le script."
+        }
+    }
 }
 if ($limiteAtteinte) {
     Write-Host "Relance plus tard pour completer (checkpoints conserves)." -ForegroundColor Yellow
