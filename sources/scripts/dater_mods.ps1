@@ -1,17 +1,20 @@
 # ============================================================
-# dater_mods.ps1 v1.4 (12/12/2026)
+# dater_mods.ps1 v1.5 (12/12/2026)
 # PHASE 1 : date la derniere mise a jour Nexus de chaque mod
 #   du mods_manifest.csv via l'API officielle Nexus.
-# PHASE 2 : INVESTIGATION COMMUNAUTE : lit le tab Posts de la
-#   page web de chaque mod, cherche les signaux de panne
-#   signales par la communaute (crash, broken, not working...),
-#   verifie le statut du mod (retire ou non, deja recolte en
-#   phase 1). v1.4 : l'API Nexus v1 n'expose PAS les posts
-#   (l'URL posts.json etait un endpoint inexistant -> 404 sur
-#   tous les mods) ; la phase 2 scrape la page web publique
-#   (User-Agent navigateur, sans cle API). Si un mod affiche
-#   0 commentaire, un modele HTML est ecrit dans
-#   api_posts_modele.html (a partager si cela semble faux).
+# PHASE 2 : INVESTIGATION COMMUNAUTE : v1.5 = MODE SONDE.
+#   Historique : v1.1 appelait posts.json (endpoint inexistant
+#   -> 404 sur tous les mods), v1.4 scrapait la page web du
+#   mod (bloquee par la protection anti-robot -> 403). La
+#   v1.5 teste la route API GraphQL v2 de Nexus
+#   (api.nexusmods.com/v2/graphql, meme cle API que la
+#   phase 1) : introspection du schema (champs Query, Mod,
+#   CommentsSearchFilter) + test de recherche de commentaires
+#   par mod sur le 1er mod de la liste. Resultats dans
+#   graphql_diagnostic.txt + graphql_schema_*.json +
+#   graphql_test_search.json. PARTAGE-MOI graphql_diagnostic.txt
+#   et la v1.6 lira les posts de tous les mods par la bonne
+#   route. Les verdicts community restent vides ce run.
 # Rapports : rapport_datation.txt (classe du plus recent au
 #   plus vieux) + rapport_investigation.txt (groupe par
 #   verdict : RETIRE / ATTENTION / OK / SILENCIEUX).
@@ -39,7 +42,7 @@
 # s'etait arretee (limite de debit geree proprement).
 # ============================================================
 
-$version = "1.4"
+$version = "1.5"
 $ErrorActionPreference = "Stop"
 
 Write-Host ""
@@ -55,7 +58,6 @@ $rapport  = Join-Path $ue4ss "rapport_datation.txt"
 $invProg  = Join-Path $ue4ss "investigation_progress.txt"
 $rapportInv = Join-Path $ue4ss "rapport_investigation.txt"
 $modeleRep = Join-Path $ue4ss "api_reponse_modele.json"
-$modelePosts = Join-Path $ue4ss "api_posts_modele.html"
 $tokenGitPath = Join-Path $ue4ss "token_github.txt"
 
 if (-not (Test-Path -LiteralPath $csvPath)) {
@@ -248,89 +250,102 @@ if (Test-Path -LiteralPath $invProg) {
     }
 }
 Write-Host ""
-Write-Host "=== PHASE 2 : investigation communaute ===" -ForegroundColor Cyan
+Write-Host "=== PHASE 2 : investigation communaute (mode SONDE) ===" -ForegroundColor Cyan
 Write-Host ("Deja investigates (runs precedents) : {0}" -f $invData.Count)
 
 $pannes = @("crash", "broken", "not working", "doesn't work", "doesnt work", "stopped working", "no longer works", "outdated", "error", "bug", "plante", "plantage", "ne marche plus", "cass")
-$navHeaders = @{ "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"; "Accept" = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"; "Accept-Language" = "en-US,en;q=0.9" }
 
 if (-not $limiteAtteinte) {
-    $invRestants = @($mods | Where-Object { -not $invData.ContainsKey($_.id) })
-    $modelePostsEcrit = $false
-    foreach ($m in $invRestants) {
-        Start-Sleep -Milliseconds 800
+    $mTest = $mods[0]
+    Write-Host ("Mode sonde : tests sur {0} (mods/{1})" -f $mTest.nom, $mTest.id)
+    $gqlUrl = "https://api.nexusmods.com/v2/graphql"
+    $fQuery = Join-Path $ue4ss "graphql_schema_query.json"
+    $fMod = Join-Path $ue4ss "graphql_schema_mod.json"
+    $fFiltre = Join-Path $ue4ss "graphql_schema_filtre.json"
+    $fTest = Join-Path $ue4ss "graphql_test_search.json"
+
+    function Invoke-GqlSonde {
+        param($nom, $query, $variables, $fichier)
+        $corps = @{ query = $query; variables = $variables } | ConvertTo-Json -Depth 6
         try {
-            $urlPosts = ("https://www.nexusmods.com/{0}/mods/{1}?tab=posts&page=1" -f $domaine, $m.id)
-            $rep = Invoke-WebRequest -Uri $urlPosts -Headers $navHeaders -TimeoutSec 30 -UseBasicParsing
-            $html = [string]$rep.Content
-            $blocs = [regex]::Matches($html, '(?s)<li[^>]*\bclass="[^"]*\bcomment\b[^"]*"[^>]*id="comment-\d+"[^>]*>.*?(?=<li[^>]*\bclass="[^"]*\bcomment\b[^"]*"[^>]*id="comment-\d+"|$)')
-            $nb = $blocs.Count
-            if ($nb -eq 0 -and $html -match "Just a moment|challenge-platform|cf-browser") {
-                throw "page bloquee par la protection anti-robot du site"
+            $rep = Invoke-RestMethod -Uri $gqlUrl -Method Post -Headers $headers -ContentType "application/json" -Body $corps -TimeoutSec 30
+            $rep | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $fichier -Encoding UTF8
+            if ($rep.PSObject.Properties.Name -contains "errors") {
+                Write-Host ("  [SONDE] {0} : reponse avec erreurs GraphQL (voir {1})" -f $nom, (Split-Path $fichier -Leaf)) -ForegroundColor Yellow
+            } else {
+                Write-Host ("  [SONDE] {0} : OK (voir {1})" -f $nom, (Split-Path $fichier -Leaf)) -ForegroundColor Green
             }
-            if ($nb -eq 0 -and -not $modelePostsEcrit) {
-                $modelePostsEcrit = $true
-                $htmCourt = $html
-                if ($htmCourt.Length -gt 200000) { $htmCourt = $htmCourt.Substring(0, 200000) }
-                [IO.File]::WriteAllText($modelePosts, $htmCourt)
-            }
-            $signaux = 0
-            $extraits = @()
-            $dernierEpoch = 0
-            foreach ($b in $blocs) {
-                $ep = 0
-                $epM = [regex]::Match($b.Value, 'data-date="(\d+)"')
-                if ($epM.Success) { $ep = [long]$epM.Groups[1].Value }
-                if ($ep -gt $dernierEpoch) { $dernierEpoch = $ep }
-                $corps = ""
-                $txM = [regex]::Match($b.Value, '(?s)<div class="comment-content-text">(.*?)</div>')
-                if ($txM.Success) {
-                    $corps = $txM.Groups[1].Value
-                    $corps = $corps -replace "<[^>]+>", " "
-                    $corps = $corps -replace "&nbsp;", " "
-                    $corps = $corps -replace "&amp;", "&"
-                    $corps = $corps -replace "&quot;", [string][char]34
-                    $corps = $corps -replace "&#39;", "'"
-                    $corps = $corps -replace "&apos;", "'"
-                    $corps = $corps -replace "&lt;", "<"
-                    $corps = $corps -replace "&gt;", ">"
-                    $corps = $corps -replace "\s+", " "
-                    $corps = $corps.Trim()
-                }
-                $low = $corps.ToLower()
-                $hit = $false
-                foreach ($mot in $pannes) { if ($low.Contains($mot)) { $hit = $true; break } }
-                if ($hit) {
-                    $signaux++
-                    if ($extraits.Count -lt 5) {
-                        $court = $corps
-                        if ($court.Length -gt 120) { $court = $court.Substring(0, 120) }
-                        $dp = ""
-                        if ($ep -gt 1000000000) { $dp = (Get-Date "1970-01-01 00:00:00").AddSeconds($ep).ToString("yyyy-MM-dd") }
-                        $extraits += ("[{0}] {1}" -f $dp, $court)
-                    }
-                }
-            }
-            $statut = "?"
-            if ($dejaDates.ContainsKey($m.id)) { $statut = $dejaDates[$m.id].statut }
-            $verdict = "OK"
-            if ($statut -match "removed|hidden|deleted") { $verdict = "RETIRE" }
-            elseif ($signaux -ge 2) { $verdict = "ATTENTION" }
-            elseif ($nb -eq 0) { $verdict = "SILENCIEUX" }
-            $invData[$m.id] = @{ verdict = $verdict; statut = $statut; nb = $nb; dernier = $dernierEpoch; signaux = $signaux; extraits = $extraits }
-            ("{0}|{1}|{2}|{3}|{4}|{5}|{6}" -f $m.id, $verdict, $statut, $nb, $dernierEpoch, $signaux, ($extraits -join " @@ ")) | Add-Content -LiteralPath $invProg -Encoding UTF8
-            Write-Host ("  {0} : {1} post(s), {2} signal(s), verdict {3}" -f $m.nom, $nb, $signaux, $verdict)
+            return $rep
         } catch {
-            $msg = $_.Exception.Message
-            if ($msg -match "429|too many|rate") {
-                Write-Host "[LIMITE] l'API a atteint sa limite de debit. Arret propre." -ForegroundColor Yellow
-                Write-Host "Relance plus tard : la collecte reprendra toute seule."
-                $limiteAtteinte = $true
-                break
-            }
-            Write-Host ("  [ECHEC] {0} : {1} (passe au suivant)" -f $m.nom, $msg) -ForegroundColor Yellow
+            Write-Host ("  [SONDE] {0} : ECHEC HTTP : {1}" -f $nom, $_.Exception.Message) -ForegroundColor Red
+            return $null
         }
     }
+
+    $repQuery = Invoke-GqlSonde "Champs racine (Query)" '{ __type(name: "Query") { fields { name } } }' $null $fQuery
+    $repMod = Invoke-GqlSonde "Champs du type Mod" '{ __type(name: "Mod") { fields { name } } }' $null $fMod
+    $repFiltre = Invoke-GqlSonde "Champs du filtre CommentsSearchFilter" '{ __type(name: "CommentsSearchFilter") { inputFields { name } } }' $null $fFiltre
+
+    $champMod = "modId"
+    $nomsFiltre = @()
+    if ($repFiltre -and $repFiltre.data.__type.inputFields) {
+        foreach ($ch in $repFiltre.data.__type.inputFields) { $nomsFiltre += [string]$ch.name }
+        foreach ($n in $nomsFiltre) { if ($n -match "mod") { $champMod = $n; break } }
+    }
+
+    $qSearch = 'query SearchComments($filter: CommentsSearchFilter, $sort: [CommentsSearchSort!], $first: Int) { searchComments(filter: $filter, sort: $sort, first: $first) { totalCount nodes { id body createdAt } } }'
+    $vSearch = @{ filter = @{ $champMod = @(@{ value = [string]$mTest.id; op = "EQUALS" }) }; first = 20 }
+    $repSearch = Invoke-GqlSonde ("Recherche de commentaires (filtre " + $champMod + ")") $qSearch $vSearch $fTest
+
+    $diag = @()
+    $diag += "DIAGNOSTIC GRAPHQL v2 - dater_mods.ps1 v" + $version
+    $diag += ("Genere le : {0}" -f (Get-Date).ToString("yyyy-MM-dd HH:mm"))
+    $diag += ("Mod test : {0} (mods/{1})" -f $mTest.nom, $mTest.id)
+    $diag += ""
+    $diag += "1. Champs racine (Query) :"
+    if ($repQuery -and $repQuery.data.__type.fields) {
+        foreach ($ch in $repQuery.data.__type.fields) { $diag += ("   - " + $ch.name) }
+    } else {
+        $diag += "   (echec ou vide : voir graphql_schema_query.json)"
+    }
+    $diag += ""
+    $diag += "2. Champs du type Mod contenant comment/post/thread :"
+    $trouves = 0
+    if ($repMod -and $repMod.data.__type.fields) {
+        foreach ($ch in $repMod.data.__type.fields) {
+            if ($ch.name -match "comment|post|thread") { $diag += ("   - " + $ch.name); $trouves++ }
+        }
+    }
+    if ($trouves -eq 0) { $diag += "   (aucun champ de ce type trouve : voir graphql_schema_mod.json)" }
+    $diag += ""
+    $diag += "3. Champs du filtre CommentsSearchFilter :"
+    if ($nomsFiltre.Count -gt 0) {
+        foreach ($n in $nomsFiltre) { $diag += ("   - " + $n) }
+    } else {
+        $diag += "   (echec ou vide : voir graphql_schema_filtre.json)"
+    }
+    $diag += ""
+    $diag += ("4. Recherche de commentaires par mod (champ " + $champMod + ") :")
+    if ($repSearch) {
+        if ($repSearch.PSObject.Properties.Name -contains "errors") {
+            $diag += "   REPONSE AVEC ERREURS (voir graphql_test_search.json)"
+        } elseif ($repSearch.data.searchComments) {
+            $tc = $repSearch.data.searchComments.totalCount
+            $nn = @($repSearch.data.searchComments.nodes).Count
+            $diag += ("   OK : totalCount=" + $tc + ", " + $nn + " commentaire(s) recupere(s)")
+        } else {
+            $diag += "   Reponse sans donnees searchComments (voir graphql_test_search.json)"
+        }
+    } else {
+        $diag += "   ECHEC HTTP (voir message dans la console)"
+    }
+    $diag += ""
+    $diag += "PARTAGE-MOI ce fichier (graphql_diagnostic.txt) et, si le test 4"
+    $diag += "echoue, aussi graphql_schema_mod.json : la v1.6 lira les posts de"
+    $diag += "tous les mods par la bonne route GraphQL."
+    [IO.File]::WriteAllLines((Join-Path $ue4ss "graphql_diagnostic.txt"), $diag)
+    Write-Host ""
+    Write-Host "Diagnostic GraphQL ecrit : graphql_diagnostic.txt (PARTAGE-LE moi)." -ForegroundColor Cyan
 }
 
 # Rapport d'investigation, groupe par verdict
@@ -356,7 +371,7 @@ function Bloc-Mod($m, $info) {
 $rapInv = @()
 $rapInv += "RAPPORT D'INVESTIGATION COMMUNAUTE - dater_mods.ps1 v$version"
 $rapInv += ("Genere le : {0}" -f (Get-Date).ToString("yyyy-MM-dd HH:mm"))
-$rapInv += ("Source : tab Posts de la page Nexus de chaque mod (page web, page 1) + statut du mod (API)")
+$rapInv += ("Source : posts de la communaute + statut du mod (API) ; v1.5 : mode sonde GraphQL (scraping web bloque 403)")
 $rapInv += "Verdicts INDICATIFS : lis les extraits avant de juger."
 $rapInv += ("Investigations : {0} / {1}" -f $invData.Count, $mods.Count)
 $rapInv += ""
