@@ -1,5 +1,6 @@
 # ============================================================
-#  lancer_jeu.ps1 - v1.0 - 12/12/2026
+#  lancer_jeu.ps1 - v1.1 - 12/12/2026 (chemins PORTABLES : tout est
+#  derive de la position du script, fonctionne chez n'importe qui)
 #  LANCEUR-SURVEILLANT de The Blood of Dawnwalker.
 #  C'est LE moyen de lancer le jeu : jamais manuellement.
 #
@@ -29,10 +30,10 @@
 
 $ErrorActionPreference = "Continue"
 
-$ue4ss   = "D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss"
-$binDir  = "D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64"
+$ue4ss   = $PSScriptRoot
+$binDir  = Split-Path $PSScriptRoot -Parent
 $mods    = Join-Path $ue4ss "Mods"
-$crashes = "C:\Users\Shenn\AppData\Local\Dawnwalker\Saved\Crashes"
+$crashes = Join-Path $env:LOCALAPPDATA "Dawnwalker\Saved\Crashes"
 $logPath = Join-Path $ue4ss "UE4SS.log"
 $rapports = Join-Path $ue4ss "rapports_sessions"
 $archives = Join-Path $rapports "archives"
