@@ -195,7 +195,7 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | sonde_vlayout.ps1 | v1.2 | 13 199 o | cf. commit 12/12 | Sonde VTableLayout mode manuel |
 | sonde_vlayout.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper de la sonde |
 | test_un_par_un.ps1 | v3.8 | cf. commit 12/12 | cf. commit 12/12 | Bisection un mod par boot (run v3.8 = 57 mods OK) |
-| mods_manifest.csv | v1.2 | 5365 o | 94c227ddf236d6ee1cf358866ad98ffd | MISE À JOUR : liens Nexus des 3 derniers mods fournis par Julien (AncaRearMaskQA = mods/850, ProtectCats = mods/840, DwQuickLoot = mods/376 Auto Loot Extended) ; 58/58 liens remplis |
+| mods_manifest.csv | v1.3 | 5365 o | 541e5a1657bd5af0faba56e8e15db98e | MISE À JOUR : les 3 liens du bundle Atlas of Dawn (DawnwalkerMinimap, MinimapOwn, RegionLevels) corrigés vers mods/849 « Region Levels Fix for Dawnwalker 1.2 » (version de décembre installée par Julien, bundle complet ; l'original mods/506 de doordom était la version de septembre) |
 | dater_mods.ps1 | v1.0 | 7 272 o | a6d2c878e8c239634671434faf4576eb | PREMIÈRE MISE EN LIGNE : date la dernière mise à jour Nexus de chaque mod du manifeste via l'API officielle (clé dans nexus_apikey.txt, jamais dans le dépôt), rapport_datation.txt classé du plus récent au plus vieux, checkpoint reprise sur limite de débit |
 | Dater-Mods.bat | v1.0 | 99 o | 588dbf1e73a6288790360d63b149cfdb | PREMIÈRE MISE EN LIGNE : lanceur double-clic de dater_mods.ps1 |
 | Empaqueter-UE4SS.bat | v1.0 | cf. commit 12/12 | cf. commit 12/12 | Wrapper de l'empaqueteur |
