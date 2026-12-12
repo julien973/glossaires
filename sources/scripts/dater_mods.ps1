@@ -1,26 +1,33 @@
 # ============================================================
-# dater_mods.ps1 v1.0 (12/12/2026)
-# Date la derniere mise a jour Nexus de chaque mod du
-# mods_manifest.csv (colonne nexus_link) via l'API officielle
-# Nexus Mods, et ecrit rapport_datation.txt classe du plus
-# recent au plus vieux (age en jours).
-# Requis : ta cle API Nexus dans nexus_apikey.txt, posee a cote
-# de ce script (jamais dans le script, jamais poussee).
-# Creation de la cle (gratuite, compte Nexus) :
-#   https://www.nexusmods.com/users/myaccount?tab=api
+# dater_mods.ps1 v1.1 (12/12/2026)
+# PHASE 1 : date la derniere mise a jour Nexus de chaque mod
+#   du mods_manifest.csv via l'API officielle Nexus.
+# PHASE 2 : INVESTIGATION COMMUNAUTE : lit les posts de la
+#   page de chaque mod, cherche les signaux de panne signales
+#   par la communaute (crash, broken, not working...),
+#   verifie le statut du mod (retire ou non).
+# Rapports : rapport_datation.txt (classe du plus recent au
+#   plus vieux) + rapport_investigation.txt (groupe par
+#   verdict : RETIRE / ATTENTION / OK / SILENCIEUX).
+# v1.1 : FIX du bug 1970 (le champ de date de l'API n'etait
+#   pas trouve -> epoch 0) : lecture defensive multi-champs,
+#   epochs 0 du checkpoint ignores, fichier de diagnostic
+#   api_reponse_modele.json si la structure est inattendue.
+# Requis : ta cle API Nexus dans nexus_apikey.txt, posee a
+# cote de ce script (jamais dans le script, jamais poussee).
 # Placement : dossier ue4ss, AVEC mods_manifest.csv a cote.
 # Lanceur : Dater-Mods.bat (double-clic).
-# Rejouable : checkpoint dans datation_progress.txt, la
-# collecte reprend ou elle s'etait arretee (limite de debit
-# de l'API geree proprement, relance quand tu veux).
+# Rejouable : checkpoints datation_progress.txt et
+# investigation_progress.txt, la collecte reprend ou elle
+# s'etait arretee (limite de debit geree proprement).
 # ============================================================
 
-$version = "1.0"
+$version = "1.1"
 $ErrorActionPreference = "Stop"
 
 Write-Host ""
 Write-Host "dater_mods.ps1 v$version" -ForegroundColor Cyan
-Write-Host "Derniere mise a jour Nexus de chaque mod du manifeste"
+Write-Host "Datation + investigation communaute des mods du manifeste"
 Write-Host ""
 
 $ue4ss    = $PSScriptRoot
@@ -28,6 +35,10 @@ $csvPath  = Join-Path $ue4ss "mods_manifest.csv"
 $clefPath = Join-Path $ue4ss "nexus_apikey.txt"
 $progress = Join-Path $ue4ss "datation_progress.txt"
 $rapport  = Join-Path $ue4ss "rapport_datation.txt"
+$invProg  = Join-Path $ue4ss "investigation_progress.txt"
+$rapportInv = Join-Path $ue4ss "rapport_investigation.txt"
+$modeleRep = Join-Path $ue4ss "api_reponse_modele.json"
+$modelePosts = Join-Path $ue4ss "api_posts_modele.json"
 
 if (-not (Test-Path -LiteralPath $csvPath)) {
     Write-Host "[ERREUR] mods_manifest.csv introuvable a cote du script." -ForegroundColor Red
@@ -62,25 +73,63 @@ if ($mods.Count -eq 0) {
     Write-Host "[ERREUR] aucune ligne avec lien Nexus trouvee dans mods_manifest.csv." -ForegroundColor Red
     exit 1
 }
-Write-Host ("Mods a dater : {0}" -f $mods.Count)
+Write-Host ("Mods a traiter : {0}" -f $mods.Count)
 
-# Checkpoint : mods deja dates lors des runs precedents
+$domaine = "thebloodofdawnwalker"
+$headers = @{ apikey = $clef }
+
+# Extrait l'epoch de derniere mise a jour d'une reponse API,
+# en essayant plusieurs noms de champs (structure defensive).
+# Renvoie -1 si aucun champ exploitable.
+function Get-EpochMaj($rep) {
+    if ($rep -is [System.Array]) { if ($rep.Count -gt 0) { $rep = $rep[0] } else { return -1 } }
+    foreach ($champ in @("updated", "last_updated", "updated_at", "updated_timestamp")) {
+        if ($rep.PSObject.Properties.Name -contains $champ) {
+            $v = $rep.$champ
+            if ($null -ne $v) {
+                $e = 0
+                if ($v -is [long] -or $v -is [int] -or $v -is [double] -or $v -is [string]) { $e = [long]$v }
+                if ($e -gt 1000000000) { return $e }
+            }
+        }
+    }
+    return -1
+}
+
+# Extrait le statut du mod (retire ou non) d'une reponse API.
+function Get-StatutMod($rep) {
+    if ($rep -is [System.Array]) { if ($rep.Count -gt 0) { $rep = $rep[0] } else { return "?" } }
+    foreach ($champ in @("mod_status", "status")) {
+        if ($rep.PSObject.Properties.Name -contains $champ) { return [string]$rep.$champ }
+    }
+    return "?"
+}
+
+# ---------- PHASE 1 : datation ----------
+Write-Host ""
+Write-Host "=== PHASE 1 : datation ===" -ForegroundColor Cyan
+
 $dejaDates = @{}
 if (Test-Path -LiteralPath $progress) {
     foreach ($ligne in (Get-Content -LiteralPath $progress)) {
-        if ($ligne -match '^(\d+)\|(\d+)\|(.*)$') {
-            $dejaDates[[int]$Matches[1]] = @{ epoch = [long]$Matches[2]; date = $Matches[3] }
+        $ep = 0; $dt = ""; $st = "?"
+        if ($ligne -match '^(\d+)\|(\d+)\|([^|]+)\|(.*)$') {
+            $ep = [long]$Matches[2]; $dt = $Matches[3]; $st = $Matches[4]
+        } elseif ($ligne -match '^(\d+)\|(\d+)\|([^|]+)$') {
+            $ep = [long]$Matches[2]; $dt = $Matches[3]
+        }
+        if ($ep -gt 1000000000 -and $dt) {
+            $dejaDates[[int]$Matches[1]] = @{ epoch = $ep; date = $dt; statut = $st }
         }
     }
 }
 Write-Host ("Deja dates (runs precedents) : {0}" -f $dejaDates.Count)
 
-$domaine = "thebloodofdawnwalker"
-$headers = @{ apikey = $clef }
 $restants = @($mods | Where-Object { -not $dejaDates.ContainsKey($_.id) })
+$limiteAtteinte = $false
+$modeleEcrit = $false
 
 if ($restants.Count -gt 0) {
-    # Test de la cle sur le premier mod non date (1 requete, arret si refus)
     $essai = $restants[0]
     Write-Host ("Test de la cle sur {0} (mods/{1})..." -f $essai.nom, $essai.id)
     $rep = $null
@@ -91,28 +140,44 @@ if ($restants.Count -gt 0) {
         Write-Host "Verifie ta cle (nexus_apikey.txt) et ta connexion, puis relance."
         exit 1
     }
-    $epoch = [long]$rep.updated
-    $d = (Get-Date "1970-01-01 00:00:00").AddSeconds($epoch)
-    $dejaDates[$essai.id] = @{ epoch = $epoch; date = $d.ToString("yyyy-MM-dd HH:mm") }
-    ("{0}|{1}|{2}" -f $essai.id, $epoch, $dejaDates[$essai.id].date) | Add-Content -LiteralPath $progress -Encoding ASCII
-    Write-Host ("  OK : cle valide, {0} mis a jour le {1}" -f $rep.name, $dejaDates[$essai.id].date) -ForegroundColor Green
+    $epoch = Get-EpochMaj $rep
+    if ($epoch -lt 0) {
+        Write-Host "[ATTENTION] champ de date introuvable dans la reponse API." -ForegroundColor Yellow
+        if (-not $modeleEcrit) {
+            $rep | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $modeleRep -Encoding UTF8
+            $modeleEcrit = $true
+            Write-Host ("Reponse brute ecrite dans api_reponse_modele.json : PARTAGE-LE moi pour corriger le script.")
+        }
+    } else {
+        $d = (Get-Date "1970-01-01 00:00:00").AddSeconds($epoch)
+        $statut = Get-StatutMod $rep
+        $dejaDates[$essai.id] = @{ epoch = $epoch; date = $d.ToString("yyyy-MM-dd HH:mm"); statut = $statut }
+        ("{0}|{1}|{2}|{3}" -f $essai.id, $epoch, $dejaDates[$essai.id].date, $statut) | Add-Content -LiteralPath $progress -Encoding ASCII
+        Write-Host ("  OK : cle valide, {0} mis a jour le {1}" -f $essai.nom, $dejaDates[$essai.id].date) -ForegroundColor Green
+    }
 
-    # Boucle : un mod par requete, checkpoint a chaque succes, arret propre sur limite
     foreach ($m in $restants) {
+        if ($m.id -eq $essai.id) { continue }
         if ($dejaDates.ContainsKey($m.id)) { continue }
         Start-Sleep -Milliseconds 600
         try {
             $rep = Invoke-RestMethod -Uri ("https://api.nexusmods.com/v1/games/{0}/mods/{1}.json" -f $domaine, $m.id) -Headers $headers -TimeoutSec 30
-            $epoch = [long]$rep.updated
+            $epoch = Get-EpochMaj $rep
+            if ($epoch -lt 0) {
+                Write-Host ("  [ECHEC] {0} : champ de date introuvable (passe au suivant)" -f $m.nom) -ForegroundColor Yellow
+                continue
+            }
             $d = (Get-Date "1970-01-01 00:00:00").AddSeconds($epoch)
-            $dejaDates[$m.id] = @{ epoch = $epoch; date = $d.ToString("yyyy-MM-dd HH:mm") }
-            ("{0}|{1}|{2}" -f $m.id, $epoch, $dejaDates[$m.id].date) | Add-Content -LiteralPath $progress -Encoding ASCII
+            $statut = Get-StatutMod $rep
+            $dejaDates[$m.id] = @{ epoch = $epoch; date = $d.ToString("yyyy-MM-dd HH:mm"); statut = $statut }
+            ("{0}|{1}|{2}|{3}" -f $m.id, $epoch, $dejaDates[$m.id].date, $statut) | Add-Content -LiteralPath $progress -Encoding ASCII
             Write-Host ("  {0} : {1}" -f $m.nom, $dejaDates[$m.id].date)
         } catch {
             $msg = $_.Exception.Message
             if ($msg -match "429|too many|rate") {
                 Write-Host "[LIMITE] l'API a atteint sa limite de debit. Arret propre." -ForegroundColor Yellow
-                Write-Host "Relance Dater-Mods.bat plus tard (ou demain) : la collecte reprendra toute seule."
+                Write-Host "Relance plus tard : la collecte reprendra toute seule."
+                $limiteAtteinte = $true
                 break
             }
             Write-Host ("  [ECHEC] {0} : {1} (passe au suivant)" -f $m.nom, $msg) -ForegroundColor Yellow
@@ -120,7 +185,7 @@ if ($restants.Count -gt 0) {
     }
 }
 
-# Rapport : classe du plus recent au plus vieux
+# Rapport de datation
 $culture = [Globalization.CultureInfo]::InvariantCulture
 $lignes = @()
 foreach ($m in $mods) {
@@ -135,7 +200,7 @@ $tries = @($lignes | Sort-Object epoch -Descending)
 $rap = @()
 $rap += "RAPPORT DE DATATION NEXUS - dater_mods.ps1 v$version"
 $rap += ("Genere le : {0}" -f (Get-Date).ToString("yyyy-MM-dd HH:mm"))
-$rap += ("Mods dates : {0} / {1} (les autres attendent les prochains runs si limite de debit)" -f $tries.Count, $mods.Count)
+$rap += ("Mods dates : {0} / {1}" -f $tries.Count, $mods.Count)
 $rap += ""
 $rap += "Classe du PLUS RECENT au PLUS VIEUX (age en jours) :"
 $rap += ""
@@ -150,9 +215,125 @@ foreach ($m in $mods) {
 }
 [IO.File]::WriteAllLines($rapport, $rap)
 Write-Host ""
-Write-Host ("BILAN : {0}/{1} mods dates, rapport ecrit : rapport_datation.txt" -f $tries.Count, $mods.Count) -ForegroundColor Green
-if ($dejaDates.Count -lt $mods.Count) {
-    Write-Host "Relance plus tard pour completer (checkpoint conserve)." -ForegroundColor Yellow
+Write-Host ("PHASE 1 : {0}/{1} mods dates, rapport : rapport_datation.txt" -f $tries.Count, $mods.Count) -ForegroundColor Green
+
+# ---------- PHASE 2 : investigation communaute ----------
+$invData = @{}
+if (Test-Path -LiteralPath $invProg) {
+    foreach ($ligne in (Get-Content -LiteralPath $invProg -Encoding UTF8)) {
+        $f = $ligne -split '\|', 7
+        if ($f.Count -ge 6 -and $f[0] -match '^\d+$') {
+            $exts = @()
+            if ($f.Count -ge 7 -and $f[6]) { $exts = @($f[6] -split ' @@ ') }
+            $invData[[int]$f[0]] = @{ verdict = $f[1]; statut = $f[2]; nb = [int]$f[3]; dernier = [long]$f[4]; signaux = [int]$f[5]; extraits = $exts }
+        }
+    }
+}
+Write-Host ""
+Write-Host "=== PHASE 2 : investigation communaute ===" -ForegroundColor Cyan
+Write-Host ("Deja investigates (runs precedents) : {0}" -f $invData.Count)
+
+$pannes = @("crash", "broken", "not working", "doesn't work", "doesnt work", "stopped working", "no longer works", "outdated", "error", "bug", "plante", "plantage", "ne marche plus", "cass")
+
+if (-not $limiteAtteinte) {
+    $invRestants = @($mods | Where-Object { -not $invData.ContainsKey($_.id) })
+    $modelePostsEcrit = $false
+    foreach ($m in $invRestants) {
+        Start-Sleep -Milliseconds 600
+        try {
+            $posts = Invoke-RestMethod -Uri ("https://api.nexusmods.com/v1/games/{0}/mods/{1}/posts.json" -f $domaine, $m.id) -Headers $headers -TimeoutSec 30
+            if ($posts -isnot [System.Array]) { $posts = @($posts) }
+            $nb = $posts.Count
+            $derniers = @($posts | Sort-Object post_date -Descending | Select-Object -First 20)
+            $signaux = 0
+            $extraits = @()
+            $dernierEpoch = 0
+            foreach ($p in $derniers) {
+                $corps = ""
+                $ep = 0
+                if ($p.PSObject.Properties.Name -contains "comment_body") { $corps = [string]$p.comment_body }
+                if ($p.PSObject.Properties.Name -contains "post_date") { $ep = [long]$p.post_date }
+                if ($ep -gt $dernierEpoch) { $dernierEpoch = $ep }
+                $low = $corps.ToLower()
+                $hit = $false
+                foreach ($mot in $pannes) { if ($low.Contains($mot)) { $hit = $true; break } }
+                if ($hit) {
+                    $signaux++
+                    if ($extraits.Count -lt 5) {
+                        $court = $corps -replace "\s+", " "
+                        if ($court.Length -gt 120) { $court = $court.Substring(0, 120) }
+                        $dp = ""
+                        if ($ep -gt 1000000000) { $dp = (Get-Date "1970-01-01 00:00:00").AddSeconds($ep).ToString("yyyy-MM-dd") }
+                        $extraits += ("[{0}] {1}" -f $dp, $court)
+                    }
+                }
+            }
+            $statut = "?"
+            if ($dejaDates.ContainsKey($m.id)) { $statut = $dejaDates[$m.id].statut }
+            $verdict = "OK"
+            if ($statut -match "removed|hidden|deleted") { $verdict = "RETIRE" }
+            elseif ($signaux -ge 2) { $verdict = "ATTENTION" }
+            elseif ($nb -eq 0) { $verdict = "SILENCIEUX" }
+            $invData[$m.id] = @{ verdict = $verdict; statut = $statut; nb = $nb; dernier = $dernierEpoch; signaux = $signaux; extraits = $extraits }
+            ("{0}|{1}|{2}|{3}|{4}|{5}|{6}" -f $m.id, $verdict, $statut, $nb, $dernierEpoch, $signaux, ($extraits -join " @@ ")) | Add-Content -LiteralPath $invProg -Encoding UTF8
+            Write-Host ("  {0} : {1} post(s), {2} signal(s), verdict {3}" -f $m.nom, $nb, $signaux, $verdict)
+        } catch {
+            $msg = $_.Exception.Message
+            if ($msg -match "429|too many|rate") {
+                Write-Host "[LIMITE] l'API a atteint sa limite de debit. Arret propre." -ForegroundColor Yellow
+                Write-Host "Relance plus tard : la collecte reprendra toute seule."
+                $limiteAtteinte = $true
+                break
+            }
+            Write-Host ("  [ECHEC] {0} : {1} (passe au suivant)" -f $m.nom, $msg) -ForegroundColor Yellow
+        }
+    }
+}
+
+# Rapport d'investigation, groupe par verdict
+function Bloc-Mod($m, $info) {
+    $b = @()
+    $b += ("=== {0} (mods/{1}) ===" -f $m.nom, $m.id)
+    $majTxt = "?"
+    if ($dejaDates.ContainsKey($m.id)) { $majTxt = $dejaDates[$m.id].date }
+    $b += ("Derniere mise a jour Nexus : {0}" -f $majTxt)
+    $b += ("Statut du mod : {0}" -f $info.statut)
+    $b += ("Posts : {0} au total" -f $info.nb)
+    if ($info.dernier -gt 1000000000) {
+        $dp = (Get-Date "1970-01-01 00:00:00").AddSeconds($info.dernier)
+        $ageJ = [int]((Get-Date) - $dp).TotalDays
+        $b += ("Dernier post : {0} (il y a {1} jours)" -f $dp.ToString("yyyy-MM-dd"), $ageJ)
+    }
+    $b += ("Signaux de panne dans les 20 derniers posts : {0}" -f $info.signaux)
+    foreach ($e in $info.extraits) { $b += ("  - {0}" -f $e) }
+    $b += ""
+    return $b
+}
+
+$rapInv = @()
+$rapInv += "RAPPORT D'INVESTIGATION COMMUNAUTE - dater_mods.ps1 v$version"
+$rapInv += ("Genere le : {0}" -f (Get-Date).ToString("yyyy-MM-dd HH:mm"))
+$rapInv += ("Source : posts de la page Nexus de chaque mod (API officielle) + statut du mod" )
+$rapInv += "Verdicts INDICATIFS : lis les extraits avant de juger."
+$rapInv += ("Investigations : {0} / {1}" -f $invData.Count, $mods.Count)
+$rapInv += ""
+foreach ($verdictCourant in @("RETIRE", "ATTENTION", "OK", "SILENCIEUX")) {
+    $concernes = @($mods | Where-Object { $invData.ContainsKey($_.id) -and $invData[$_.id].verdict -eq $verdictCourant })
+    if ($concernes.Count -eq 0) { continue }
+    $rapInv += ("--- VERDICT : {0} ({1} mod(s)) ---" -f $verdictCourant, $concernes.Count)
+    $rapInv += ""
+    foreach ($m in $concernes) { $rapInv += Bloc-Mod $m $invData[$m.id] }
+}
+$rapInv += "--- PAS ENCORE INVESTIGUES ---"
+$rapInv += ""
+foreach ($m in $mods) {
+    if (-not $invData.ContainsKey($m.id)) { $rapInv += ("  - {0} (mods/{1})" -f $m.nom, $m.id) }
+}
+[IO.File]::WriteAllLines($rapportInv, $rapInv)
+Write-Host ""
+Write-Host ("PHASE 2 : {0}/{1} mods investigates, rapport : rapport_investigation.txt" -f $invData.Count, $mods.Count) -ForegroundColor Green
+if ($limiteAtteinte) {
+    Write-Host "Relance plus tard pour completer (checkpoints conserves)." -ForegroundColor Yellow
 } else {
     Write-Host "Collecte complete." -ForegroundColor Green
 }
