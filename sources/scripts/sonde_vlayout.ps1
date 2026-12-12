@@ -1,10 +1,19 @@
 # ============================================================
-#  sonde_vlayout.ps1 - v1.1 - 12/12/2026 (fix Select-Object -Object invalide)
+#  sonde_vlayout.ps1 - v1.2 - 12/12/2026 (mode manuel)
 #  Test du correctif suggere par le mainteneur UE4SS dans le
 #  ticket #1391 : installer les fichiers de layout officiels
 #  de la config Dawnwalker (VTableLayout.ini +
 #  MemberVariableLayout.ini), puis faire tourner la sonde
 #  LoadMap pour voir si le dispatch est repare.
+#
+#  POURQUOI LE MODE MANUEL : les runs automatiques (v1.0/v1.1)
+#  ont montre que le jeu atteint le menu principal sans jamais
+#  charger de carte (le hook BeginPlay de la sonde s'etait
+#  declenche : BP=True, mods actifs, jeu vivant au menu). Le
+#  chargement du monde ne se produit QUE quand on clique
+#  Continuer au menu. Le script ne peut pas cliquer a ta
+#  place : c'est donc TOI qui lances le jeu et charges une
+#  sauvegarde, le script surveille le log.
 #
 #  Ce que fait ce script, dans l'ordre :
 #   1. Verifie le terrain (jeu ferme, signatures presentes).
@@ -14,15 +23,16 @@
 #   3. Cree la sonde ZZ_ProbeLoadMap (hooks LoadMap pre/post +
 #      BeginPlay, prints pas a pas) dans Mods, en plus de la
 #      pile actuelle (57 mods, aucun autre hook LoadMap).
-#   4. Lance le jeu (fenetre 180 s, jusqu'a 2 essais) et
-#      surveille le log en direct.
+#   4. MODE MANUEL : tu lances le jeu et charges une
+#      sauvegarde, le script surveille le log (20 min max).
 #   5. Verdict :
-#      DISPATCH_OK = prints "hook declenche" vus, jeu vivant :
-#        le dispatch LoadMap est REPARE par les ini de layout.
-#      CRASH = le jeu meurt avant les prints : pas repare
-#        (preuve sauvegardee pour le ticket #1391).
-#      INCONNU = la carte n'a pas ete chargee pendant la
-#        fenetre (boot froid reste sur le splash) : relancer.
+#      DISPATCH_OK = print "LoadMap PRE hook declenche" vu et
+#        jeu vivant : le dispatch LoadMap est REPARE par les
+#        ini de layout.
+#      CRASH = le jeu meurt au chargement de la carte :
+#        pas repare (preuve sauvegardee pour le ticket #1391).
+#      INCONNU = pas de chargement de carte pendant la fenetre
+#        (sauvegarde non chargee) : relancer et charger.
 #   6. Supprime la sonde, sauvegarde preuves + bilan dans
 #      mods_coupables\ZZ_ProbeLoadMap_vlayout.
 #
@@ -36,12 +46,10 @@ $ErrorActionPreference = "Continue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $ue4ss   = "D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss"
-$binDir  = "D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64"
-$mods    = Join-Path $ue4ss "Mods"
 $crashes = "C:\Users\Shenn\AppData\Local\Dawnwalker\Saved\Crashes"
+$mods    = Join-Path $ue4ss "Mods"
 $logPath = Join-Path $ue4ss "UE4SS.log"
 $preuves = Join-Path $ue4ss "mods_coupables\ZZ_ProbeLoadMap_vlayout"
-$fenetre = 180
 $baseRaw = "https://raw.githubusercontent.com/UE4SS-RE/RE-UE4SS/main/assets/CustomGameConfigs/TheBloodOfDawnwalker"
 
 # ---------- PHASE 0 : verifications ----------
@@ -83,7 +91,7 @@ $sondeDir = Join-Path $mods "ZZ_ProbeLoadMap"
 if (Test-Path $sondeDir) { Remove-Item $sondeDir -Recurse -Force }
 New-Item -ItemType Directory -Path (Join-Path $sondeDir "Scripts") -Force | Out-Null
 $sondeLua = @'
--- ZZ_ProbeLoadMap : sonde v3.7, creee et supprimee par sonde_dispatch.ps1
+-- ZZ_ProbeLoadMap : sonde v3.7, creee et supprimee par sonde_vlayout.ps1
 local function P(msg) print("[PROBE] " .. msg) end
 P("sonde demarree")
 local okPre = pcall(RegisterLoadMapPreHook, function() P("LoadMap PRE hook declenche") end)
@@ -107,91 +115,123 @@ Set-Content -Path (Join-Path $sondeDir "Scripts\main.lua") -Value $sondeLua -Enc
 Set-Content -Path (Join-Path $sondeDir "enabled.txt") -Value "" -Encoding ASCII
 Write-Host "SONDE : ZZ_ProbeLoadMap creee dans Mods (seule a avoir des hooks LoadMap)."
 
-$exe = Get-ChildItem $binDir -Filter "*.exe" -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -like "*Shipping*" } |
-    Select-Object -First 1
-if (-not $exe) {
-    $exe = Get-ChildItem $binDir -Filter "*.exe" -ErrorAction SilentlyContinue |
-        Sort-Object Length -Descending | Select-Object -First 1
-}
-if (-not $exe) {
-    Write-Host "ERREUR : exe introuvable dans $binDir"
-    exit 1
-}
-Write-Host "EXE : $($exe.FullName)"
-
 New-Item -ItemType Directory -Path $preuves -Force | Out-Null
 
-# ---------- PHASE 3 : essais (jusqu'a 2, fenetre 180 s chacun) ----------
+# ---------- PHASE 3 : MODE MANUEL (toi au clavier, le script surveille) ----------
 $verdict = "INCONNU"
-$essaisFaits = 0
 $bilanLignes = @()
-$bilanLignes += "=== TEST VTABLELAYOUT DU $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
+$bilanLignes += "=== TEST VTABLELAYOUT MODE MANUEL DU $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
 $bilanLignes += "Fichiers layout : VTableLayout.ini = $(Test-Path (Join-Path $ue4ss 'VTableLayout.ini')), MemberVariableLayout.ini = $(Test-Path (Join-Path $ue4ss 'MemberVariableLayout.ini'))"
 
-for ($essai = 1; $essai -le 2 -and $verdict -eq "INCONNU"; $essai++) {
-    $essaisFaits = $essai
-    Get-Process -Name "CrashReportClient*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-    Start-Sleep -Seconds 1
-    Write-Host ""
-    Write-Host "--- ESSAI $essai : lancement du jeu, fenetre $fenetre s ---"
-    $proc = Start-Process -FilePath $exe.FullName -PassThru
-    if (-not $proc) {
-        Write-Host "ERREUR : lancement du jeu impossible."
-        exit 1
-    }
-    $debut = Get-Date
+Get-Process -Name "CrashReportClient*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep -Seconds 1
+
+Write-Host ""
+Write-Host "=================================================="
+Write-Host "MODE MANUEL : c'est TOI qui lances le jeu."
+Write-Host " 1. Lance le jeu comme d'habitude (Steam ou icone)."
+Write-Host " 2. Au menu principal, clique Continuer pour charger"
+Write-Host "    ta partie (n'importe quelle sauvegarde)."
+Write-Host " 3. NE ferme pas cette fenetre noire."
+Write-Host " 4. NE ferme pas le jeu toi-meme : le script fermera"
+Write-Host "    le jeu a la fin du test (ou le jeu plantera tout"
+Write-Host "    seul si le bug est toujours la)."
+Write-Host "Surveillance du log pendant 20 minutes au maximum."
+Write-Host "=================================================="
+Write-Host ""
+Write-Host "En attente du lancement du jeu (jusqu'a 5 minutes)..."
+
+$procVu = $false
+$debutAttente = Get-Date
+while (((Get-Date) - $debutAttente).TotalSeconds -lt 300) {
+    if (Get-Process -Name "Dawnwalker*" -ErrorAction SilentlyContinue) { $procVu = $true; break }
+    Start-Sleep -Seconds 2
+}
+
+$sortie = "PAS_JEU"
+$preVu = $false
+$postVu = $false
+$bpVu = $false
+$rawFinal = $null
+
+if ($procVu) {
+    Write-Host "JEU DETECTE : surveillance du log en cours..."
+    Write-Host "Charge ta sauvegarde quand le menu principal est pret."
+    $t0 = Get-Date
+    $logFrais = $false
     $sortie = "FENETRE"
-    $codeSortie = 0
     while ($true) {
-        if ($proc.HasExited) { $sortie = "MORT"; $codeSortie = $proc.ExitCode; break }
-        if (((Get-Date) - $debut).TotalSeconds -ge $fenetre) { $sortie = "FENETRE"; break }
+        if (-not (Get-Process -Name "Dawnwalker*" -ErrorAction SilentlyContinue)) { $sortie = "MORT"; break }
+        if (((Get-Date) - $t0).TotalSeconds -ge 1200) { $sortie = "FENETRE"; break }
         $raw = $null
         try { $raw = Get-Content $logPath -Raw -ErrorAction Stop } catch {}
-        if ($null -ne $raw -and $raw.Contains("LoadMap PRE hook declenche")) { $sortie = "PRINTS"; break }
+        if ($null -ne $raw) {
+            $item = Get-Item $logPath -ErrorAction SilentlyContinue
+            if ($item -and $item.LastWriteTime -gt $t0) { $logFrais = $true }
+            if ($logFrais -and $raw.Contains("LoadMap PRE hook declenche")) {
+                $sortie = "PRINTS"
+                # laisser les prints POST et BeginPlay arriver
+                $debutPrints = Get-Date
+                while (((Get-Date) - $debutPrints).TotalSeconds -lt 15) {
+                    Start-Sleep -Seconds 2
+                    if (-not (Get-Process -Name "Dawnwalker*" -ErrorAction SilentlyContinue)) { break }
+                }
+                break
+            }
+        }
         Start-Sleep -Seconds 2
     }
-    if ($sortie -eq "PRINTS") {
-        # laisser les prints POST et BeginPlay arriver dans le log avant de tuer
-        Start-Sleep -Seconds 5
-    }
-    $rawFinal = $null
     try { $rawFinal = Get-Content $logPath -Raw -ErrorAction Stop } catch {}
     $preVu  = ($null -ne $rawFinal -and $rawFinal.Contains("LoadMap PRE hook declenche"))
     $postVu = ($null -ne $rawFinal -and $rawFinal.Contains("LoadMap POST hook declenche"))
     $bpVu   = ($null -ne $rawFinal -and $rawFinal.Contains("BeginPlay post hook declenche"))
+} else {
+    Write-Host "ERREUR : le jeu n'a pas ete lance dans les 5 minutes."
+}
 
-    if ($sortie -eq "PRINTS") {
-        Write-Host "ESSAI $essai : PRINTS VUS (PRE=$preVu POST=$postVu BP=$bpVu), jeu vivant."
-        Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
-        $verdict = "DISPATCH_OK"
-    } elseif ($sortie -eq "MORT") {
-        Write-Host "ESSAI $essai : LE JEU EST MORT (code $codeSortie), prints PRE=$preVu POST=$postVu BP=$bpVu."
+$vivant = [bool](Get-Process -Name "Dawnwalker*" -ErrorAction SilentlyContinue)
+
+if ($sortie -eq "PRINTS" -and $vivant) {
+    Write-Host ""
+    Write-Host "PRE VU (PRE=$preVu POST=$postVu BP=$bpVu), jeu vivant : dispatch REPARE."
+    Stop-Process -Name "Dawnwalker*" -Force -ErrorAction SilentlyContinue
+    $verdict = "DISPATCH_OK"
+} elseif ($sortie -ne "PAS_JEU" -and -not $vivant) {
+    Write-Host ""
+    Write-Host "LE JEU EST MORT, prints PRE=$preVu POST=$postVu BP=$bpVu."
+    Write-Host "Attente 10 s : le rapporteur de crash finit d'ecrire le dump..."
+    Start-Sleep -Seconds 10
+    $uecc = Get-ChildItem $crashes -Directory -ErrorAction SilentlyContinue |
+        Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-10) } |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if ($uecc) {
+        Copy-Item $uecc.FullName $preuves -Recurse -Force
+        Write-Host "Preuve UECC copiee : $($uecc.Name)"
+        $bilanLignes += "UECC du run manuel : $($uecc.Name)"
         $verdict = "CRASH"
-        Write-Host "Attente 10 s : le rapporteur de crash finit d'ecrire le dump..."
-        Start-Sleep -Seconds 10
-        $uecc = Get-ChildItem $crashes -Directory -ErrorAction SilentlyContinue |
-            Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-5) } |
-            Sort-Object LastWriteTime -Descending | Select-Object -First 1
-        if ($uecc) {
-            Copy-Item $uecc.FullName $preuves -Recurse -Force
-            Write-Host "Preuve UECC copiee : $($uecc.Name)"
-            $bilanLignes += "UECC de l'essai $essai : $($uecc.Name)"
-        }
-        Get-Process -Name "CrashReportClient*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     } else {
-        Write-Host "ESSAI $essai : fenetre ecoulee, jeu vivant, aucun print (PRE=$preVu). La carte n'a pas ete chargee."
-        Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+        Write-Host "Aucun rapport de crash recent : le jeu a probablement ete ferme a la main."
+        $bilanLignes += "Jeu mort sans UECC recent (fermeture manuelle ?)"
+        $verdict = "INCONNU"
     }
-    if ($null -ne $rawFinal) {
-        Set-Content -Path (Join-Path $preuves "UE4SS_log_vlayout_essai$essai.log") -Value $rawFinal -Encoding UTF8
-        $lignesCles = ($rawFinal -split "`n") | Where-Object { $_ -match "VTable|customized|Layout|\[PROBE\]" } | Select-Object -First 30
-        $bilanLignes += "Essai $essai : sortie=$sortie code=$codeSortie PRE=$preVu POST=$postVu BP=$bpVu"
-        $bilanLignes += $lignesCles
-    } else {
-        $bilanLignes += "Essai $essai : sortie=$sortie code=$codeSortie (log illisible)"
+    Get-Process -Name "CrashReportClient*" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+} else {
+    if ($sortie -eq "FENETRE") {
+        Write-Host ""
+        Write-Host "Fenetre de 20 min ecoulee, jeu vivant, aucun print (PRE=$preVu)."
+        Write-Host "La sauvegarde n'a pas ete chargee pendant la fenetre."
+        Stop-Process -Name "Dawnwalker*" -Force -ErrorAction SilentlyContinue
     }
-    Start-Sleep -Seconds 2
+    $verdict = "INCONNU"
+}
+
+if ($null -ne $rawFinal) {
+    Set-Content -Path (Join-Path $preuves "UE4SS_log_vlayout_manuel.log") -Value $rawFinal -Encoding UTF8
+    $lignesCles = ($rawFinal -split "`n") | Where-Object { $_ -match "VTable|customized|Layout|\[PROBE\]" } | Select-Object -First 40
+    $bilanLignes += "Run manuel : sortie=$sortie PRE=$preVu POST=$postVu BP=$bpVu"
+    $bilanLignes += $lignesCles
+} else {
+    $bilanLignes += "Run manuel : sortie=$sortie (log illisible ou absent)"
 }
 
 # ---------- PHASE 4 : nettoyage + bilan ----------
@@ -202,14 +242,13 @@ Remove-Item $sondeDir -Recurse -Force
 Write-Host ""
 Write-Host "SONDE : ZZ_ProbeLoadMap supprimee de Mods (pile intacte)."
 
-$bilanLignes += "VERDICT : $verdict (essais : $essaisFaits)"
-$bilanChemin = Join-Path $preuves "bilan_vlayout_$(Get-Date -Format 'yyyyMMdd_HHmmss').txt"
+$bilanLignes += "VERDICT : $verdict (run manuel)"
+$bilanChemin = Join-Path $preuves "bilan_vlayout_manuel_$(Get-Date -Format 'yyyyMMdd_HHmmss').txt"
 Set-Content -Path $bilanChemin -Value $bilanLignes -Encoding UTF8
 
 Write-Host ""
 Write-Host "=================================================="
 Write-Host "VERDICT DU TEST VTABLELAYOUT : $verdict"
-Write-Host "Essais : $essaisFaits"
 Write-Host "Preuves : $preuves"
 Write-Host "=================================================="
 if ($verdict -eq "DISPATCH_OK") {
@@ -221,8 +260,9 @@ if ($verdict -eq "DISPATCH_OK") {
     Write-Host "preuve sauvegardee. Le commentaire du ticket #1391 pourra dire que"
     Write-Host "le VTableLayout.ini officiel NE repare PAS le dispatch sur ce jeu."
 } else {
-    Write-Host "INCONNU : la carte n'a jamais ete chargee pendant les fenetres."
-    Write-Host "Relance sonde_vlayout.bat (les boots varient), puis colle le verdict."
+    Write-Host "INCONNU : pas de chargement de carte pendant la fenetre de 20 min."
+    Write-Host "Relance sonde_vlayout.bat et pense a cliquer Continuer au menu"
+    Write-Host "principal pour charger une sauvegarde."
 }
 Write-Host ""
 Write-Host "Bilan ecrit : $bilanChemin"
