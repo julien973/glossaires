@@ -1,5 +1,7 @@
 # ============================================================
-#  test_loader.ps1 - v1.0 - 12/12/2026
+#  test_loader.ps1 - v1.1 - 12/12/2026 (chemin LogicMods corrige :
+#  le loader lit Content\Paks\LogicMods du JEU, et les pak peuvent
+#  etre montes ailleurs, ex : ~mods monte par le moteur)
 #  Test du loader BPModLoaderMod REPAIRE (dispatch fix
 #  2026-12-12, retarget InitGameStatePost, voir
 #  sources/reparations/BPModLoaderMod_v2 sur GitHub) :
@@ -35,7 +37,6 @@ $ErrorActionPreference = "Continue"
 $ue4ss   = "D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64\ue4ss"
 $binDir  = "D:\Games\The Blood of Dawnwalker (2026)\The Blood of Dawnwalker\Dawnwalker\Binaries\Win64"
 $mods    = Join-Path $ue4ss "Mods"
-$logicMods = Join-Path $ue4ss "LogicMods"
 $crashes = "C:\Users\Shenn\AppData\Local\Dawnwalker\Saved\Crashes"
 $logPath = Join-Path $ue4ss "UE4SS.log"
 $preuves = Join-Path $ue4ss "mods_coupables\Test_loader"
@@ -69,18 +70,37 @@ if (-not (Test-Path (Join-Path $loaderDir "enabled.txt"))) {
     Write-Host "(ou copie celui de n'importe quel autre mod, ils sont vides)."
     exit 1
 }
-$paks = @()
-if (Test-Path $logicMods) {
-    $paks = Get-ChildItem $logicMods -Filter "*.pak" -ErrorAction SilentlyContinue
+# Le loader lit les configs dans Content\Paks\LogicMods du JEU
+# (pas ue4ss\LogicMods), et les pak peuvent etre montes ailleurs
+# (ex : ~mods, monte par le moteur tout seul).
+$jeuDir       = Split-Path (Split-Path $binDir -Parent) -Parent
+$paksDir      = Join-Path $jeuDir "Content\Paks"
+$logicModsReel = Join-Path $paksDir "LogicMods"
+$modsTilde    = Join-Path $paksDir "~mods"
+
+$configs = @()
+if (Test-Path $logicModsReel) {
+    $configs = Get-ChildItem $logicModsReel -Filter "config.lua" -Recurse -ErrorAction SilentlyContinue
 }
-if ($paks.Count -eq 0) {
-    Write-Host "ERREUR : aucun pak trouve dans LogicMods : $logicMods"
-    Write-Host "Sans pak, la minimap ne peut pas charger. Place le pak du mod"
-    Write-Host "minimap dans LogicMods, puis relance ce test."
+$paksLogic = @()
+if (Test-Path $logicModsReel) {
+    $paksLogic = Get-ChildItem $logicModsReel -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "*.pak" -or $_.Name -like "*.mpak" }
+}
+$paksTilde = @()
+if (Test-Path $modsTilde) {
+    $paksTilde = Get-ChildItem $modsTilde -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "*.pak" -or $_.Name -like "*.mpak" }
+}
+if (($configs.Count -eq 0) -and ($paksLogic.Count -eq 0) -and ($paksTilde.Count -eq 0)) {
+    Write-Host "ERREUR : aucun mod BP trouve."
+    Write-Host "Cherche dans : $logicModsReel (config.lua, pak)"
+    Write-Host "et dans      : $modsTilde (pak)"
+    Write-Host "Le loader n'aurait rien a charger. Verifie l'installation du mod"
+    Write-Host "minimap, puis relance ce test."
     exit 1
 }
-Write-Host "TERRAIN : loader v2 present (marqueur vu), enabled.txt present,"
-Write-Host "$($paks.Count) pak(s) dans LogicMods."
+Write-Host "TERRAIN : loader v2 present (marqueur vu), enabled.txt present."
+Write-Host "LogicMods (jeu) : $($configs.Count) config.lua, $($paksLogic.Count) pak."
+Write-Host "~mods : $($paksTilde.Count) pak(s) monte(s) par le moteur."
 
 $exe = Get-ChildItem $binDir -Filter "*.exe" -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -like "*Shipping*" } |
