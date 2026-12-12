@@ -206,6 +206,18 @@ Registre ouvert le 12/12/2026 : ces scripts étaient livrés depuis le 12/12 san
 | envoyer_mods_suspects.ps1 | v1.0 | 4 907 o | 2535461a4c55a7f2296612bb6c878aa3 | PREMIÈRE MISE EN LIGNE : envoi AUTOMATIQUE des mods suspects du crash 02:10 (RegionLevels + trio No*) vers GitHub via l'API Contents (sources/mods_suspects/) pour l'analyse Lua chirurgicale ; token JAMAIS dans le script (dépôt public) : lu depuis token_github.txt posé à côté, créé par one-liner ; liste des suspects éditable en tête + param -Autres « Nom1,Nom2 » ; rejouable (mise à jour via sha), dossiers absents signalés sans arrêt |
 | Envoyer-Mods-Suspects.bat | v1.0 | 110 o | ba0a470210fc45260a4ae087bacd21d3 | PREMIÈRE MISE EN LIGNE : wrapper de l'envoi des mods suspects |
 
+## sources/reparations (mods UE4SS Dawnwalker réparés)
+
+Registre ouvert le 12/12/2026 à l'occasion de RegionLevels_v2 (premier mod réparé livré après l'ouverture du registre). Les 4 dossiers v2 livrés avant l'ouverture sont rattrapés ci-dessous sans taille ni md5 (contenu cf. dépôt, marqueur « dispatch fix 2026-12-12 »).
+
+| Fichier | Version | Taille | md5 | Remarque |
+| --- | --- | --- | --- | --- |
+| RegionLevels_v2/Scripts/main.lua | v2.0 | 44 770 o | 2b4db4cb784d74a5565b7fcebc18a83c | PREMIÈRE MISE EN LIGNE : patch « boot-safe » du main.lua de RegionLevels (suspect n°1 du crash 02:10) — l'ancienne vérification « joueur en monde » (hookPoll → inGame → UEHelpers.GetPlayerController) faisait un FindAllOf("PlayerController") complet DEPUIS LE FIL DU MOD dès le chargement du mod (t+0), en course avec le fil du jeu qui crée les objets au démarrage ; lire un objet à moitié construit crashe nativement (lecture à 0x70), pcall ne l'attrape pas (mécanisme documenté par l'auteur du mod lui-même pour TextFromStringTable, retiré depuis) ; le patch déplace la recherche dans le fil du jeu (ExecuteInGameThread + FindFirstOf, même modèle de sécurité que le trio No*), l'interrogation ne lit plus que le résultat ; timing du dump compatible (crash ~13 ms après la ligne de démarrage du mod, sa ligne « loaded » jamais écrite = silence observé) ; comportement des étiquettes inchangé |
+| AncaRearMaskQA_v2 | v2 | cf. dépôt | cf. dépôt | RATTRAPAGE : réparation du crash LoadMap (mod 07_AncaRearMaskQA), livrée avant l'ouverture du registre |
+| BPModLoaderMod_v2 | v2 | cf. dépôt | cf. dépôt | RATTRAPAGE : réparation du loader (mod 00_BPModLoaderMod), livrée avant l'ouverture du registre |
+| FocusCustomizer_v2 | v2 | cf. dépôt | cf. dépôt | RATTRAPAGE : réparation du crash LoadMap (mods 23/26_Focus Customizer), livrée avant l'ouverture du registre |
+| HCL_MistFlight_v2 | v2 | cf. dépôt | cf. dépôt | RATTRAPAGE : réparation du crash LoadMap (mods 26/30_HCL_MistFlight), livrée avant l'ouverture du registre |
+
 ## Sources de référence (bruts, pas des livrables corrigés)
 
 Le dossier `sources/` contient aussi les fichiers bruts de référence (PDF 1-497, EPUB originaux, export original du glossaire Astartes, fusionne v2.2 du même roman). Ils servent de référence aux chantiers et ne portent pas de version ici : ce qui est versionné, c'est ce que nous livrons.
