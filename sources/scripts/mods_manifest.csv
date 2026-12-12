@@ -17,7 +17,7 @@ CleanImage;lua;;OK;
 CombatCamera;lua;;OK;
 Configurable Loot Quality;lua;;OK;
 Consecration;lua;;OK;
-DawnwalkerMinimap;pak;;OK;Blueprint mod: pak in Content\Paks\~mods + config.lua in Content\Paks\LogicMods, spawned by the included loader
+DawnwalkerMinimap;pak;;OK;Blueprint mod: pak in Content\Paks\~mods + config.lua in Content\Paks\LogicMods. Spawned by the included loader
 DawnwalkerModMenu;lua;;OK;
 DialogueKeys;lua;;OK;
 DodgeCancelsBlock;lua;;OK;
