@@ -5,7 +5,7 @@ name,type,nexus_link,test_status,notes
 0_ModCore_UE4SSLuaLogBridge,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/526,OK,Lua library required by other mods
 0_ModCore_UE4SSLuaSoundBridge,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/526,OK,Lua library required by other mods
 AbilitiesUnbound,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/652,OK,
-AncaRearMaskQA,lua,,WARNING,crashes with UE4SS v4 on this build without a patch. Patch available on request
+AncaRearMaskQA,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/850,WARNING,crashes with UE4SS v4 on this build without a patch. Patch available on request
 AutoQTE,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/456,OK,
 BetterCrafting,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/587,OK,
 BetterEnemyUI,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/234,OK,
@@ -21,7 +21,7 @@ DawnwalkerMinimap,pak,https://www.nexusmods.com/thebloodofdawnwalker/mods/506,OK
 DawnwalkerModMenu,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/608,OK,
 DialogueKeys,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/92,OK,
 DodgeCancelsBlock,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/308,OK,
-DwQuickLoot,lua,,OK,
+DwQuickLoot,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/376,OK,
 Focus Customizer,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/546,WARNING,crashes with UE4SS v4 on this build without a patch. Patch available on request
 FocusTweaksMSM,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/81,OK,
 FreeCombatEscape,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/314,OK,
@@ -45,7 +45,7 @@ PlaneshiftAnywhere,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/320,O
 PotionStacking,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/390,OK,
 Predation,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/778,OK,
 PreitMappingFile,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/136,OK,
-ProtectCats,lua,,OK,
+ProtectCats,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/840,OK,
 RegionLevels,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/506,OK,
 ShadowHaste,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/764,OK,
 SIGHTSekiroParry,lua,https://www.nexusmods.com/thebloodofdawnwalker/mods/718,OK,
